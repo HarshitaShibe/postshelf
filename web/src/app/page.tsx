@@ -89,22 +89,11 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
               <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
             </a>
             <h1 className="type-display mx-auto max-w-3xl">
-              {words.slice(0, -2).map((w, i) => (
+              {words.map((w, i) => (
                 <Fragment key={i}>
                   <span className="landing-word" style={{ animationDelay: `${120 + i * 70}ms` }}>{w}</span>{" "}
                 </Fragment>
               ))}
-              <span className="relative inline-block whitespace-nowrap">
-                {words.slice(-2).map((w, j) => (
-                  <Fragment key={j}>
-                    {j > 0 && " "}
-                    <span className="landing-word" style={{ animationDelay: `${120 + (words.length - 2 + j) * 70}ms` }}>{w}</span>
-                  </Fragment>
-                ))}
-                <svg aria-hidden viewBox="0 0 300 16" preserveAspectRatio="none" className="landing-underline pointer-events-none absolute -bottom-[0.12em] left-0 right-[0.3em] h-[0.2em] w-[calc(100%-0.3em)] text-accent">
-                  <path d="M3 11c60-7 140-10 294-6" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" pathLength={1} />
-                </svg>
-              </span>
             </h1>
             <p className="landing-rise type-lead mx-auto mt-6 max-w-xl" style={{ animationDelay: "520ms" }}>
               Save LinkedIn posts, articles, papers and videos with your own notes. Find any of them again in seconds, even months later.
