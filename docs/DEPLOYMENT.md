@@ -60,13 +60,19 @@ Link previews make outbound HTTPS requests from Vercel's servers to the saved si
    - Site URL: `https://<app>`
    - Redirect URLs: `https://<app>/**`
 2. **Authentication → Sign In / Providers → Email:** keep **Confirm email** on, and set the minimum password length to 8.
-3. **Authentication → Emails → Templates:** change the links, so confirmation and reset links work even when they're opened on another device:
-   - Confirm signup: `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email`
-   - Reset password: `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery`
-   - Branded versions with those links are ready to paste: `supabase/templates/confirmation.html`
-     (subject "Confirm your email for Postshelf") and `supabase/templates/recovery.html`
-     (subject "Reset your Postshelf password"). Paste the whole file into the template's
-     "Source" box. They are generated from `web/src/lib/auth-email-templates.ts`.
+3. **Authentication → Emails → Templates:** paste the branded templates. They show a one-time
+   code (people type it on the page and stay in the same tab) and a link that works on any device.
+   Paste each whole file into the template's "Source" box and set its subject:
+
+   | Supabase template | File | Subject |
+   | --- | --- | --- |
+   | Confirm signup | `supabase/templates/confirmation.html` | Confirm your email for Postshelf |
+   | Magic Link (used for sign-in codes) | `supabase/templates/magic_link.html` | Your Postshelf sign-in code |
+   | Reset Password | `supabase/templates/recovery.html` | Reset your Postshelf password |
+
+   They are generated from `web/src/lib/auth-email-templates.ts`. Keep **Email OTP length** at 6
+   (Authentication → Sign In / Providers → Email) so the code matches the "123456" hint; the
+   app accepts 6 to 10 digits either way.
 4. **Sending email without your own domain.** Supabase's built-in sender only sends a few emails an hour, so connect SMTP under **Authentication → Emails → SMTP Settings**. Without a domain of your own:
    - **Gmail (recommended for now):** turn on 2-step verification on a Google account you use for the app, create an **app password** (Google Account → Security → App passwords), and enter:
      - host `smtp.gmail.com`

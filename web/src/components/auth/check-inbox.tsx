@@ -1,16 +1,31 @@
 "use client";
 
 import { useEffect, useState, useTransition } from "react";
-import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, MailCheck, RotateCw } from "lucide-react";
-import { resendConfirmationAction } from "@/server/actions/auth";
+import type { ResendResult } from "@/server/actions/auth";
 import { Button, buttonClasses } from "@/components/ui/button";
+import { CodeForm } from "@/components/auth/code-form";
 import { inboxFor } from "@/lib/webmail";
 
 const COOLDOWN = 60;
 
-/** Shown after sign-up when the account needs email confirmation. */
-export function CheckInbox({ email, onStartOver }: { email: string; onStartOver: () => void }) {
+/**
+ * "Check your inbox" after we email a confirmation or sign-in code. The person
+ * can type the code here (and stay in this tab) or click the link in the email.
+ */
+export function CheckInbox({
+  email,
+  kind = "confirm",
+  next,
+  onResend,
+  onStartOver,
+}: {
+  email: string;
+  kind?: "confirm" | "signin";
+  next?: string;
+  onResend: () => Promise<ResendResult>;
+  onStartOver: () => void;
+}) {
   const [wait, setWait] = useState(COOLDOWN);
   const [pending, startTransition] = useTransition();
   const [note, setNote] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
@@ -26,9 +41,9 @@ export function CheckInbox({ email, onStartOver }: { email: string; onStartOver:
     setNote(null);
     startTransition(async () => {
       try {
-        const res = await resendConfirmationAction(email);
+        const res = await onResend();
         if (res.ok) {
-          setNote({ kind: "ok", text: "Sent again. The newest email's link is the one that works." });
+          setNote({ kind: "ok", text: "Sent again. Use the code in the newest email." });
           setWait(COOLDOWN);
         } else setNote({ kind: "error", text: res.error });
       } catch {
@@ -39,36 +54,31 @@ export function CheckInbox({ email, onStartOver }: { email: string; onStartOver:
 
   return (
     <div className="text-center">
-      <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-success/10 ring-1 ring-success/20">
-        <MailCheck className="h-7 w-7 text-success" aria-hidden />
+      <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-success/10 ring-1 ring-success/20">
+        <MailCheck className="h-6 w-6 text-success" aria-hidden />
       </div>
-      <h2 className="type-h1">Check your inbox</h2>
-      <p className="mt-1.5 text-sm text-muted">We sent a confirmation link to</p>
-      <p className="mt-1 break-all text-reading font-medium text-fg">{email}</p>
+      <h2 className="type-h2">Check your inbox</h2>
+      <p className="mt-1 text-sm text-muted">{kind === "confirm" ? "We sent a confirmation code to" : "If there's an account, we sent a sign-in code to"}</p>
+      <p className="mt-0.5 break-all text-sm font-medium text-fg">{email}</p>
 
-      <ol className="mx-auto mt-6 max-w-xs space-y-2.5 text-left text-ui text-muted">
-        {["Open the email from Postshelf.", "Click the confirmation link in it.", "You'll land in your library, signed in."].map((step, i) => (
-          <li key={step} className="flex items-start gap-2.5">
-            <span className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-surface-2 text-micro font-semibold text-fg">{i + 1}</span>
-            {step}
-          </li>
-        ))}
-      </ol>
+      <div className="mt-5">
+        <CodeForm email={email} next={next} submitLabel={kind === "confirm" ? "Confirm and open my library" : "Sign in"} />
+      </div>
+      <p className="mt-3 text-xs text-faint">Or click the button in the email. It works in any browser.</p>
 
       {inbox && (
-        <a href={inbox.href} target="_blank" rel="noopener noreferrer" className={buttonClasses("primary", "lg", "mt-6 w-full")}>
+        <a href={inbox.href} target="_blank" rel="noopener noreferrer" className={buttonClasses("outline", "md", "mt-4 w-full")}>
           {inbox.label} <ArrowUpRight className="h-4 w-4" aria-hidden />
         </a>
       )}
 
       <div className="mt-5 rounded-xl bg-surface-2 px-4 py-3 text-ui text-muted">
         <p>
-          Nothing yet? It can take a minute. Check <span className="font-medium text-fg">Spam</span> or{" "}
-          <span className="font-medium text-fg">Promotions</span> too.
+          Nothing yet? It can take a minute. Check <span className="font-medium text-fg">Spam</span> or <span className="font-medium text-fg">Promotions</span> too.
         </p>
         <Button variant="outline" size="sm" className="mt-3" onClick={resend} loading={pending} disabled={wait > 0 || pending}>
           <RotateCw className="h-3.5 w-3.5" aria-hidden />
-          {wait > 0 ? `Resend email in ${wait}s` : "Resend email"}
+          {wait > 0 ? `Send a new code in ${wait}s` : "Send a new code"}
         </Button>
         {note && (
           <p role={note.kind === "error" ? "alert" : "status"} className={`mt-2.5 flex items-center justify-center gap-1.5 ${note.kind === "error" ? "text-danger" : "text-fg"}`}>
@@ -78,21 +88,12 @@ export function CheckInbox({ email, onStartOver }: { email: string; onStartOver:
         )}
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-ui text-muted">
-        <span className="whitespace-nowrap">
-          Wrong address?{" "}
-          <button type="button" onClick={onStartOver} className="font-medium text-fg hover:underline">
-            Start over
-          </button>
-        </span>
-        <span className="hidden h-3.5 w-px bg-border sm:block" aria-hidden />
-        <span className="whitespace-nowrap">
-          Confirmed?{" "}
-          <Link href="/login" className="font-medium text-fg hover:underline">
-            Sign in
-          </Link>
-        </span>
-      </div>
+      <p className="mt-5 text-ui text-muted">
+        Wrong address?{" "}
+        <button type="button" onClick={onStartOver} className="font-medium text-fg hover:underline">
+          Use a different email
+        </button>
+      </p>
     </div>
   );
 }

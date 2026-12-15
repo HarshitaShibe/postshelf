@@ -17,6 +17,10 @@ export type AuthFormState =
       email?: string;
       /** Sign-up hit an address that already has an account. */
       exists?: boolean;
+      /** Sign-in hit an account whose email isn't confirmed yet. */
+      unconfirmed?: boolean;
+      /** A sign-in code was emailed (or would have been, for an unknown address). */
+      codeSent?: boolean;
     }
   | undefined;
 
@@ -53,7 +57,7 @@ export async function signInAction(_prev: AuthFormState, formData: FormData): Pr
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
   if (error) {
-    if (error.code === "email_not_confirmed") return { error: "Confirm your email first — check your inbox for the link.", email };
+    if (error.code === "email_not_confirmed") return { error: "Your email isn't confirmed yet.", email, unconfirmed: true };
     if (error.status === 429) return { error: "Too many attempts. Wait a minute and try again.", email };
     if (error.code !== "invalid_credentials") logger.warn("auth.sign_in_failed", { code: error.code, status: error.status });
     return { error: BAD_CREDENTIALS, email };
@@ -114,6 +118,74 @@ export async function resendConfirmationAction(rawEmail: string): Promise<Resend
   return { ok: false, error: "Couldn't send the email. Try again in a minute." };
 }
 
+const codeSchema = z
+  .string()
+  .transform((v) => v.replace(/\s+/g, ""))
+  .pipe(z.string().regex(/^\d{6,10}$/, "Enter the code from the email (numbers only)."));
+
+/**
+ * Emails a one-time sign-in code (plus a link) to an existing account. Never
+ * creates accounts, and answers the same way whether or not the address has one.
+ */
+export async function requestSignInCodeAction(_prev: AuthFormState, formData: FormData): Promise<AuthFormState> {
+  const parsed = emailSchema.safeParse(formData.get("email"));
+  const email = String(formData.get("email") ?? "");
+  if (!parsed.success) return { fieldErrors: { email: parsed.error.issues[0]?.message ?? "Enter a valid email." }, email };
+  const next = safeNextPath(String(formData.get("next") ?? ""));
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signInWithOtp({
+    email: parsed.data,
+    options: { shouldCreateUser: false, emailRedirectTo: `${await siteOrigin()}/auth/callback?next=${encodeURIComponent(next)}` },
+  });
+  if (error?.status === 429) return { error: "Please wait a minute before asking for another code.", email };
+  // Unknown addresses fail with a 4xx ("signups not allowed"); answer the same way so we
+  // don't reveal who has an account. An outage (no status, or 5xx) is reported honestly.
+  if (error && (!error.status || error.status >= 500)) {
+    logger.warn("auth.sign_in_code_failed", { code: error.code, status: error.status });
+    return { error: "Couldn't send the code right now. Try again in a minute.", email: parsed.data };
+  }
+  return { codeSent: true, email: parsed.data, message: "If there's an account for this email, a sign-in code is on its way." };
+}
+
+/**
+ * Checks a code from a sign-up confirmation or sign-in email, signs the user in
+ * and opens their library (or the page they were heading to).
+ */
+export async function verifyEmailCodeAction(_prev: AuthFormState, formData: FormData): Promise<AuthFormState> {
+  const email = emailSchema.safeParse(formData.get("email"));
+  if (!email.success) return { error: "That email address isn't valid. Start over and re-enter it." };
+  const token = codeSchema.safeParse(String(formData.get("token") ?? ""));
+  if (!token.success) return { fieldErrors: { token: token.error.issues[0]?.message ?? "Enter the code from the email." }, email: email.data };
+
+  const supabase = await createClient();
+  let { error } = await supabase.auth.verifyOtp({ email: email.data, token: token.data, type: "email" });
+  // Older auth servers only accept sign-up confirmation codes as type "signup".
+  if (error && error.status !== 429) {
+    const retry = await supabase.auth.verifyOtp({ email: email.data, token: token.data, type: "signup" });
+    if (!retry.error) error = null;
+  }
+  if (error) {
+    if (error.status === 429) return { error: "Too many attempts. Wait a minute and try again.", email: email.data };
+    if (!error.status || error.status >= 500) {
+      logger.warn("auth.verify_code_unavailable", { code: error.code, status: error.status });
+      return { error: "Couldn't check the code right now. Try again in a minute.", email: email.data };
+    }
+    if (error.code !== "otp_expired" && error.code !== "invalid_credentials") logger.warn("auth.verify_code_failed", { code: error.code, status: error.status });
+    return { fieldErrors: { token: "That code is wrong or has expired. Use the newest email, or send a new one." }, email: email.data };
+  }
+  redirect(safeNextPath(String(formData.get("next") ?? "")));
+}
+
+/** Sends a new sign-in code (the "Send a new code" button). Same privacy rules as above. */
+export async function resendSignInCodeAction(rawEmail: string, rawNext?: string): Promise<ResendResult> {
+  const fd = new FormData();
+  fd.set("email", rawEmail);
+  fd.set("next", rawNext ?? "");
+  const res = await requestSignInCodeAction(undefined, fd);
+  if (res?.codeSent) return { ok: true };
+  return { ok: false, error: res?.error ?? res?.fieldErrors?.email ?? "Couldn't send the code. Try again in a minute." };
+}
+
 export async function requestPasswordResetAction(_prev: AuthFormState, formData: FormData): Promise<AuthFormState> {
   const parsed = emailSchema.safeParse(formData.get("email"));
   const email = String(formData.get("email") ?? "");
@@ -124,6 +196,7 @@ export async function requestPasswordResetAction(_prev: AuthFormState, formData:
   });
   if (error && error.status === 429) return { error: "Too many requests. Wait a minute and try again.", email };
   if (error) logger.warn("auth.reset_request_failed", { code: error.code, status: error.status });
+  if (error && (!error.status || error.status >= 500)) return { error: "Couldn't send the email right now. Try again in a minute.", email };
   // Same response whether or not the account exists.
   return { message: "If an account exists for that email, a reset link is on its way.", email };
 }

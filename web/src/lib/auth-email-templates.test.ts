@@ -9,10 +9,18 @@ describe("Supabase auth email templates", () => {
   const templates = authEmailTemplates();
 
   it("use token-hash links that work in any browser", () => {
-    const [confirm, recovery] = templates;
+    const [confirm, signIn, recovery] = templates;
     expect(confirm.html).toContain('href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=email&amp;next=/dashboard"');
+    expect(signIn.html).toContain('href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=email&amp;next=/dashboard"');
     expect(recovery.html).toContain('href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=recovery"');
     for (const t of templates) expect(t.html).not.toContain("ConfirmationURL");
+  });
+
+  it("show the one-time code in the confirmation and sign-in emails", () => {
+    const [confirm, signIn, recovery] = templates;
+    expect(confirm.html).toContain("{{ .Token }}");
+    expect(signIn.html).toContain("{{ .Token }}");
+    expect(recovery.html).not.toContain("{{ .Token }}");
   });
 
   it("match the files in supabase/templates", () => {

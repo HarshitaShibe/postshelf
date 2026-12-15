@@ -290,6 +290,10 @@
           "subject": "Confirm your email for Postshelf",
           "content_path": "./supabase/templates/confirmation.html"
         },
+        "magic_link": {
+          "subject": "Your Postshelf sign-in code",
+          "content_path": "./supabase/templates/magic_link.html"
+        },
         "recovery": {
           "subject": "Reset your Postshelf password",
           "content_path": "./supabase/templates/recovery.html"

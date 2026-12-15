@@ -79,7 +79,7 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
         )}
 
         {/* Hero */}
-        <section className="relative px-6 pb-20 pt-12 sm:pt-20">
+        <section className="relative px-6 pb-24 pt-16 sm:pb-32 sm:pt-28">
           <div aria-hidden className="landing-drift pointer-events-none absolute inset-x-0 -top-24 -z-10 mx-auto h-[760px] max-w-[1400px] bg-[url(/landing/aurora.svg)] bg-cover bg-center opacity-60 [mask-image:radial-gradient(60%_60%_at_50%_40%,black,transparent)] dark:opacity-30" />
           <div className="mx-auto max-w-4xl text-center">
             <a href="#sharing" className="landing-rise group mx-auto mb-7 inline-flex items-center gap-2 rounded-full border border-border bg-surface/70 py-1 pl-1 pr-3 text-xs text-muted shadow-sm backdrop-blur transition-colors hover:border-border-strong hover:text-fg">
@@ -113,10 +113,6 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
               ))}
             </ul>
           </div>
-
-          <div className="landing-rise mx-auto mt-14 max-w-6xl sm:mt-16" style={{ animationDelay: "780ms" }}>
-            <DemoLibrary />
-          </div>
         </section>
 
         {/* Sources marquee */}
@@ -131,6 +127,17 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
                 </span>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* Live demo, just below the first screen */}
+        <section aria-labelledby="demo-heading" className="px-6 pt-20 sm:pt-24">
+          <div className="landing-reveal mx-auto mb-8 max-w-2xl text-center">
+            <h2 id="demo-heading" className="text-xl font-semibold tracking-tight sm:text-2xl">Try it right here</h2>
+            <p className="mt-2 text-sm text-muted">A sample library. Paste a link, search, filter and pin. Nothing is saved.</p>
+          </div>
+          <div className="landing-reveal mx-auto max-w-6xl">
+            <DemoLibrary />
           </div>
         </section>
 

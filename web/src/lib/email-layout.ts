@@ -72,4 +72,10 @@ export function emailLayout(i: EmailLayoutInput): string {
 
 export const emailText = {
   p: (html: string) => `<p style="margin:0 0 14px;font-size:16px;line-height:1.65;color:#404040">${html}</p>`,
+  /** A one-time code in a large, easy-to-copy box. `codeHtml` is already escaped (or a template placeholder). */
+  code: (label: string, codeHtml: string) =>
+    `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0 4px"><tr><td style="padding:16px 22px;background:#f5f5f5;border:1px solid #e5e5e5;border-radius:12px">` +
+    `<p style="margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#737373">${esc(label)}</p>` +
+    `<p style="margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:30px;font-weight:700;letter-spacing:6px;color:#0a0a0a">${codeHtml}</p>` +
+    `</td></tr></table>`,
 };
