@@ -49,15 +49,23 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
 
   return (
     <div className={cn(inter.variable, "landing relative min-h-dvh overflow-x-clip")}>
-      <header className="landing-header sticky top-0 z-30 border-b border-transparent bg-bg/70 backdrop-blur-xl supports-[backdrop-filter]:bg-bg/55">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <header className="sticky top-0 z-30 px-3 pt-3 sm:px-6 sm:pt-4">
+        <div className="landing-header mx-auto grid h-14 max-w-5xl grid-cols-[1fr_auto] items-center rounded-full border border-border/80 bg-surface/70 pl-4 pr-2 shadow-[0_1px_2px_rgb(16_16_20/0.04),0_8px_24px_-12px_rgb(16_16_20/0.12)] backdrop-blur-xl md:grid-cols-[1fr_auto_1fr] sm:pl-5">
           <Brand />
-          <nav className="flex items-center gap-1 sm:gap-2">
-            <a href="#how" className={cn(buttonClasses("ghost"), "hidden sm:inline-flex")}>How it works</a>
-            <a href="#privacy" className={cn(buttonClasses("ghost"), "hidden sm:inline-flex")}>Privacy</a>
-            <Link href="/login" className={buttonClasses("ghost")}>Sign in</Link>
-            <Link href="/signup" className={cn(buttonClasses("primary"), "rounded-full px-4")}>Get started</Link>
+          <nav aria-label="Page sections" className="hidden items-center gap-1 md:flex">
+            {[["How it works", "#how"], ["Features", "#features"], ["Privacy", "#privacy"]].map(([label, href]) => (
+              <a key={href} href={href} className="rounded-full px-3.5 py-1.5 text-[14px] text-muted transition-colors hover:bg-surface-2 hover:text-fg">
+                {label}
+              </a>
+            ))}
           </nav>
+          <div className="flex items-center justify-end gap-1">
+            <Link href="/login" className="rounded-full px-3.5 py-1.5 text-[14px] font-medium text-muted transition-colors hover:text-fg">Sign in</Link>
+            <Link href="/signup" className="group inline-flex h-10 items-center gap-1.5 rounded-full bg-fg px-4 text-[14px] font-medium text-bg shadow-sm transition-[opacity,transform] hover:opacity-90 active:scale-[0.98]">
+              Get started
+              <ArrowRight className="hidden h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 sm:block" aria-hidden />
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -69,25 +77,26 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
         )}
 
         {/* Hero */}
-        <section className="relative px-6 pb-24 pt-14 sm:pt-24">
+        <section className="relative px-6 pb-20 pt-12 sm:pt-20">
           <div aria-hidden className="landing-drift pointer-events-none absolute inset-x-0 -top-24 -z-10 mx-auto h-[760px] max-w-[1400px] bg-[url(/landing/aurora.svg)] bg-cover bg-center opacity-60 [mask-image:radial-gradient(60%_60%_at_50%_40%,black,transparent)] dark:opacity-30" />
           <div className="mx-auto max-w-4xl text-center">
             <a href="#how" className="landing-rise group mx-auto mb-7 inline-flex items-center gap-2 rounded-full border border-border bg-surface/70 py-1 pl-1 pr-3 text-xs text-muted shadow-sm backdrop-blur transition-colors hover:border-border-strong hover:text-fg">
               <span className="rounded-full bg-fg px-2 py-0.5 text-[11px] font-medium text-bg">New</span>
-              Papers, repositories and videos live here too
+              <span className="sm:hidden">Papers and videos too</span>
+              <span className="hidden sm:inline">Papers, repositories and videos live here too</span>
               <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
             </a>
-            <h1 className="landing-display text-balance text-[44px] font-semibold leading-[1.02] sm:text-7xl lg:text-[88px]">
+            <h1 className="landing-display mx-auto max-w-3xl text-balance text-[38px] font-semibold leading-[1.06] sm:text-[52px] lg:text-[64px]">
               {words.map((w, i) => (
                 <Fragment key={i}>
                   <span className="landing-word" style={{ animationDelay: `${120 + i * 70}ms` }}>{w}</span>{" "}
                 </Fragment>
               ))}
             </h1>
-            <p className="landing-rise mx-auto mt-7 max-w-2xl text-pretty text-lg leading-relaxed text-muted sm:text-xl" style={{ animationDelay: "520ms" }}>
-              That brilliant post you found today is buried in three months. Save it to {APP_NAME} with your notes, next to the articles, papers and videos worth keeping, and find it again in seconds.
+            <p className="landing-rise mx-auto mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg" style={{ animationDelay: "520ms" }}>
+              Save LinkedIn posts, articles, papers and videos with your own notes. Find any of them again in seconds, even months later.
             </p>
-            <div className="landing-rise mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row" style={{ animationDelay: "640ms" }}>
+            <div className="landing-rise mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row" style={{ animationDelay: "640ms" }}>
               <Link href="/signup" className={cn(buttonClasses("primary", "lg"), "group rounded-full px-6")}>
                 Start your library
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
@@ -103,7 +112,7 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
             </ul>
           </div>
 
-          <div className="landing-rise mx-auto mt-16 max-w-6xl sm:mt-20" style={{ animationDelay: "780ms" }}>
+          <div className="landing-rise mx-auto mt-14 max-w-6xl sm:mt-16" style={{ animationDelay: "780ms" }}>
             <DemoLibrary />
           </div>
         </section>
@@ -123,10 +132,10 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
         </section>
 
         {/* How it works */}
-        <section id="how" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:py-32">
+        <section id="how" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:py-28">
           <div className="landing-reveal max-w-2xl">
             <p className="text-sm font-medium text-accent">How it works</p>
-            <h2 className="landing-display mt-3 text-balance text-4xl font-semibold leading-[1.05] sm:text-5xl">Three steps from “I’ll read this later” to actually finding it.</h2>
+            <h2 className="landing-display mt-3 text-balance text-[32px] font-semibold leading-[1.1] sm:text-[44px]">Three steps from “I’ll read this later” to actually finding it.</h2>
           </div>
           <div className="landing-reveal mt-14">
             <HowItWorks />
@@ -134,9 +143,9 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
         </section>
 
         {/* Features */}
-        <section className="mx-auto max-w-6xl px-6 pb-24 sm:pb-32">
+        <section id="features" className="mx-auto max-w-6xl scroll-mt-24 px-6 pb-24 sm:pb-32">
           <div className="landing-reveal mx-auto max-w-2xl text-center">
-            <h2 className="landing-display text-balance text-4xl font-semibold leading-[1.05] sm:text-5xl">A library that remembers why you saved it.</h2>
+            <h2 className="landing-display text-balance text-[32px] font-semibold leading-[1.1] sm:text-[44px]">A library that remembers why you saved it.</h2>
             <p className="mt-4 text-lg text-muted">Everything you need to keep ideas, and nothing that gets in the way.</p>
           </div>
           <SpotlightGrid className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -159,7 +168,7 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
             <div aria-hidden className="landing-drift absolute inset-0 bg-[url(/landing/dusk.svg)] bg-cover bg-center opacity-90" />
             <div className="relative">
               <p className="landing-reveal text-sm font-medium text-white/60">Privacy</p>
-              <h2 className="landing-reveal landing-display mt-3 max-w-3xl text-balance text-4xl font-semibold leading-[1.05] sm:text-6xl">We keep the link, not the post.</h2>
+              <h2 className="landing-reveal landing-display mt-3 max-w-3xl text-balance text-[32px] font-semibold leading-[1.1] sm:text-[48px]">We keep the link, not the post.</h2>
               <div className="mt-14 grid gap-4 sm:grid-cols-3">
                 {PROMISES.map(({ icon: Icon, title, body }) => (
                   <div key={title} className="landing-reveal rounded-2xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur-md transition-colors hover:bg-white/[0.1]">
@@ -179,7 +188,7 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
         {/* Final CTA */}
         <section className="relative px-6 py-28 text-center sm:py-36">
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 mx-auto h-[420px] max-w-5xl bg-[url(/landing/aurora.svg)] bg-cover bg-center opacity-40 [mask-image:radial-gradient(50%_50%_at_50%_60%,black,transparent)] dark:opacity-20" />
-          <h2 className="landing-reveal landing-display mx-auto max-w-3xl text-balance text-4xl font-semibold leading-[1.05] sm:text-6xl">Start keeping the good stuff.</h2>
+          <h2 className="landing-reveal landing-display mx-auto max-w-3xl text-balance text-[32px] font-semibold leading-[1.1] sm:text-[48px]">Start keeping the good stuff.</h2>
           <p className="landing-reveal mx-auto mt-5 max-w-lg text-lg text-muted">It takes a minute to sign up, with any email address. No credit card.</p>
           <div className="landing-reveal mt-9 flex justify-center">
             <Link href="/signup" className={cn(buttonClasses("primary", "lg"), "group rounded-full px-7")}>

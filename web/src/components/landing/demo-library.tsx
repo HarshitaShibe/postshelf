@@ -196,6 +196,7 @@ export function DemoLibrary() {
           <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-0.5 text-[10.5px] font-medium text-accent sm:ml-0">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" /> Live demo
           </span>
+          <span className="sr-only">Sample items only. Nothing you do here is saved.</span>
         </div>
 
         {/* Save bar */}
@@ -206,7 +207,7 @@ export function DemoLibrary() {
             <input
               value={link}
               onChange={(e) => { setLink(e.target.value); setLinkError(null); }}
-              placeholder="Paste any link to save it, e.g. youtube.com/watch?v=…"
+              placeholder="Try it: paste any link to save it"
               className="min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-faint"
               inputMode="url"
               autoComplete="off"
@@ -364,9 +365,6 @@ export function DemoLibrary() {
           </aside>
         </div>
       </div>
-      <p className="mt-4 text-center text-xs text-faint">
-        A working preview with sample items. Paste a link, search, filter or pin. Nothing here is saved.
-      </p>
     </div>
   );
 }
