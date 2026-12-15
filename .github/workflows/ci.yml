@@ -37,6 +37,7 @@ jobs:
   database:
     name: RLS integration + E2E (local Supabase)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     needs: checks
     steps:
       - uses: actions/checkout@v4
@@ -64,7 +65,10 @@ jobs:
           npx supabase gen types typescript --local --workdir .. > /tmp/db.ts
           diff src/lib/types/database.ts /tmp/db.ts
       - run: npm run test:integration
-      - run: npx playwright install --with-deps chromium
+      - name: Install the test browser
+        # The download sometimes stalls on GitHub's machines: give up after 4 minutes and try once more.
+        timeout-minutes: 9
+        run: timeout 240 npx playwright install --with-deps chromium || timeout 240 npx playwright install --with-deps chromium
       - run: npm run test:e2e
         env:
           CI: "true"
