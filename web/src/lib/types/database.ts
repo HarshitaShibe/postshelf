@@ -152,7 +152,7 @@ isOneToOne: false
                     {
       foreignKeyName: "page_share_links_page_id_user_id_fkey"
       columns: ["page_id","user_id"]
-isOneToOne: true
+isOneToOne: false
       referencedRelation: "pages"
       referencedColumns: ["id","user_id"]
     }
