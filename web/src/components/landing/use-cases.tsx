@@ -89,7 +89,7 @@ export function UseCases() {
           <p className="text-2xl font-semibold leading-snug tracking-tight sm:text-[28px]">{c.pitch}</p>
           <div className="mt-6 flex flex-wrap gap-2">
             {c.collections.map((name) => (
-              <span key={name} className="rounded-full border border-border bg-surface px-3 py-1 text-[13px] text-muted">
+              <span key={name} className="rounded-full border border-border bg-surface px-3 py-1 text-ui text-muted">
                 {name}
               </span>
             ))}
@@ -106,8 +106,8 @@ export function UseCases() {
                 <SourceIcon source={it.s} className="h-4 w-4" />
               </span>
               <span className="min-w-0">
-                <span className="block text-[15px] font-medium tracking-tight">{it.t}</span>
-                <span className="mt-1 block text-[13.5px] text-muted">
+                <span className="block text-reading font-medium tracking-tight">{it.t}</span>
+                <span className="mt-1 block text-ui text-muted">
                   <span className="text-faint">Your note: </span>
                   {it.note}
                 </span>

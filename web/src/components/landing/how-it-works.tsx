@@ -7,7 +7,7 @@ import { SourceIcon } from "@/components/app/source-badge";
 import { cn } from "@/lib/utils";
 
 const STEPS = [
-  { title: "Spot something worth keeping", body: "Right-click any post or page and choose “Save to Postshelf”, or paste the link. No LinkedIn login, no scraping." },
+  { title: "Spot something worth keeping", body: "Paste the link into Postshelf. Soon you’ll be able to right-click it with the browser extension. No LinkedIn login, no scraping." },
   { title: "Say why it matters", body: "Add a note in your own words, drop it in a collection and tag it. That's what makes it findable later." },
   { title: "Find it again in seconds", body: "Search your titles, notes, authors and tags. Filter by source. Months later it's one query away." },
 ];
@@ -45,7 +45,7 @@ export function HowItWorks() {
                   <span className={cn("block text-lg font-medium tracking-tight transition-colors", step === i ? "text-fg" : "text-muted")}>{s.title}</span>
                   <span className={cn("grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]", step === i ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
                     <span className="overflow-hidden">
-                      <span className="block pt-2 text-[15px] leading-relaxed text-muted">{s.body}</span>
+                      <span className="block pt-2 text-reading text-muted">{s.body}</span>
                     </span>
                   </span>
                 </span>
@@ -90,7 +90,7 @@ function SpotScene() {
         </div>
         <div className="mt-4 h-24 rounded-xl bg-gradient-to-br from-indigo-200/70 via-violet-100 to-amber-100 dark:from-indigo-500/30 dark:via-violet-500/20 dark:to-amber-500/20" />
       </div>
-      <div className="absolute -bottom-6 right-2 w-52 rounded-xl border border-border bg-surface p-1 text-[12.5px] shadow-[0_20px_50px_-12px_rgb(0_0_0/0.35)] sm:right-6">
+      <div className="absolute -bottom-6 right-2 w-52 rounded-xl border border-border bg-surface p-1 text-ui shadow-[0_20px_50px_-12px_rgb(0_0_0/0.35)] sm:right-6">
         <p className="rounded-md px-2.5 py-1.5 text-muted">Open link in new tab</p>
         <p className="rounded-md px-2.5 py-1.5 text-muted">Copy link address</p>
         <div className="my-1 h-px bg-border" />
@@ -98,6 +98,7 @@ function SpotScene() {
           <Bookmark className="h-3.5 w-3.5" aria-hidden /> Save to Postshelf
         </p>
       </div>
+      <span className="absolute -top-3 left-4 rounded-full border border-border bg-surface px-2.5 py-1 text-micro font-medium text-muted shadow-sm">Browser extension · coming soon</span>
       <MousePointer2 className="landing-float absolute -bottom-3 right-0 h-5 w-5 fill-fg text-bg drop-shadow sm:right-4" aria-hidden />
     </div>
   );
@@ -109,19 +110,19 @@ function NoteScene() {
       <div className="flex items-center gap-2 text-sm font-semibold tracking-tight">
         <LogoMark className="h-6 w-6" /> Save to your library
       </div>
-      <p className="mt-4 text-[11px] font-medium text-faint">Title</p>
-      <p className="mt-1 rounded-lg border border-border bg-surface-2/60 px-3 py-2 text-[13px]">Pricing lessons from our first year</p>
-      <p className="mt-3 text-[11px] font-medium text-faint">Your note</p>
-      <p className="mt-1 rounded-lg border border-accent/50 bg-surface px-3 py-2 text-[13px] leading-relaxed ring-4 ring-accent/10">
+      <p className="mt-4 text-micro font-medium text-faint">Title</p>
+      <p className="mt-1 rounded-lg border border-border bg-surface-2/60 px-3 py-2 text-ui">Pricing lessons from our first year</p>
+      <p className="mt-3 text-micro font-medium text-faint">Your note</p>
+      <p className="mt-1 rounded-lg border border-accent/50 bg-surface px-3 py-2 text-ui leading-relaxed ring-4 ring-accent/10">
         Anchor on value, not seats. Try this for the Q3 plans<span className="landing-caret ml-0.5 inline-block h-3.5 w-px translate-y-0.5 bg-fg" />
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-1.5">
-        <span className="rounded-full bg-fg px-2.5 py-1 text-[11px] text-bg">Growth</span>
-        <span className="rounded-full bg-surface-2 px-2.5 py-1 text-[11px] text-muted">#pricing</span>
-        <span className="rounded-full bg-surface-2 px-2.5 py-1 text-[11px] text-muted">#saas</span>
+        <span className="rounded-full bg-fg px-2.5 py-1 text-micro text-bg">Growth</span>
+        <span className="rounded-full bg-surface-2 px-2.5 py-1 text-micro text-muted">#pricing</span>
+        <span className="rounded-full bg-surface-2 px-2.5 py-1 text-micro text-muted">#saas</span>
       </div>
       <div className="mt-4 flex justify-end">
-        <span className="inline-flex items-center gap-1.5 rounded-lg bg-fg px-3 py-1.5 text-[12px] font-medium text-bg">
+        <span className="inline-flex items-center gap-1.5 rounded-lg bg-fg px-3 py-1.5 text-xs font-medium text-bg">
           <Check className="h-3.5 w-3.5" aria-hidden /> Save
         </span>
       </div>
@@ -150,12 +151,12 @@ function FindScene() {
         {rows.map((r, i) => (
           <li
             key={r.t}
-            className={cn("landing-pop flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-[13px]", r.hit ? "bg-accent-soft text-fg" : "text-muted")}
+            className={cn("landing-pop flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-ui", r.hit ? "bg-accent-soft text-fg" : "text-muted")}
             style={{ animationDelay: `${120 + i * 80}ms` }}
           >
             <SourceIcon source={r.s} />
             <span className="truncate">{r.t}</span>
-            {r.hit && <span className="ml-auto shrink-0 text-[11px] text-accent">best match</span>}
+            {r.hit && <span className="ml-auto shrink-0 text-micro text-accent">best match</span>}
           </li>
         ))}
       </ul>

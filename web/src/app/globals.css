@@ -289,3 +289,10 @@ mark.landing-mark {
   text-transform: uppercase;
   color: var(--faint);
 }
+
+/* Hero underline draws in under "worth keeping." */
+@keyframes landing-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.landing-underline path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .landing-underline path { stroke-dashoffset: 1; animation: landing-draw 900ms cubic-bezier(0.16, 1, 0.3, 1) 900ms forwards; }
+}
