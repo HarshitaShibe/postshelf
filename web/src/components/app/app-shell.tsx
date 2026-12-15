@@ -35,7 +35,7 @@ function OfflineBanner() {
   }, []);
   if (!offline) return null;
   return (
-    <div role="status" className="border-b border-border bg-amber-50 px-4 py-2 text-center text-[13px] text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+    <div role="status" className="border-b border-border bg-amber-50 px-4 py-2 text-center text-ui text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
       You&apos;re offline. You can keep browsing what&apos;s loaded; changes will need a connection.
     </div>
   );
@@ -106,7 +106,7 @@ export function AppShell({ user, children }: { user: ShellUser; children: ReactN
               <span className="hidden sm:inline">Save post</span>
             </Button>
           ) : (
-            <span className="ml-auto rounded-md bg-surface-2 px-2 py-1 text-[12px] text-muted">View only</span>
+            <span className="ml-auto rounded-md bg-surface-2 px-2 py-1 text-xs text-muted">View only</span>
           )}
         </header>
         <OfflineBanner />
@@ -168,7 +168,7 @@ function NavLink({ href, icon, label, count, active, pinned }: { href: string; i
       href={href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "group flex h-8 items-center gap-2.5 rounded-lg px-2.5 text-[13.5px] text-muted transition-colors hover:bg-surface-2 hover:text-fg",
+        "group flex h-8 items-center gap-2.5 rounded-lg px-2.5 text-ui text-muted transition-colors hover:bg-surface-2 hover:text-fg",
         active && "bg-accent-soft font-medium text-fg",
       )}
     >
@@ -229,7 +229,7 @@ function SidebarInner({ user }: { user: ShellUser }) {
 
         <div>
           <div className="mb-1 flex items-center justify-between px-2.5">
-            <Link href="/collections" className="text-[11px] font-semibold uppercase tracking-wider text-faint hover:text-muted">
+            <Link href="/collections" className="type-overline hover:text-muted">
               Collections
             </Link>
             {space.canEdit && <button
@@ -246,7 +246,7 @@ function SidebarInner({ user }: { user: ShellUser }) {
               <NavLink
                 key={c.id}
                 href={`/collections/${c.id}`}
-                icon={c.icon ? <span className="inline-flex w-4 justify-center text-[13px] leading-none">{c.icon}</span> : <span className="inline-flex w-4 justify-center"><ColorDot color={c.color} /></span>}
+                icon={c.icon ? <span className="inline-flex w-4 justify-center text-ui leading-none">{c.icon}</span> : <span className="inline-flex w-4 justify-center"><ColorDot color={c.color} /></span>}
                 label={c.name}
                 count={c.post_count}
                 pinned={c.pinned}
@@ -255,7 +255,7 @@ function SidebarInner({ user }: { user: ShellUser }) {
             ))}
             <NavLink href="/posts?collection=none" icon={<span className="inline-flex w-4 justify-center"><span className="h-2 w-2 rounded-full border border-faint" /></span>} label="Unsorted" active={isPosts && unsorted} />
             {collections.length === 0 && space.canEdit && (
-              <button onClick={() => setNewCollectionOpen(true)} className="flex h-8 w-full items-center gap-2.5 rounded-lg px-2.5 text-[13.5px] text-faint hover:bg-surface-2 hover:text-fg">
+              <button onClick={() => setNewCollectionOpen(true)} className="flex h-8 w-full items-center gap-2.5 rounded-lg px-2.5 text-ui text-faint hover:bg-surface-2 hover:text-fg">
                 <Plus className="h-4 w-4" /> Create a collection
               </button>
             )}
@@ -267,7 +267,7 @@ function SidebarInner({ user }: { user: ShellUser }) {
         <div className="flex items-center gap-2.5 rounded-lg px-1.5 py-1">
           <Avatar user={user} />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[13px] font-medium">{user.displayName || user.email?.split("@")[0] || "You"}</p>
+            <p className="truncate text-ui font-medium">{user.displayName || user.email?.split("@")[0] || "You"}</p>
             <p className="truncate text-xs text-faint">{user.email}</p>
           </div>
         </div>

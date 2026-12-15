@@ -27,7 +27,7 @@ export function ProfileForm({ displayName, email }: { displayName: string; email
         <Input id="email" value={email} disabled readOnly />
       </div>
       <div className="flex items-center justify-between">
-        <Link href="/reset-password" className="text-[13px] text-muted hover:text-fg">
+        <Link href="/reset-password" className="text-ui text-muted hover:text-fg">
           Change password
         </Link>
         <Button type="submit" loading={pending}>

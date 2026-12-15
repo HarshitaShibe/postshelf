@@ -163,7 +163,7 @@ export function PostFormDialog({ open, onClose, post, defaultCollectionId, defau
               onChange={(e) => onUrlChange(e.target.value)}
               aria-invalid={Boolean(fieldErrors.url) || urlStatus.state === "invalid"}
               aria-describedby="post-url-status"
-              className="pr-9 font-mono text-[13px]"
+              className="pr-9 font-mono text-ui"
             />
             <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2">
               {urlStatus.state === "checking" && <Loader2 className="h-4 w-4 animate-spin text-faint" aria-hidden />}
@@ -174,7 +174,7 @@ export function PostFormDialog({ open, onClose, post, defaultCollectionId, defau
           <div id="post-url-status" aria-live="polite">
             {urlStatus.state === "invalid" && <FieldError>{urlStatus.message}</FieldError>}
             {urlStatus.state === "duplicate" && (
-              <p role="alert" className="mt-1.5 text-[13px] text-danger">
+              <p role="alert" className="mt-1.5 text-ui text-danger">
                 Already saved as{" "}
                 <Link href={`/posts/${urlStatus.dup.id}`} onClick={onClose} className="font-medium underline underline-offset-2">
                   “{urlStatus.dup.title}”
@@ -185,11 +185,11 @@ export function PostFormDialog({ open, onClose, post, defaultCollectionId, defau
             {urlStatus.state !== "invalid" && urlStatus.state !== "duplicate" && <FieldError>{fieldErrors.url}</FieldError>}
             {urlStatus.state === "ok" && urlStatus.check.resolution.status === "resolved" && (
               <FieldHint>
-                Short link → <span className="break-all font-mono text-[12px]">{urlStatus.check.url}</span>
+                Short link → <span className="break-all font-mono text-xs">{urlStatus.check.url}</span>
               </FieldHint>
             )}
             {urlStatus.state === "ok" && urlStatus.check.resolution.status === "failed" && (
-              <p className="mt-1.5 text-[13px] text-warning">
+              <p className="mt-1.5 text-ui text-warning">
                 Couldn&apos;t check where this short link leads. {urlStatus.check.resolution.message} You can still save the short link.
               </p>
             )}
@@ -246,7 +246,7 @@ export function PostFormDialog({ open, onClose, post, defaultCollectionId, defau
             onClick={() => setMoreOpen(true)}
             aria-expanded={false}
             aria-controls="post-more"
-            className="text-[13px] font-medium text-muted hover:text-fg"
+            className="text-ui font-medium text-muted hover:text-fg"
           >
             + More details{" "}
             <span className="font-normal text-faint">

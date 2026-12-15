@@ -42,14 +42,14 @@ export function CheckInbox({ email, onStartOver }: { email: string; onStartOver:
       <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-success/10 ring-1 ring-success/20">
         <MailCheck className="h-7 w-7 text-success" aria-hidden />
       </div>
-      <h2 className="text-lg font-semibold tracking-tight">Check your inbox</h2>
+      <h2 className="type-h1">Check your inbox</h2>
       <p className="mt-1.5 text-sm text-muted">We sent a confirmation link to</p>
-      <p className="mt-1 break-all text-[15px] font-medium text-fg">{email}</p>
+      <p className="mt-1 break-all text-reading font-medium text-fg">{email}</p>
 
-      <ol className="mx-auto mt-6 max-w-xs space-y-2.5 text-left text-[13px] text-muted">
+      <ol className="mx-auto mt-6 max-w-xs space-y-2.5 text-left text-ui text-muted">
         {["Open the email from Postshelf.", "Click the confirmation link in it.", "You'll land in your library, signed in."].map((step, i) => (
           <li key={step} className="flex items-start gap-2.5">
-            <span className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-surface-2 text-[11px] font-semibold text-fg">{i + 1}</span>
+            <span className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-surface-2 text-micro font-semibold text-fg">{i + 1}</span>
             {step}
           </li>
         ))}
@@ -61,7 +61,7 @@ export function CheckInbox({ email, onStartOver }: { email: string; onStartOver:
         </a>
       )}
 
-      <div className="mt-5 rounded-xl bg-surface-2 px-4 py-3 text-[13px] text-muted">
+      <div className="mt-5 rounded-xl bg-surface-2 px-4 py-3 text-ui text-muted">
         <p>
           Nothing yet? It can take a minute. Check <span className="font-medium text-fg">Spam</span> or{" "}
           <span className="font-medium text-fg">Promotions</span> too.
@@ -78,7 +78,7 @@ export function CheckInbox({ email, onStartOver }: { email: string; onStartOver:
         )}
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[13px] text-muted">
+      <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-ui text-muted">
         <span className="whitespace-nowrap">
           Wrong address?{" "}
           <button type="button" onClick={onStartOver} className="font-medium text-fg hover:underline">

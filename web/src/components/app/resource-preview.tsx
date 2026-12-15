@@ -104,11 +104,11 @@ export function ResourcePreviewPanel({
     <section aria-label="Link preview" className="flex flex-col gap-4 rounded-xl border border-border bg-surface p-4 shadow-sm sm:flex-row">
       {preview.image && <PreviewImage preview={preview} sizes="wide" className="self-start sm:w-56" />}
       <div className="min-w-0 flex-1 space-y-1.5">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-faint">{PREVIEW_TYPE_LABEL[preview.type]}</p>
-        {showTitle && <p className="text-[15px] font-medium leading-snug">{preview.title}</p>}
+        <p className="type-overline">{PREVIEW_TYPE_LABEL[preview.type]}</p>
+        {showTitle && <p className="text-reading font-medium leading-snug">{preview.title}</p>}
         <PreviewFacts preview={preview} host={host} className="whitespace-normal" />
         {authors && authors.length > 3 && <p className="text-xs text-muted">{formatAuthors(authors, 12)}</p>}
-        {preview.description && <p className="line-clamp-4 text-[13.5px] leading-relaxed text-muted">{preview.description}</p>}
+        {preview.description && <p className="line-clamp-4 text-ui leading-relaxed text-muted">{preview.description}</p>}
         <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-faint">
           {preview.published && !Number.isNaN(Date.parse(preview.published)) && <span>Published {formatDate(preview.published)}</span>}
           {preview.pdfUrl && (

@@ -38,7 +38,7 @@ export function ApiTokens({ tokens }: { tokens: TokenRow[] }) {
     <div className="space-y-4">
       {created && (
         <div role="status" className="rounded-lg border border-success/30 bg-success/10 p-3">
-          <p className="mb-2 text-[13px] font-medium">Copy this token now — you won&apos;t see it again.</p>
+          <p className="mb-2 text-ui font-medium">Copy this token now — you won&apos;t see it again.</p>
           <div className="flex gap-2">
             <code className="min-w-0 flex-1 truncate rounded-md border border-border bg-surface px-2 py-1.5 font-mono text-xs" data-testid="new-token">
               {created}
@@ -62,7 +62,7 @@ export function ApiTokens({ tokens }: { tokens: TokenRow[] }) {
             <li key={t.id} className="flex items-center gap-3 px-3 py-2.5">
               <KeyRound className="h-4 w-4 shrink-0 text-faint" aria-hidden />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[13.5px] font-medium">{t.name}</p>
+                <p className="truncate text-ui font-medium">{t.name}</p>
                 <p className="text-xs text-faint">
                   <span className="font-mono">{t.token_prefix}…</span> · created {timeAgo(t.created_at)} · {t.last_used_at ? `last used ${timeAgo(t.last_used_at)}` : "never used"}
                 </p>

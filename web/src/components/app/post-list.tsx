@@ -86,7 +86,7 @@ export function SourceFilter() {
             aria-pressed={on}
             onClick={() => update({ source: value })}
             className={cn(
-              "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[13px] transition-colors",
+              "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-ui transition-colors",
               on ? "border-fg bg-fg text-bg" : "border-border bg-surface text-muted hover:border-border-strong hover:text-fg",
             )}
           >
@@ -142,7 +142,7 @@ export function FilterBar({ total, hideCollectionFilter, view = "grid" }: { tota
     <div className={cn("mb-5 space-y-3 transition-opacity", pending && "opacity-60")}>
       <SourceFilter />
       <div className="flex flex-wrap items-center gap-2">
-        <p className="mr-auto text-[13px] text-muted" aria-live="polite">
+        <p className="mr-auto text-ui text-muted" aria-live="polite">
           {pluralize(total, "item")}
           {q && (
             <>
@@ -151,7 +151,7 @@ export function FilterBar({ total, hideCollectionFilter, view = "grid" }: { tota
           )}
         </p>
         {!hideCollectionFilter && (
-          <Select aria-label="Filter by collection" className="h-8 w-auto min-w-36 text-[13px]" value={collection ?? ""} onChange={(e) => update({ collection: e.target.value || null })}>
+          <Select aria-label="Filter by collection" className="h-8 w-auto min-w-36 text-ui" value={collection ?? ""} onChange={(e) => update({ collection: e.target.value || null })}>
             <option value="">All collections</option>
             <option value="none">Unsorted</option>
             {collections.map((c) => (
@@ -161,7 +161,7 @@ export function FilterBar({ total, hideCollectionFilter, view = "grid" }: { tota
             ))}
           </Select>
         )}
-        <Select aria-label="Filter by tag" className="h-8 w-auto min-w-28 text-[13px]" value="" onChange={(e) => e.target.value && update({ tag: [...activeTagIds, e.target.value].join(",") })}>
+        <Select aria-label="Filter by tag" className="h-8 w-auto min-w-28 text-ui" value="" onChange={(e) => e.target.value && update({ tag: [...activeTagIds, e.target.value].join(",") })}>
           <option value="">{activeTagIds.length ? "Add tag…" : "Any tag"}</option>
           {tags
             .filter((t) => !activeTagIds.includes(t.id))
@@ -171,7 +171,7 @@ export function FilterBar({ total, hideCollectionFilter, view = "grid" }: { tota
               </option>
             ))}
         </Select>
-        <Select aria-label="Sort posts" className="h-8 w-auto text-[13px]" value={sort} onChange={(e) => update({ sort: e.target.value === defaultSort ? null : e.target.value })}>
+        <Select aria-label="Sort posts" className="h-8 w-auto text-ui" value={sort} onChange={(e) => update({ sort: e.target.value === defaultSort ? null : e.target.value })}>
           {SORTS.filter((s) => s !== "relevance" || hasText).map((s) => (
             <option key={s} value={s}>
               {SORT_LABELS[s]}
@@ -204,7 +204,7 @@ export function FilterBar({ total, hideCollectionFilter, view = "grid" }: { tota
 
 function FilterPill({ children, onRemove, label }: { children: React.ReactNode; onRemove: () => void; label: string }) {
   return (
-    <span className="inline-flex h-7 items-center gap-1 rounded-lg border border-border bg-surface pl-2.5 pr-1 text-[13px] shadow-sm">
+    <span className="inline-flex h-7 items-center gap-1 rounded-lg border border-border bg-surface pl-2.5 pr-1 text-ui shadow-sm">
       {children}
       <button onClick={onRemove} aria-label={`Remove filter: ${label}`} className="rounded p-0.5 text-faint hover:bg-surface-2 hover:text-fg">
         <X className="h-3.5 w-3.5" />
@@ -288,7 +288,7 @@ export function PostGrid({
   return (
     <>
       {space.canEdit && (
-        <div className="-mt-2 mb-3 flex min-h-8 items-center justify-end gap-3 text-[13px]">
+        <div className="-mt-2 mb-3 flex min-h-8 items-center justify-end gap-3 text-ui">
           {selecting ? (
             <>
               <button type="button" className="text-muted hover:text-fg" onClick={() => setSelected(allSelected ? new Set() : new Set(posts.map((p) => p.id)))}>
@@ -328,7 +328,7 @@ export function PostGrid({
           <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => update({ page: page - 1 > 1 ? String(page - 1) : null })}>
             <ChevronLeft className="h-4 w-4" /> Previous
           </Button>
-          <span className="px-2 text-[13px] tabular-nums text-muted">
+          <span className="px-2 text-ui tabular-nums text-muted">
             Page {page} of {pageCount}
           </span>
           <Button variant="outline" size="sm" disabled={page >= pageCount} onClick={() => update({ page: String(page + 1) })}>

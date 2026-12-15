@@ -49,7 +49,7 @@ export function WorkspaceSwitcher() {
         <option value={NEW}>+ New workspace…</option>
       </Select>
       {space.id && (
-        <p className="mt-1 px-1 text-[11px] text-faint">
+        <p className="mt-1 px-1 text-micro text-faint">
           {KIND_LABEL[space.kind as WorkspaceKind]} workspace · {ROLE_LABEL[space.role]}
         </p>
       )}

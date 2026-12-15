@@ -34,7 +34,7 @@ export function AppearanceMenu() {
         aria-expanded={open}
         aria-haspopup="dialog"
         className={cn(
-          "inline-flex h-7 items-center gap-1.5 rounded-md px-2 text-[12.5px] text-muted transition-colors hover:bg-surface-2 hover:text-fg",
+          "inline-flex h-7 items-center gap-1.5 rounded-md px-2 text-ui text-muted transition-colors hover:bg-surface-2 hover:text-fg",
           open && "bg-surface-2 text-fg",
         )}
       >
@@ -50,10 +50,10 @@ export function AppearanceMenu() {
           className="absolute bottom-[calc(100%+8px)] left-0 z-50 w-64 animate-pop-in rounded-xl border border-border bg-surface p-3 shadow-md"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[12px] font-medium text-muted">Mode</span>
+            <span className="text-xs font-medium text-muted">Mode</span>
             <ThemeToggle />
           </div>
-          <p className="mb-2 mt-3 text-[12px] font-medium text-muted">Colour theme</p>
+          <p className="mb-2 mt-3 text-xs font-medium text-muted">Colour theme</p>
           <div role="radiogroup" aria-label="Colour theme" className="grid grid-cols-4 gap-1">
             {PALETTES.map((p) => {
               const on = current === p.id;
@@ -65,7 +65,7 @@ export function AppearanceMenu() {
                   aria-checked={on}
                   onClick={() => setPalette(p.id)}
                   className={cn(
-                    "flex flex-col items-center gap-1 rounded-lg border px-1 py-2 text-[11px] transition-colors",
+                    "flex flex-col items-center gap-1 rounded-lg border px-1 py-2 text-micro transition-colors",
                     on ? "border-fg/30 bg-surface-2 font-medium text-fg" : "border-transparent text-muted hover:bg-surface-2 hover:text-fg",
                   )}
                 >
@@ -80,7 +80,7 @@ export function AppearanceMenu() {
               );
             })}
           </div>
-          <p className="mt-3 text-[11px] text-faint">Saved on this device.</p>
+          <p className="mt-3 text-micro text-faint">Saved on this device.</p>
         </div>
       )}
     </div>

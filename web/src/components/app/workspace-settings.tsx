@@ -79,7 +79,7 @@ export function WorkspaceSettings({ me, myRole, workspace, members, invites }: P
       />
 
       <section aria-labelledby="members-heading" className="mb-8">
-        <h2 id="members-heading" className="mb-3 text-sm font-medium">
+        <h2 id="members-heading" className="type-h2 mb-3">
           Members ({members.length})
         </h2>
         <ul className="divide-y divide-border rounded-xl border border-border bg-surface" aria-label="Members">
@@ -99,7 +99,7 @@ export function WorkspaceSettings({ me, myRole, workspace, members, invites }: P
                         value={m.role}
                         disabled={pending}
                         onChange={(e) => run(() => setMemberRole(workspace.id, m.user_id, e.target.value as InviteRole))}
-                        className="h-8 w-auto text-[13px]"
+                        className="h-8 w-auto text-ui"
                       >
                         {roles.map((r) => (
                           <option key={r} value={r}>
@@ -112,7 +112,7 @@ export function WorkspaceSettings({ me, myRole, workspace, members, invites }: P
                       </Button>
                     </>
                   ) : (
-                    <span className="text-[13px] text-muted" title={ROLE_HELP[m.role]}>
+                    <span className="text-ui text-muted" title={ROLE_HELP[m.role]}>
                       {ROLE_LABEL[m.role]}
                     </span>
                   )}
@@ -125,7 +125,7 @@ export function WorkspaceSettings({ me, myRole, workspace, members, invites }: P
 
       {canManage && (
         <section aria-labelledby="invite-heading" className="mb-8">
-          <h2 id="invite-heading" className="mb-3 text-sm font-medium">
+          <h2 id="invite-heading" className="type-h2 mb-3">
             Invite people
           </h2>
           <form onSubmit={invite} noValidate className="rounded-xl border border-border bg-surface p-4">
@@ -157,7 +157,7 @@ export function WorkspaceSettings({ me, myRole, workspace, members, invites }: P
               </Button>
             </div>
             <FieldError id="ws-invite-error">{emailError}</FieldError>
-            <p className="mt-2 text-[12px] text-faint">
+            <p className="mt-2 text-xs text-faint">
               {ROLE_LABEL[role]}: {ROLE_HELP[role].toLowerCase()}. We email them the invitation; they accept it by signing in with this address and opening “Shared with you”.
             </p>
           </form>
@@ -168,7 +168,7 @@ export function WorkspaceSettings({ me, myRole, workspace, members, invites }: P
                 <li key={i.id} className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm">
                   <span className="min-w-0 truncate text-muted">{i.email}</span>
                   <span className="flex shrink-0 items-center gap-2">
-                    <span className="text-[12px] text-faint">Invited · {ROLE_LABEL[i.role]}</span>
+                    <span className="text-xs text-faint">Invited · {ROLE_LABEL[i.role]}</span>
                     <Button variant="ghost" size="icon-sm" disabled={pending} onClick={() => run(() => cancelWorkspaceInvite(i.id))} aria-label={`Cancel invitation for ${i.email}`} title="Cancel invitation">
                       <X className="h-4 w-4" aria-hidden />
                     </Button>
@@ -181,10 +181,10 @@ export function WorkspaceSettings({ me, myRole, workspace, members, invites }: P
       )}
 
       <section aria-labelledby="danger-heading" className="rounded-xl border border-border p-4">
-        <h2 id="danger-heading" className="text-sm font-medium">
+        <h2 id="danger-heading" className="type-h2">
           {myRole === "owner" ? "Delete workspace" : "Leave workspace"}
         </h2>
-        <p className="mt-1 text-[13px] text-muted">
+        <p className="mt-1 text-ui text-muted">
           {myRole === "owner"
             ? "Deletes the workspace and every collection, post and tag in it, for everyone. This can't be undone."
             : "You'll lose access to this workspace. Someone with admin rights can invite you again."}

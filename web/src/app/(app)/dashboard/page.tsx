@@ -31,7 +31,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
     <div className="space-y-10">
       {sp.password === "updated" && <PasswordUpdatedToast />}
       <section>
-        <h1 className="text-[26px] font-semibold tracking-tight">
+        <h1 className="type-h1">
           <Greeting />
           {firstName ? `, ${firstName}` : ""}
         </h1>
@@ -64,7 +64,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
               <li key={p.id}>
                 <Link href={`/posts/${p.id}`} className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-surface-2">
                   <SourceIcon source={sourceOfUrl(p.url)} className="text-faint" />
-                  <span className="min-w-0 flex-1 truncate text-[13.5px]">{p.title}</span>
+                  <span className="min-w-0 flex-1 truncate text-ui">{p.title}</span>
                   <span className="shrink-0 text-xs text-faint" suppressHydrationWarning>
                     {timeAgo(p.created_at)}
                   </span>
@@ -73,7 +73,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
             ))}
             {inboxCount > inboxPreview.length && (
               <li>
-                <Link href="/inbox" className="flex items-center gap-1.5 px-4 py-2.5 text-[13px] text-muted transition-colors hover:bg-surface-2 hover:text-fg">
+                <Link href="/inbox" className="flex items-center gap-1.5 px-4 py-2.5 text-ui text-muted transition-colors hover:bg-surface-2 hover:text-fg">
                   <Inbox className="h-3.5 w-3.5" aria-hidden /> {pluralize(inboxCount - inboxPreview.length, "more item")} waiting, each with suggested collections and tags
                 </Link>
               </li>
@@ -96,7 +96,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
                     {c.icon || <ColorDot color={c.color} className="h-2.5 w-2.5" />}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[13.5px] font-medium">{c.name}</span>
+                    <span className="block truncate text-ui font-medium">{c.name}</span>
                     <span className="block text-xs text-faint">{pluralize(c.post_count, "item")}</span>
                   </span>
                   <Pin className="h-3.5 w-3.5 shrink-0 rotate-45 text-faint" aria-hidden />
@@ -132,7 +132,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
                     <Link href={`/posts/${p.id}`} className="flex items-start gap-2.5 rounded-lg px-2 py-2 hover:bg-surface-2">
                       <BookOpen className="mt-0.5 h-3.5 w-3.5 shrink-0 text-faint" aria-hidden />
                       <span className="min-w-0">
-                        <span className="line-clamp-2 text-[13.5px]">{p.title}</span>
+                        <span className="line-clamp-2 text-ui">{p.title}</span>
                         <span className="block text-xs text-faint" suppressHydrationWarning>
                           opened {timeAgo(p.last_opened_at)}
                           {p.author_name ? ` · ${p.author_name}` : ""}
@@ -148,7 +148,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
           <section aria-labelledby="collections-heading">
             <SectionHeader id="collections-heading" title="Recent collections" href="/collections" />
             {collections.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-border-strong p-4 text-[13px] text-muted">
+              <p className="rounded-xl border border-dashed border-border-strong p-4 text-ui text-muted">
                 {pinned.length ? "All your collections are pinned above." : "Collections group related posts. Create one from the sidebar."}
               </p>
             ) : (
@@ -158,7 +158,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
                     <Link href={`/collections/${c.id}`} className="flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-surface-2">
                       <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-sm">{c.icon || <ColorDot color={c.color} className="h-2.5 w-2.5" />}</span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[13.5px] font-medium">{c.name}</span>
+                        <span className="block truncate text-ui font-medium">{c.name}</span>
                         <span className="block text-xs text-faint">
                           {pluralize(c.post_count, "item")}
                           {c.last_accessed_at ? ` · opened ${timeAgo(c.last_accessed_at)}` : ""}
@@ -177,14 +177,14 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
           <section aria-labelledby="favorites-heading">
             <SectionHeader id="favorites-heading" title="Favorites" href="/posts?favorites=1" />
             {favorites.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-border-strong p-4 text-[13px] text-muted">Star a post to pin it here.</p>
+              <p className="rounded-xl border border-dashed border-border-strong p-4 text-ui text-muted">Star a post to pin it here.</p>
             ) : (
               <ul className="space-y-1">
                 {favorites.map((p) => (
                   <li key={p.id}>
                     <Link href={`/posts/${p.id}`} className="flex items-start gap-2.5 rounded-lg px-2 py-2 hover:bg-surface-2">
                       <Star className="mt-0.5 h-3.5 w-3.5 shrink-0 fill-amber-500 text-amber-500" aria-hidden />
-                      <span className="line-clamp-2 text-[13.5px]">{p.title}</span>
+                      <span className="line-clamp-2 text-ui">{p.title}</span>
                     </Link>
                   </li>
                 ))}
@@ -193,7 +193,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
           </section>
 
           {stats.archivedPosts > 0 && (
-            <Link href="/posts?archived=1" className="flex items-center gap-2 text-[13px] text-muted hover:text-fg">
+            <Link href="/posts?archived=1" className="flex items-center gap-2 text-ui text-muted hover:text-fg">
               <Archive className="h-3.5 w-3.5" aria-hidden /> {pluralize(stats.archivedPosts, "archived post")}
             </Link>
           )}
@@ -206,10 +206,10 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
 function SectionHeader({ id, title, href, linkLabel = "View all" }: { id: string; title: string; href: string; linkLabel?: string }) {
   return (
     <div className="mb-3 flex items-center justify-between">
-      <h2 id={id} className="text-[15px] font-semibold tracking-tight">
+      <h2 id={id} className="type-h2">
         {title}
       </h2>
-      <Link href={href} className="inline-flex items-center gap-1 text-[13px] text-muted hover:text-fg">
+      <Link href={href} className="inline-flex items-center gap-1 text-ui text-muted hover:text-fg">
         {linkLabel} <ArrowRight className="h-3.5 w-3.5" aria-hidden />
       </Link>
     </div>

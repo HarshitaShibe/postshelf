@@ -4,7 +4,7 @@ export function AuthCard({ title, subtitle, children, footer }: { title: string;
   return (
     <>
       <div className="mb-7 text-center">
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+        <h1 className="type-h1">{title}</h1>
         {subtitle && <p className="mt-1.5 text-sm text-muted">{subtitle}</p>}
       </div>
       <div className="rounded-2xl border border-border bg-surface p-6 shadow-sm">{children}</div>

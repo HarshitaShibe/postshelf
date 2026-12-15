@@ -18,7 +18,7 @@ import { CheckInbox } from "@/components/auth/check-inbox";
 function FormAlert({ state }: { state: AuthFormState }) {
   if (state?.exists)
     return (
-      <div role="alert" className="rounded-lg border border-warning/30 bg-warning/10 px-3 py-3 text-[13px] text-fg">
+      <div role="alert" className="rounded-lg border border-warning/30 bg-warning/10 px-3 py-3 text-ui text-fg">
         <p className="flex items-start gap-2 font-medium">
           <TriangleAlert className="mt-px h-4 w-4 shrink-0 text-warning" aria-hidden />
           {state.error}
@@ -32,13 +32,13 @@ function FormAlert({ state }: { state: AuthFormState }) {
     );
   if (state?.error)
     return (
-      <div role="alert" className="rounded-lg border border-danger/20 bg-danger-soft px-3 py-2.5 text-[13px] text-danger">
+      <div role="alert" className="rounded-lg border border-danger/20 bg-danger-soft px-3 py-2.5 text-ui text-danger">
         {state.error}
       </div>
     );
   if (state?.message)
     return (
-      <div role="status" className="flex items-start gap-2 rounded-lg border border-success/25 bg-success/10 px-3 py-2.5 text-[13px] text-fg">
+      <div role="status" className="flex items-start gap-2 rounded-lg border border-success/25 bg-success/10 px-3 py-2.5 text-ui text-fg">
         <CheckCircle2 className="mt-px h-4 w-4 shrink-0 text-success" aria-hidden />
         {state.message}
       </div>
@@ -100,7 +100,7 @@ export function LoginForm({ next }: { next?: string }) {
         autoComplete="current-password"
         state={state}
         extra={
-          <Link href="/forgot-password" className="mb-1.5 text-[13px] text-muted hover:text-fg">
+          <Link href="/forgot-password" className="mb-1.5 text-ui text-muted hover:text-fg">
             Forgot password?
           </Link>
         }

@@ -61,7 +61,7 @@ export function SearchChips({ q, onChange }: { q: string; onChange: (next: strin
   return (
     <>
       {chips.map((c) => (
-        <span key={c.key} className="inline-flex h-7 items-center gap-1 rounded-lg border border-border bg-surface pl-2.5 pr-1 text-[13px] shadow-sm">
+        <span key={c.key} className="inline-flex h-7 items-center gap-1 rounded-lg border border-border bg-surface pl-2.5 pr-1 text-ui shadow-sm">
           {c.label}
           <button
             onClick={() => onChange(formatSearchQuery(c.remove()) || null)}
@@ -194,10 +194,10 @@ function AdvancedSearchDialog({ initial, onClose, onSearch }: { initial: string;
         </div>
         <div className="flex flex-wrap gap-4 pt-1 text-sm">
           <label className="flex items-center gap-2">
-            <input type="checkbox" checked={f.favorite} onChange={(e) => set("favorite", e.target.checked)} className="h-4 w-4" /> Favorites only <span className="text-[12px] text-faint">is:favorite</span>
+            <input type="checkbox" checked={f.favorite} onChange={(e) => set("favorite", e.target.checked)} className="h-4 w-4" /> Favorites only <span className="text-xs text-faint">is:favorite</span>
           </label>
           <label className="flex items-center gap-2">
-            <input type="checkbox" checked={f.hasNotes} onChange={(e) => set("hasNotes", e.target.checked)} className="h-4 w-4" /> Has notes <span className="text-[12px] text-faint">has:notes</span>
+            <input type="checkbox" checked={f.hasNotes} onChange={(e) => set("hasNotes", e.target.checked)} className="h-4 w-4" /> Has notes <span className="text-xs text-faint">has:notes</span>
           </label>
         </div>
         <div className="flex justify-end gap-2 pt-3">
@@ -216,7 +216,7 @@ function Field({ id, label, hint, children }: { id: string; label: string; hint:
     <div>
       <Label htmlFor={id}>{label}</Label>
       {children}
-      <p className="mt-0.5 font-mono text-[11px] text-faint">{hint}</p>
+      <p className="mt-0.5 font-mono text-micro text-faint">{hint}</p>
     </div>
   );
 }
@@ -245,7 +245,7 @@ export function SearchTips() {
             ["after:2026-01-31  before:2026-12-31", "saved between dates"],
           ].map(([k, v]) => (
             <div key={k} className="contents">
-              <dt className="font-mono text-[12.5px]">{k}</dt>
+              <dt className="font-mono text-ui">{k}</dt>
               <dd className="text-muted">{v}</dd>
             </div>
           ))}

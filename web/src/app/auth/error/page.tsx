@@ -16,7 +16,7 @@ export default async function AuthErrorPage({ searchParams }: PageProps<"/auth/e
         <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-danger-soft text-danger">
           <AlertTriangle className="h-5 w-5" aria-hidden />
         </div>
-        <h1 className="text-lg font-semibold">Couldn&apos;t sign you in</h1>
+        <h1 className="type-h1">Couldn&apos;t sign you in</h1>
         <p className="mt-1.5 text-sm text-muted">{text}</p>
         <div className="mt-6 flex justify-center gap-2">
           <Link href="/login" className={buttonClasses("primary")}>Back to sign in</Link>

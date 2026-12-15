@@ -75,7 +75,7 @@ export function ConnectExtension({ extensionId, requestedId, apiBase }: { extens
         <li>It can&apos;t read your notes, change or delete anything, or access LinkedIn on your behalf.</li>
       </ul>
       {error && (
-        <p role="alert" className="mt-4 rounded-lg bg-danger-soft px-3 py-2 text-[13px] text-danger">
+        <p role="alert" className="mt-4 rounded-lg bg-danger-soft px-3 py-2 text-ui text-danger">
           {error}
         </p>
       )}
@@ -99,7 +99,7 @@ function Card({ icon, title, children }: { icon: React.ReactNode; title: string;
         <span className="text-faint">↔</span>
         <span className="flex h-7 w-7 items-center justify-center">{icon}</span>
       </div>
-      <h1 className="text-lg font-semibold tracking-tight">{title}</h1>
+      <h1 className="type-h1">{title}</h1>
       <div className="mt-2">{children}</div>
     </div>
   );

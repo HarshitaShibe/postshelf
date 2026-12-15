@@ -47,8 +47,8 @@ export default async function SettingsPage() {
           </ul>
         </Section>
         <section className="rounded-xl border border-danger/30 bg-surface p-5 shadow-sm">
-          <h2 className="text-[15px] font-semibold tracking-tight text-danger">Delete account</h2>
-          <p className="mb-4 mt-0.5 text-[13px] text-muted">Permanently delete your account and all of its data.</p>
+          <h2 className="type-h2 text-danger">Delete account</h2>
+          <p className="mb-4 mt-0.5 text-ui text-muted">Permanently delete your account and all of its data.</p>
           <DeleteAccountForm />
         </section>
       </div>
@@ -59,8 +59,8 @@ export default async function SettingsPage() {
 function Section({ title, description, children, id }: { title: string; description: string; children: React.ReactNode; id?: string }) {
   return (
     <section id={id} className="scroll-mt-20 rounded-xl border border-border bg-surface p-5 shadow-sm">
-      <h2 className="text-[15px] font-semibold tracking-tight">{title}</h2>
-      <p className="mb-4 mt-0.5 text-[13px] text-muted">{description}</p>
+      <h2 className="type-h2">{title}</h2>
+      <p className="mb-4 mt-0.5 text-ui text-muted">{description}</p>
       {children}
     </section>
   );

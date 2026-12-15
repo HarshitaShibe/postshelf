@@ -33,12 +33,12 @@ export default async function PublicCollectionPage({ params }: PageProps<"/s/[to
           <SharedCollectionView data={data} />
         ) : (
           <div className="flex min-h-[50dvh] flex-col items-center justify-center text-center">
-            <h1 className="text-xl font-semibold tracking-tight">This link doesn&apos;t work</h1>
+            <h1 className="type-h1">This link doesn&apos;t work</h1>
             <p className="mt-1.5 max-w-sm text-sm text-muted">The owner may have turned off sharing or created a new link. Ask them for the current one.</p>
           </div>
         )}
       </main>
-      <footer className="mt-12 text-center text-[12px] text-faint">
+      <footer className="mt-12 text-center text-xs text-faint">
         Read-only view shared from {APP_NAME}. Links open the original pages.
       </footer>
     </div>

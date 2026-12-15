@@ -54,13 +54,13 @@ export function BulkBar({ selected, onDone, onExit }: { selected: PostWithRelati
         aria-label="Actions for selected posts"
         className="fixed inset-x-3 bottom-4 z-40 mx-auto flex max-w-3xl flex-wrap items-center gap-2 rounded-2xl border border-border bg-surface/95 p-2.5 shadow-lg backdrop-blur sm:inset-x-6"
       >
-        <span className="px-1.5 text-[13px] font-medium tabular-nums" aria-live="polite">
+        <span className="px-1.5 text-ui font-medium tabular-nums" aria-live="polite">
           {n ? `${pluralize(n, "item")} selected` : "Select items"}
         </span>
         <div className="flex flex-1 flex-wrap items-center justify-end gap-1.5">
           <Select
             aria-label="Move selected posts to collection"
-            className="h-8 w-auto text-[13px]"
+            className="h-8 w-auto text-ui"
             value=""
             disabled={!n || pending}
             onChange={(e) => e.target.value && run({ kind: "move", collectionId: e.target.value === "__none" ? null : e.target.value })}
@@ -76,7 +76,7 @@ export function BulkBar({ selected, onDone, onExit }: { selected: PostWithRelati
           {tags.length > 0 && (
             <Select
               aria-label="Add a tag to selected posts"
-              className="h-8 w-auto text-[13px]"
+              className="h-8 w-auto text-ui"
               value=""
               disabled={!n || pending}
               onChange={(e) => e.target.value && run({ kind: "tag", tagId: e.target.value })}

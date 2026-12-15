@@ -50,10 +50,10 @@ export function Dialog({ open, onClose, title, description, children, className 
         <div className="flex max-h-[min(85vh,760px)] flex-col">
           <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4">
             <div>
-              <h2 id="dialog-title" className="text-[15px] font-semibold tracking-tight">
+              <h2 id="dialog-title" className="type-h2">
                 {title}
               </h2>
-              {description && <p className="mt-0.5 text-[13px] text-muted">{description}</p>}
+              {description && <p className="mt-0.5 text-ui text-muted">{description}</p>}
             </div>
             <button type="button" onClick={onClose} className="-mr-1 rounded-md p-1 text-faint hover:bg-surface-2 hover:text-fg" aria-label="Close">
               <X className="h-4 w-4" />

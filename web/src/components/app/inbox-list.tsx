@@ -138,7 +138,7 @@ function InboxCard({ item, canEdit, onFiled, onRestored }: { item: Item; canEdit
               {post.title}
             </Link>
           </h2>
-          <p className="mt-0.5 text-[12px] text-faint">
+          <p className="mt-0.5 text-xs text-faint">
             {link.isLinkedIn ? "LinkedIn" : link.host}
             {post.author_name ? ` · ${post.author_name}` : ""} · saved <span suppressHydrationWarning>{timeAgo(post.created_at)}</span>
           </p>
@@ -151,7 +151,7 @@ function InboxCard({ item, canEdit, onFiled, onRestored }: { item: Item; canEdit
 
       {(suggestions.collections.length > 0 || suggestions.tags.length > 0) && (
         <div className="mt-3 space-y-2 rounded-lg bg-surface-2/60 p-3" aria-label="Suggestions">
-          <p className="flex items-center gap-1.5 text-[12px] font-medium text-muted">
+          <p className="flex items-center gap-1.5 text-xs font-medium text-muted">
             <Sparkles className="h-3.5 w-3.5" aria-hidden /> Suggested from your library
           </p>
           {suggestions.collections.length > 0 && (
@@ -164,12 +164,12 @@ function InboxCard({ item, canEdit, onFiled, onRestored }: { item: Item; canEdit
                     onClick={() => setCollectionId((c) => (c === s.id ? "" : s.id))}
                     aria-pressed={collectionId === s.id}
                     className={cn(
-                      "rounded-lg border px-2.5 py-1 text-left text-[13px] transition-colors",
+                      "rounded-lg border px-2.5 py-1 text-left text-ui transition-colors",
                       collectionId === s.id ? "border-fg bg-surface" : "border-border bg-surface hover:border-border-strong",
                     )}
                   >
                     <span className="font-medium">{s.name}</span>
-                    <span className="block text-[11px] text-faint">{s.reason}</span>
+                    <span className="block text-micro text-faint">{s.reason}</span>
                   </button>
                 </li>
               ))}

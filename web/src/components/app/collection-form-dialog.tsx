@@ -71,7 +71,7 @@ function CollectionForm({ collection, onDone }: { collection?: EditableCollectio
         <FieldError>{errors.description}</FieldError>
       </div>
       <fieldset>
-        <legend className="mb-1.5 text-[13px] font-medium">Color</legend>
+        <legend className="mb-1.5 text-ui font-medium">Color</legend>
         <div className="flex flex-wrap gap-2" role="radiogroup">
           {COLORS.map((c) => (
             <button
@@ -89,7 +89,7 @@ function CollectionForm({ collection, onDone }: { collection?: EditableCollectio
         </div>
       </fieldset>
       <fieldset>
-        <legend className="mb-1.5 text-[13px] font-medium">Icon <span className="font-normal text-faint">(optional)</span></legend>
+        <legend className="mb-1.5 text-ui font-medium">Icon <span className="font-normal text-faint">(optional)</span></legend>
         <div className="flex flex-wrap gap-1.5" role="radiogroup">
           {ICONS.map((i) => (
             <button

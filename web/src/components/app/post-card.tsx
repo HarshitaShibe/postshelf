@@ -129,7 +129,7 @@ export function PostCard({
   );
 
   const title = (
-    <h3 className={cn("font-medium leading-snug tracking-tight", compact ? "text-[14px]" : "text-[15px]")}>
+    <h3 className={cn("font-medium leading-snug tracking-tight", compact ? "text-sm" : "text-reading")}>
       <Link
         href={`/posts/${post.id}`}
         className={cn(
@@ -150,7 +150,7 @@ export function PostCard({
       {showCollection && post.collection && (
         <Link
           href={`/collections/${post.collection.id}`}
-          className="relative z-10 inline-flex h-5 max-w-44 items-center gap-1.5 truncate rounded-md border border-border px-1.5 text-[11.5px] text-muted transition-colors hover:border-border-strong hover:text-fg"
+          className="relative z-10 inline-flex h-5 max-w-44 items-center gap-1.5 truncate rounded-md border border-border px-1.5 text-micro text-muted transition-colors hover:border-border-strong hover:text-fg"
         >
           {post.collection.icon ? <span className="leading-none">{post.collection.icon}</span> : <ColorDot color={post.collection.color} />}
           <span className="truncate">{post.collection.name}</span>
@@ -251,7 +251,7 @@ export function PostCard({
           <div className="mt-0.5">{meta}</div>
           {preview && <PreviewFacts preview={preview} host={link.host} className="mt-0.5 hidden sm:block" />}
           {noteMatch && (
-            <p className="mt-1 line-clamp-1 text-[12.5px] text-muted">
+            <p className="mt-1 line-clamp-1 text-ui text-muted">
               <span className="font-medium text-faint">In your notes: </span>
               <Highlighted text={noteMatch} terms={highlight} />
             </p>
@@ -280,12 +280,12 @@ export function PostCard({
           {title}
           {preview && <PreviewFacts preview={preview} host={link.host} className="mt-0.5" />}
           {description && (
-            <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-muted">
+            <p className="mt-1 line-clamp-2 text-ui leading-relaxed text-muted">
               <Highlighted text={description} terms={highlight} />
             </p>
           )}
           {noteMatch && (
-            <p className="mt-1.5 line-clamp-2 text-[12.5px] text-muted">
+            <p className="mt-1.5 line-clamp-2 text-ui text-muted">
               <span className="font-medium text-faint">In your notes: </span>
               <Highlighted text={noteMatch} terms={highlight} />
             </p>
@@ -378,7 +378,7 @@ export function PostMenu({
             </>
           ) : (
             <div className="max-h-64 overflow-auto">
-              <p className="px-2 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wider text-faint">Move to</p>
+              <p className="px-2 pb-1 pt-1.5 type-overline">Move to</p>
               <MenuItem icon={<span className="h-2 w-2 rounded-full border border-faint" />} onClick={() => (close(), actions.move(null))} disabled={!post.collection_id}>
                 Unsorted
               </MenuItem>
@@ -414,7 +414,7 @@ function MenuItem({ icon, children, onClick, danger, disabled }: { icon: React.R
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        "flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-[13px] text-fg hover:bg-surface-2 disabled:opacity-40 [&_svg]:h-3.5 [&_svg]:w-3.5 [&_svg]:text-faint",
+        "flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-ui text-fg hover:bg-surface-2 disabled:opacity-40 [&_svg]:h-3.5 [&_svg]:w-3.5 [&_svg]:text-faint",
         danger && "text-danger [&_svg]:text-danger hover:bg-danger-soft",
       )}
     >

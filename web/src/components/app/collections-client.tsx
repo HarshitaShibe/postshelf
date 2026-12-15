@@ -58,14 +58,14 @@ export function CollectionsGrid({ collections }: { collections: CollectionWithCo
           <div className="flex items-start gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-surface-2 text-lg">{c.icon || <ColorDot color={c.color} className="h-3 w-3" />}</span>
             <div className="min-w-0">
-              <h2 className="truncate text-[15px] font-medium tracking-tight">{c.name}</h2>
+              <h2 className="truncate text-reading font-medium tracking-tight">{c.name}</h2>
               <p className="flex items-center gap-2 text-xs text-faint">
                 {pluralize(c.post_count, "item")}
                 {c.sharing && <SharingBadge sharing={c.sharing} compact />}
               </p>
             </div>
           </div>
-          {c.description && <p className="mt-3 line-clamp-2 text-[13px] text-muted">{c.description}</p>}
+          {c.description && <p className="mt-3 line-clamp-2 text-ui text-muted">{c.description}</p>}
           <p className="mt-3 text-xs text-faint">{c.last_accessed_at ? `Opened ${timeAgo(c.last_accessed_at)}` : `Created ${timeAgo(c.created_at)}`}</p>
         </Link>
         <PinButton collectionId={c.id} name={c.name} pinned={Boolean(c.pinned_at)} className="absolute right-2.5 top-2.5" />
@@ -129,7 +129,7 @@ export function SharingBadge({ sharing, compact = false }: { sharing: Collection
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11.5px] font-medium",
+        "inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-micro font-medium",
         shared ? "bg-[var(--accent-soft)] text-[var(--accent)]" : "bg-surface-2 text-muted",
       )}
       title={label + pending}
@@ -172,7 +172,7 @@ export function CollectionHeader({ collection, total }: { collection: Tables<"co
         <div className="flex min-w-0 items-start gap-3">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border bg-surface text-xl shadow-sm">{collection.icon || <ColorDot color={collection.color} className="h-3 w-3" />}</span>
           <div className="min-w-0">
-            <h1 className="truncate text-[22px] font-semibold tracking-tight">{collection.name}</h1>
+            <h1 className="type-h1 truncate">{collection.name}</h1>
             <p className="mt-0.5 text-sm text-muted">{collection.description || pluralize(total, "item")}</p>
             {collection.sharing && space.canEdit && (
               <button type="button" onClick={() => setShareOpen(true)} className="mt-2 rounded-md hover:opacity-80" title="Change sharing">

@@ -112,10 +112,10 @@ export function ShareDialog({ open, onClose, collectionId, collectionName }: { o
           <section aria-labelledby="share-link-heading">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <h3 id="share-link-heading" className="flex items-center gap-1.5 text-sm font-medium">
+                <h3 id="share-link-heading" className="type-h3 flex items-center gap-1.5">
                   <Link2 className="h-4 w-4" aria-hidden /> Anyone with the link
                 </h3>
-                <p className="mt-0.5 text-[13px] text-muted">{link ? "Anyone who has the link can view, without signing in." : "Off. Only you and people you invite can view."}</p>
+                <p className="mt-0.5 text-ui text-muted">{link ? "Anyone who has the link can view, without signing in." : "Off. Only you and people you invite can view."}</p>
               </div>
               <label className="flex shrink-0 cursor-pointer items-center gap-2 text-sm">
                 <input
@@ -132,12 +132,12 @@ export function ShareDialog({ open, onClose, collectionId, collectionName }: { o
             {link && (
               <div className="mt-3 space-y-2">
                 <div className="flex gap-2">
-                  <Input readOnly value={link} aria-label="Share link" onFocus={(e) => e.currentTarget.select()} className="font-mono text-[12px]" />
+                  <Input readOnly value={link} aria-label="Share link" onFocus={(e) => e.currentTarget.select()} className="font-mono text-xs" />
                   <Button variant="outline" onClick={copy} aria-label="Copy link">
                     {copied ? <Check className="h-4 w-4" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />} {copied ? "Copied" : "Copy"}
                   </Button>
                 </div>
-                <button type="button" onClick={() => changeLink("reset")} disabled={pending} className="inline-flex items-center gap-1 text-[13px] text-muted hover:text-fg">
+                <button type="button" onClick={() => changeLink("reset")} disabled={pending} className="inline-flex items-center gap-1 text-ui text-muted hover:text-fg">
                   <RefreshCw className="h-3.5 w-3.5" aria-hidden /> Create a new link (the old one stops working)
                 </button>
               </div>
@@ -145,7 +145,7 @@ export function ShareDialog({ open, onClose, collectionId, collectionName }: { o
           </section>
 
           <section aria-labelledby="share-people-heading" className="border-t border-border pt-5">
-            <h3 id="share-people-heading" className="text-sm font-medium">
+            <h3 id="share-people-heading" className="type-h3">
               People
             </h3>
             <form onSubmit={invite} className="mt-2" noValidate>
@@ -168,7 +168,7 @@ export function ShareDialog({ open, onClose, collectionId, collectionName }: { o
                 </Button>
               </div>
               <FieldError id="share-email-error">{emailError}</FieldError>
-              <p className="mt-1.5 text-[12px] text-faint">They can view (not edit). We email them the invitation; they accept it by signing in to {APP_NAME} with this address and opening “Shared with you”.</p>
+              <p className="mt-1.5 text-xs text-faint">They can view (not edit). We email them the invitation; they accept it by signing in to {APP_NAME} with this address and opening “Shared with you”.</p>
             </form>
 
             {(state.members.length > 0 || state.invites.length > 0) && (
@@ -177,7 +177,7 @@ export function ShareDialog({ open, onClose, collectionId, collectionName }: { o
                   <li key={m.user_id} className="flex items-center justify-between gap-3 px-3 py-2 text-sm">
                     <span className="min-w-0 truncate">{m.email}</span>
                     <span className="flex shrink-0 items-center gap-2">
-                      <span className="text-[12px] text-faint">Can view</span>
+                      <span className="text-xs text-faint">Can view</span>
                       <Button variant="ghost" size="icon-sm" onClick={() => remove(m.user_id)} disabled={pending} aria-label={`Remove ${m.email}`} title="Remove access">
                         <UserMinus className="h-4 w-4" aria-hidden />
                       </Button>
@@ -188,7 +188,7 @@ export function ShareDialog({ open, onClose, collectionId, collectionName }: { o
                   <li key={i.id} className="flex items-center justify-between gap-3 px-3 py-2 text-sm">
                     <span className="min-w-0 truncate text-muted">{i.email}</span>
                     <span className="flex shrink-0 items-center gap-2">
-                      <span className="text-[12px] text-faint">Invited</span>
+                      <span className="text-xs text-faint">Invited</span>
                       <Button variant="ghost" size="icon-sm" onClick={() => cancel(i.id)} disabled={pending} aria-label={`Cancel invitation for ${i.email}`} title="Cancel invitation">
                         <X className="h-4 w-4" aria-hidden />
                       </Button>

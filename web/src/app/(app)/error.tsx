@@ -13,7 +13,7 @@ export default function AppError({ error, reset }: { error: Error & { digest?: s
       <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-danger-soft text-danger">
         <AlertTriangle className="h-5 w-5" aria-hidden />
       </div>
-      <h2 className="text-lg font-semibold tracking-tight">Something went wrong</h2>
+      <h2 className="type-h1">Something went wrong</h2>
       <p className="mt-1.5 text-sm text-muted">We couldn&apos;t load this page. Your data is safe — try again in a moment.</p>
       {error.digest && <p className="mt-2 font-mono text-xs text-faint">Ref: {error.digest}</p>}
       <Button className="mt-6" variant="outline" onClick={reset}>

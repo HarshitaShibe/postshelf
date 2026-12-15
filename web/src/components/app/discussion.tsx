@@ -68,7 +68,7 @@ export function Discussion({
 
   return (
     <section aria-labelledby="discussion-heading">
-      <h2 id="discussion-heading" className="mb-1 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-faint">
+      <h2 id="discussion-heading" className="mb-1 flex items-center gap-2 type-overline">
         <MessageSquare className="h-3.5 w-3.5" aria-hidden /> Discussion{comments.length ? ` · ${comments.length}` : ""}
       </h2>
       <p className="mb-3 text-xs text-faint">Visible to everyone in {workspaceName}.</p>
@@ -193,7 +193,7 @@ function CommentItem({
           </div>
         </div>
       ) : (
-        <p className="whitespace-pre-wrap text-[14px] leading-relaxed">{c.body}</p>
+        <p className="whitespace-pre-wrap text-sm leading-relaxed">{c.body}</p>
       )}
     </li>
   );

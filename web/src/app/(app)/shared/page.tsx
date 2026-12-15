@@ -19,7 +19,7 @@ export default async function SharedPage() {
 
       {wsInvites.length > 0 && (
         <section aria-labelledby="ws-invites-heading" className="mb-8">
-          <h2 id="ws-invites-heading" className="mb-3 text-sm font-medium">
+          <h2 id="ws-invites-heading" className="type-h2 mb-3">
             Workspace invitations
           </h2>
           <ul className="divide-y divide-border rounded-xl border border-border bg-surface">
@@ -38,7 +38,7 @@ export default async function SharedPage() {
 
       {invites.length > 0 && (
         <section aria-labelledby="invites-heading" className="mb-8">
-          <h2 id="invites-heading" className="mb-3 text-sm font-medium">
+          <h2 id="invites-heading" className="type-h2 mb-3">
             Collection invitations
           </h2>
           <ul className="divide-y divide-border rounded-xl border border-border bg-surface">
@@ -46,7 +46,7 @@ export default async function SharedPage() {
               <li key={i.id} className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0 text-sm">
                   <span className="font-medium">{i.owner_name}</span> invited you to view <span className="font-medium">“{i.collection_name}”</span>
-                  <span className="ml-2 text-[12px] text-faint" suppressHydrationWarning>
+                  <span className="ml-2 text-xs text-faint" suppressHydrationWarning>
                     {timeAgo(i.created_at)}
                   </span>
                 </div>
@@ -73,7 +73,7 @@ export default async function SharedPage() {
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border text-lg">{c.icon || <ColorDot color={c.color} className="h-2.5 w-2.5" />}</span>
                 <span className="min-w-0">
                   <span className="block truncate font-medium">{c.name}</span>
-                  <span className="block text-[13px] text-muted">
+                  <span className="block text-ui text-muted">
                     {c.owner_name} · {pluralize(Number(c.post_count), "post")}
                   </span>
                 </span>

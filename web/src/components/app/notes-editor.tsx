@@ -98,12 +98,12 @@ export function NotesEditor({
         onBlur={() => void save()}
         placeholder={placeholder}
         className={cn(
-          "block min-h-28 w-full resize-y rounded-xl border bg-surface p-4 text-[15px] leading-relaxed shadow-sm outline-none transition-colors [field-sizing:content]",
+          "block min-h-28 w-full resize-y rounded-xl border bg-surface p-4 text-reading shadow-sm outline-none transition-colors [field-sizing:content]",
           "placeholder:text-faint focus-visible:border-border-strong focus-visible:ring-2 focus-visible:ring-[var(--ring)]",
           status === "error" ? "border-[var(--danger)]" : "border-border",
         )}
       />
-      <p id={`${id}-status`} aria-live="polite" className="mt-1.5 flex min-h-5 items-center gap-1.5 text-[12px] text-faint">
+      <p id={`${id}-status`} aria-live="polite" className="mt-1.5 flex min-h-5 items-center gap-1.5 text-xs text-faint">
         {status === "dirty" && "Unsaved changes"}
         {status === "saving" && (
           <>

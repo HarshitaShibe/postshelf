@@ -12,7 +12,7 @@ export function ColorDot({ color, className }: { color: string | null | undefine
 
 export function TagChip({ name, color, className, children }: { name: string; color: string; className?: string; children?: ReactNode }) {
   return (
-    <span className={cn("inline-flex h-5 max-w-40 items-center gap-1 truncate rounded-md px-1.5 text-[11.5px] font-medium", COLOR_CHIP[asColor(color)], className)}>
+    <span className={cn("inline-flex h-5 max-w-40 items-center gap-1 truncate rounded-md px-1.5 text-micro font-medium", COLOR_CHIP[asColor(color)], className)}>
       <span className="truncate">#{name}</span>
       {children}
     </span>
@@ -20,14 +20,14 @@ export function TagChip({ name, color, className, children }: { name: string; co
 }
 
 export function Kbd({ children }: { children: ReactNode }) {
-  return <kbd className="inline-flex h-5 min-w-5 items-center justify-center rounded border border-border bg-surface-2 px-1 font-mono text-[10.5px] text-muted">{children}</kbd>;
+  return <kbd className="inline-flex h-5 min-w-5 items-center justify-center rounded border border-border bg-surface-2 px-1 font-mono text-micro text-muted">{children}</kbd>;
 }
 
 export function EmptyState({ icon, title, description, action, className }: { icon: ReactNode; title: string; description: ReactNode; action?: ReactNode; className?: string }) {
   return (
     <div className={cn("flex flex-col items-center justify-center rounded-2xl border border-dashed border-border-strong px-6 py-16 text-center", className)}>
       <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-surface text-muted shadow-sm">{icon}</div>
-      <h3 className="text-[15px] font-semibold tracking-tight">{title}</h3>
+      <h3 className="type-h2">{title}</h3>
       <p className="mt-1 max-w-sm text-sm text-muted">{description}</p>
       {action && <div className="mt-5">{action}</div>}
     </div>
@@ -38,11 +38,11 @@ export function PageHeader({ title, description, actions, icon }: { title: React
   return (
     <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        <h1 className="flex items-center gap-2.5 text-[22px] font-semibold tracking-tight">
+        <h1 className="type-h1 flex items-center gap-2.5">
           {icon}
           <span className="truncate">{title}</span>
         </h1>
-        {description && <p className="mt-1 text-sm text-muted">{description}</p>}
+        {description && <p className="mt-1.5 max-w-2xl text-sm text-muted">{description}</p>}
       </div>
       {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
     </div>

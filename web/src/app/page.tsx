@@ -1,6 +1,5 @@
 import { Fragment } from "react";
 import Link from "next/link";
-import { Inter } from "next/font/google";
 import { ArrowRight, Bookmark, Check, Plus, EyeOff, FolderOpen, Layers, Lock, Search, ShieldCheck, StickyNote, Trash2 } from "lucide-react";
 import { Brand } from "@/components/brand";
 import { SourceIcon } from "@/components/app/source-badge";
@@ -11,13 +10,6 @@ import { SpotlightGrid } from "@/components/landing/spotlight-grid";
 import { APP_NAME, APP_TAGLINE, CONTACT_EMAIL } from "@/lib/site";
 import { UseCases } from "@/components/landing/use-cases";
 import { cn } from "@/lib/utils";
-
-/*
- * OpenAI's own typeface (OpenAI Sans) is proprietary, so the landing page uses
- * Inter, the closest freely licensed neo-grotesk, with the same tight display
- * tracking. next/font self-hosts it, so the CSP's font-src 'self' still holds.
- */
-const inter = Inter({ subsets: ["latin"], variable: "--font-landing", display: "swap" });
 
 const FEATURES = [
   { icon: Bookmark, title: "Save in a click", body: "Right-click a post with the browser extension, or paste its link. No LinkedIn login and no scraping.", glow: "from-indigo-400/40" },
@@ -58,11 +50,11 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
   const words = APP_TAGLINE.split(" ");
 
   return (
-    <div className={cn(inter.variable, "landing relative min-h-dvh overflow-x-clip")}>
+    <div className="landing relative min-h-dvh overflow-x-clip">
       <header className="sticky top-0 z-30 px-3 pt-2.5 sm:px-6 sm:pt-3">
-        <div className="landing-header mx-auto grid h-12 max-w-7xl grid-cols-[1fr_auto] items-center rounded-full border border-border/80 bg-surface/70 pl-3.5 pr-1.5 shadow-[0_1px_2px_rgb(16_16_20/0.04),0_8px_24px_-12px_rgb(16_16_20/0.12)] backdrop-blur-xl md:grid-cols-[1fr_auto_1fr] sm:pl-4">
+        <div className="landing-header mx-auto grid h-12 max-w-7xl grid-cols-[1fr_auto] items-center rounded-full border border-border/80 bg-surface/70 pl-3.5 pr-1.5 shadow-[0_1px_2px_rgb(16_16_20/0.04),0_8px_24px_-12px_rgb(16_16_20/0.12)] backdrop-blur-xl lg:grid-cols-[1fr_auto_1fr] sm:pl-4">
           <Brand />
-          <nav aria-label="Page sections" className="hidden items-center gap-1 md:flex">
+          <nav aria-label="Page sections" className="hidden items-center gap-1 lg:flex">
             {[["How it works", "#how"], ["Use cases", "#use-cases"], ["FAQ", "#faq"], ["Privacy", "#privacy"]].map(([label, href]) => (
               <a key={href} href={href} className="rounded-full px-3 py-1 text-[13.5px] text-muted transition-colors hover:bg-surface-2 hover:text-fg">
                 {label}
@@ -70,8 +62,8 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
             ))}
           </nav>
           <div className="flex items-center justify-end gap-1">
-            <Link href="/login" className="rounded-full px-3 py-1 text-[13.5px] font-medium text-muted transition-colors hover:text-fg">Sign in</Link>
-            <Link href="/signup" className="group inline-flex h-9 items-center gap-1.5 rounded-full bg-fg px-4 text-[13.5px] font-medium text-bg shadow-sm transition-[opacity,transform] hover:opacity-90 active:scale-[0.98]">
+            <Link href="/login" className="whitespace-nowrap rounded-full px-3 py-1 text-[13.5px] font-medium text-muted transition-colors hover:text-fg">Sign in</Link>
+            <Link href="/signup" className="group inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-fg px-4 text-[13.5px] font-medium text-bg shadow-sm transition-[opacity,transform] hover:opacity-90 active:scale-[0.98]">
               Get started
               <ArrowRight className="hidden h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 sm:block" aria-hidden />
             </Link>
@@ -96,14 +88,14 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
               <span className="hidden sm:inline">Papers, repositories and videos live here too</span>
               <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
             </a>
-            <h1 className="landing-display mx-auto max-w-3xl text-balance text-[38px] font-semibold leading-[1.06] sm:text-[52px] lg:text-[64px]">
+            <h1 className="type-display mx-auto max-w-3xl">
               {words.map((w, i) => (
                 <Fragment key={i}>
                   <span className="landing-word" style={{ animationDelay: `${120 + i * 70}ms` }}>{w}</span>{" "}
                 </Fragment>
               ))}
             </h1>
-            <p className="landing-rise mx-auto mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg" style={{ animationDelay: "520ms" }}>
+            <p className="landing-rise type-lead mx-auto mt-6 max-w-xl" style={{ animationDelay: "520ms" }}>
               Save LinkedIn posts, articles, papers and videos with your own notes. Find any of them again in seconds, even months later.
             </p>
             <div className="landing-rise mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row" style={{ animationDelay: "640ms" }}>
@@ -145,7 +137,7 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
         <section id="how" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:py-28">
           <div className="landing-reveal max-w-2xl">
             <p className="text-sm font-medium text-accent">How it works</p>
-            <h2 className="landing-display mt-3 text-balance text-[32px] font-semibold leading-[1.1] sm:text-[44px]">Three steps from “I’ll read this later” to actually finding it.</h2>
+            <h2 className="type-title mt-3">Three steps from “I’ll read this later” to actually finding it.</h2>
           </div>
           <div className="landing-reveal mt-14">
             <HowItWorks />
@@ -157,7 +149,7 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
           <div className="mx-auto max-w-6xl">
             <div className="landing-reveal mx-auto mb-10 max-w-2xl text-center">
               <p className="text-sm font-medium text-accent">Use cases</p>
-              <h2 className="landing-display mt-3 text-balance text-[32px] font-semibold leading-[1.1] sm:text-[44px]">One library for everything you mean to come back to.</h2>
+              <h2 className="type-title mt-3">One library for everything you mean to come back to.</h2>
             </div>
             <div className="landing-reveal">
               <UseCases />
@@ -168,8 +160,8 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
         {/* Features */}
         <section id="features" className="mx-auto max-w-6xl scroll-mt-24 px-6 pb-24 sm:pb-32">
           <div className="landing-reveal mx-auto max-w-2xl text-center">
-            <h2 className="landing-display text-balance text-[32px] font-semibold leading-[1.1] sm:text-[44px]">A library that remembers why you saved it.</h2>
-            <p className="mt-4 text-lg text-muted">Everything you need to keep ideas, and nothing that gets in the way.</p>
+            <h2 className="type-title">A library that remembers why you saved it.</h2>
+            <p className="type-lead mx-auto mt-4 max-w-xl">Everything you need to keep ideas, and nothing that gets in the way.</p>
           </div>
           <SpotlightGrid className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map(({ icon: Icon, title, body, glow }) => (
@@ -191,7 +183,7 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
             <div aria-hidden className="landing-drift absolute inset-0 bg-[url(/landing/dusk.svg)] bg-cover bg-center opacity-90" />
             <div className="relative">
               <p className="landing-reveal text-sm font-medium text-white/60">Privacy</p>
-              <h2 className="landing-reveal landing-display mt-3 max-w-3xl text-balance text-[32px] font-semibold leading-[1.1] sm:text-[48px]">We keep the link, not the post.</h2>
+              <h2 className="landing-reveal type-title mt-3 max-w-3xl">We keep the link, not the post.</h2>
               <div className="mt-14 grid gap-4 sm:grid-cols-3">
                 {PROMISES.map(({ icon: Icon, title, body }) => (
                   <div key={title} className="landing-reveal rounded-2xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur-md transition-colors hover:bg-white/[0.1]">
@@ -212,8 +204,8 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
         <section id="faq" className="mx-auto grid max-w-6xl scroll-mt-24 gap-10 px-6 pt-24 sm:pt-32 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-14">
           <div className="landing-reveal">
             <p className="text-sm font-medium text-accent">FAQ</p>
-            <h2 className="landing-display mt-3 text-balance text-[32px] font-semibold leading-[1.1] sm:text-[44px]">Questions, answered.</h2>
-            <p className="mt-4 text-[17px] text-muted">
+            <h2 className="type-title mt-3">Questions, answered.</h2>
+            <p className="type-lead mt-4">
               Anything else? Write to{" "}
               <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-fg underline-offset-4 hover:underline">{CONTACT_EMAIL}</a>.
             </p>
@@ -234,8 +226,8 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
         {/* Final CTA */}
         <section className="relative px-6 py-28 text-center sm:py-36">
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 mx-auto h-[420px] max-w-5xl bg-[url(/landing/aurora.svg)] bg-cover bg-center opacity-40 [mask-image:radial-gradient(50%_50%_at_50%_60%,black,transparent)] dark:opacity-20" />
-          <h2 className="landing-reveal landing-display mx-auto max-w-3xl text-balance text-[32px] font-semibold leading-[1.1] sm:text-[48px]">Start keeping the good stuff.</h2>
-          <p className="landing-reveal mx-auto mt-5 max-w-lg text-lg text-muted">It takes a minute to sign up, with any email address. No credit card.</p>
+          <h2 className="landing-reveal type-title mx-auto max-w-3xl">Start keeping the good stuff.</h2>
+          <p className="landing-reveal type-lead mx-auto mt-5 max-w-lg">It takes a minute to sign up, with any email address. No credit card.</p>
           <div className="landing-reveal mt-9 flex justify-center">
             <Link href="/signup" className={cn(buttonClasses("primary", "lg"), "group rounded-full px-7")}>
               Create your library

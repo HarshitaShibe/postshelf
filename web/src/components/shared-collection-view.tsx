@@ -16,7 +16,7 @@ export function SharedCollectionView({ data, actions }: { data: SharedCollection
             {collection.icon || <ColorDot color={collection.color} className="h-3 w-3" />}
           </span>
           <div className="min-w-0">
-            <h1 className="truncate text-[22px] font-semibold tracking-tight">{collection.name}</h1>
+            <h1 className="type-h1 truncate">{collection.name}</h1>
             <p className="mt-0.5 text-sm text-muted">
               Shared by {owner_name} · {pluralize(posts.length, "item")}
             </p>
@@ -41,13 +41,13 @@ export function SharedCollectionView({ data, actions }: { data: SharedCollection
                 {p.tags.length > 0 && (
                   <ul className="mt-3 flex flex-wrap gap-1" aria-label="Tags">
                     {p.tags.map((t) => (
-                      <li key={t} className="rounded-md bg-surface-2 px-1.5 py-0.5 text-[12px] text-muted">
+                      <li key={t} className="rounded-md bg-surface-2 px-1.5 py-0.5 text-xs text-muted">
                         #{t}
                       </li>
                     ))}
                   </ul>
                 )}
-                <div className="mt-auto flex items-center justify-between gap-2 pt-3 text-[12px] text-faint">
+                <div className="mt-auto flex items-center justify-between gap-2 pt-3 text-xs text-faint">
                   <span className="truncate">
                     {p.author_name ? `${p.author_name} · ` : ""}
                     {isLinkedIn ? "LinkedIn" : host}

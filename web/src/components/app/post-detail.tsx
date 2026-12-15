@@ -32,11 +32,11 @@ export function PostDetail({ post, canEdit = true, discussion = null }: { post: 
 
   return (
     <article className="mx-auto max-w-3xl">
-      <button onClick={() => router.back()} className="mb-6 inline-flex items-center gap-1.5 text-[13px] text-muted hover:text-fg">
+      <button onClick={() => router.back()} className="mb-6 inline-flex items-center gap-1.5 text-ui text-muted hover:text-fg">
         <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Back
       </button>
 
-      <div className="mb-2 flex flex-wrap items-center gap-2 text-[13px] text-muted">
+      <div className="mb-2 flex flex-wrap items-center gap-2 text-ui text-muted">
         <SourceBadge source={source} host={link.host} />
         <span aria-hidden className="text-faint">·</span>
         {post.collection ? (
@@ -55,7 +55,7 @@ export function PostDetail({ post, canEdit = true, discussion = null }: { post: 
       </div>
 
       <div className="flex items-start gap-3">
-        <h1 className="flex-1 text-2xl font-semibold leading-tight tracking-tight sm:text-[28px]">{post.title}</h1>
+        <h1 className="type-h1 flex-1">{post.title}</h1>
         {canEdit && (
         <button
           onClick={actions.toggleFavorite}
@@ -109,14 +109,14 @@ export function PostDetail({ post, canEdit = true, discussion = null }: { post: 
         />
         {post.description && (
           <section>
-            <h2 className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-faint">Why it&apos;s worth keeping</h2>
-            <p className="whitespace-pre-wrap text-[15px] leading-relaxed">{post.description}</p>
+            <h2 className="mb-2 type-overline">Why it&apos;s worth keeping</h2>
+            <p className="whitespace-pre-wrap text-reading">{post.description}</p>
           </section>
         )}
         <section>
           {canEdit ? (
             <>
-              <label htmlFor="detail-notes" className="mb-2 block text-[11px] font-semibold uppercase tracking-wider text-faint">
+              <label htmlFor="detail-notes" className="mb-2 block type-overline">
                 {discussion ? "Team notes" : "Notes"}
                 {discussion && <span className="font-normal normal-case tracking-normal"> · visible to everyone in {discussion.workspaceName}</span>}
               </label>
@@ -124,9 +124,9 @@ export function PostDetail({ post, canEdit = true, discussion = null }: { post: 
             </>
           ) : (
             <>
-              <h2 className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-faint">{discussion ? "Team notes" : "Notes"}</h2>
+              <h2 className="mb-2 type-overline">{discussion ? "Team notes" : "Notes"}</h2>
               {post.notes ? (
-                <div className="whitespace-pre-wrap rounded-xl border border-border bg-surface p-4 text-[15px] leading-relaxed shadow-sm">{post.notes}</div>
+                <div className="whitespace-pre-wrap rounded-xl border border-border bg-surface p-4 text-reading shadow-sm">{post.notes}</div>
               ) : (
                 <p className="text-sm text-muted">No notes.</p>
               )}
@@ -135,7 +135,7 @@ export function PostDetail({ post, canEdit = true, discussion = null }: { post: 
         </section>
         {discussion && (
           <section>
-            <label htmlFor="private-notes" className="mb-2 block text-[11px] font-semibold uppercase tracking-wider text-faint">
+            <label htmlFor="private-notes" className="mb-2 block type-overline">
               My private notes <span className="font-normal normal-case tracking-normal">· only you can see these</span>
             </label>
             <NotesEditor
@@ -158,7 +158,7 @@ export function PostDetail({ post, canEdit = true, discussion = null }: { post: 
             canModerate={discussion.canModerate}
           />
         )}
-        <section className="rounded-xl border border-border bg-surface-2/50 p-4 text-[13px]">
+        <section className="rounded-xl border border-border bg-surface-2/50 p-4 text-ui">
           <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-[max-content_1fr]">
             <dt className="text-faint">Link</dt>
             <dd className="truncate font-mono text-xs leading-5">

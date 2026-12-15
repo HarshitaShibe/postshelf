@@ -59,7 +59,7 @@ export function NotesView({ notes, capped, q, kind, inWorkspace }: { notes: Note
                 aria-pressed={kind === k.value}
                 onClick={() => update({ kind: k.value })}
                 className={cn(
-                  "inline-flex h-8 items-center rounded-full border px-3 text-[13px] transition-colors",
+                  "inline-flex h-8 items-center rounded-full border px-3 text-ui transition-colors",
                   kind === k.value ? "border-fg bg-fg text-bg" : "border-border bg-surface text-muted hover:border-border-strong hover:text-fg",
                 )}
               >
@@ -68,7 +68,7 @@ export function NotesView({ notes, capped, q, kind, inWorkspace }: { notes: Note
             ))}
           </div>
         )}
-        <p className="text-[13px] text-muted sm:ml-auto" aria-live="polite">
+        <p className="text-ui text-muted sm:ml-auto" aria-live="polite">
           {pluralize(notes.length, "note")}
           {q && (
             <>
@@ -123,7 +123,7 @@ function NoteCard({ note, terms, inWorkspace }: { note: NoteEntry; terms: string
         <div className="flex items-start gap-3">
           <SourceIcon source={source} className="mt-0.5 text-faint" />
           <div className="min-w-0 flex-1">
-            <h2 className="text-[14px] font-medium leading-snug tracking-tight">
+            <h2 className="text-sm font-medium leading-snug tracking-tight">
               <Link
                 href={`/posts/${post.id}`}
                 className="outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-2 focus-visible:after:ring-[var(--ring)]"
@@ -131,7 +131,7 @@ function NoteCard({ note, terms, inWorkspace }: { note: NoteEntry; terms: string
                 <span className="line-clamp-1">{post.title}</span>
               </Link>
             </h2>
-            <p className="mt-2 line-clamp-6 whitespace-pre-wrap text-[14px] leading-relaxed text-fg/90">
+            <p className="mt-2 line-clamp-6 whitespace-pre-wrap text-sm leading-relaxed text-fg/90">
               <Highlighted text={note.body} terms={terms} />
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-faint">

@@ -22,10 +22,10 @@ export function QuickSave() {
 
   return (
     <section aria-labelledby="quick-save-heading" className="rounded-2xl border border-border bg-surface p-4 shadow-sm sm:p-5">
-      <h2 id="quick-save-heading" className="text-[15px] font-semibold tracking-tight">
+      <h2 id="quick-save-heading" className="type-h2">
         Save something worth keeping
       </h2>
-      <p className="mt-0.5 text-[13px] text-muted">A LinkedIn post, article, paper, repository or video. Paste its link.</p>
+      <p className="mt-0.5 text-ui text-muted">A LinkedIn post, article, paper, repository or video. Paste its link.</p>
       <form
         className="mt-4 flex flex-col gap-2 sm:flex-row"
         onSubmit={(e) => {
@@ -49,7 +49,7 @@ export function QuickSave() {
             }}
             placeholder="https://www.linkedin.com/posts/…"
             aria-label="Link to save"
-            className="h-11 w-full rounded-xl border border-border-strong bg-bg pl-9 pr-3 text-[15px] shadow-sm placeholder:text-faint transition-colors focus:border-accent focus:bg-surface focus:outline-none focus:ring-3 focus:ring-[var(--ring)]"
+            className="h-11 w-full rounded-xl border border-border-strong bg-bg pl-9 pr-3 text-reading shadow-sm placeholder:text-faint transition-colors focus:border-accent focus:bg-surface focus:outline-none focus:ring-3 focus:ring-[var(--ring)]"
           />
         </div>
         <Button type="submit" size="lg" aria-keyshortcuts="n">

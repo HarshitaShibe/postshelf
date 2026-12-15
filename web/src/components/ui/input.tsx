@@ -13,13 +13,13 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<H
 });
 
 export function Label({ className, ...props }: LabelHTMLAttributes<HTMLLabelElement>) {
-  return <label className={cn("mb-1.5 block text-[13px] font-medium text-fg", className)} {...props} />;
+  return <label className={cn("mb-1.5 block text-ui font-medium text-fg", className)} {...props} />;
 }
 
 export function FieldError({ id, children }: { id?: string; children?: ReactNode }) {
   if (!children) return null;
   return (
-    <p id={id} role="alert" className="mt-1.5 text-[13px] text-danger">
+    <p id={id} role="alert" className="mt-1.5 text-ui text-danger">
       {children}
     </p>
   );
