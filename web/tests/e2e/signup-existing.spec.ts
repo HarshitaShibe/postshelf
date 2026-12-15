@@ -21,7 +21,8 @@ test("signing up with an email that already has an account shows a warning", asy
   await page.getByLabel("Password").fill(`Other-${run}-password!`);
   await page.getByRole("button", { name: "Create account" }).click();
 
-  const alert = page.getByRole("alert");
+  // Filter: Next.js also renders a (hidden) role="alert" route announcer.
+  const alert = page.getByRole("alert").filter({ hasText: "An account with this email already exists." });
   await expect(alert).toContainText("An account with this email already exists.");
   await expect(alert.getByRole("link", { name: "Sign in instead" })).toHaveAttribute("href", "/login");
   await expect(page).toHaveURL(/\/signup/);
