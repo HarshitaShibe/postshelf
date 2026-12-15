@@ -137,6 +137,46 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"page_share_links": {
+                  Row: {
+                    "created_at": string,"page_id": string,"token": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"page_id": string,"token": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"page_id"?: string,"token"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "page_share_links_page_id_user_id_fkey"
+      columns: ["page_id","user_id"]
+isOneToOne: true
+      referencedRelation: "pages"
+      referencedColumns: ["id","user_id"]
+    }
+                  ]
+                },"pages": {
+                  Row: {
+                    "content": NonNullable<Json>,"created_at": string,"created_by": string | null,"icon": string | null,"id": string,"title": string,"updated_at": string,"user_id": string,"workspace_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "content"?: NonNullable<Json>,"created_at"?: string,"created_by"?: string | null,"icon"?: string | null,"id"?: string,"title"?: string,"updated_at"?: string,"user_id": string,"workspace_id"?: string | null
+                  }
+                  Update: {
+                    "content"?: NonNullable<Json>,"created_at"?: string,"created_by"?: string | null,"icon"?: string | null,"id"?: string,"title"?: string,"updated_at"?: string,"user_id"?: string,"workspace_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "pages_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"post_comments": {
                   Row: {
                     "author_id": string | null,"body": string,"created_at": string,"edited_at": string | null,"id": string,"post_id": string,"workspace_id": string
@@ -180,46 +220,6 @@ isOneToOne: false
       columns: ["post_id"]
 isOneToOne: false
       referencedRelation: "saved_posts"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"page_share_links": {
-                  Row: {
-                    "created_at": string,"page_id": string,"token": string,"user_id": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "created_at"?: string,"page_id": string,"token": string,"user_id": string
-                  }
-                  Update: {
-                    "created_at"?: string,"page_id"?: string,"token"?: string,"user_id"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "page_share_links_page_id_user_id_fkey"
-      columns: ["page_id","user_id"]
-isOneToOne: true
-      referencedRelation: "pages"
-      referencedColumns: ["id","user_id"]
-    }
-                  ]
-                },"pages": {
-                  Row: {
-                    "content": Json,"created_at": string,"created_by": string | null,"icon": string | null,"id": string,"title": string,"updated_at": string,"user_id": string,"workspace_id": string | null
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "content"?: Json,"created_at"?: string,"created_by"?: string | null,"icon"?: string | null,"id"?: string,"title"?: string,"updated_at"?: string,"user_id": string,"workspace_id"?: string | null
-                  }
-                  Update: {
-                    "content"?: Json,"created_at"?: string,"created_by"?: string | null,"icon"?: string | null,"id"?: string,"title"?: string,"updated_at"?: string,"user_id"?: string,"workspace_id"?: string | null
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "pages_workspace_id_fkey"
-      columns: ["workspace_id"]
-isOneToOne: false
-      referencedRelation: "workspaces"
       referencedColumns: ["id"]
     }
                   ]
@@ -395,11 +395,11 @@ isOneToOne: false
 "_can_share_collection":
 { Args: { "p_collection_id": string }; Returns: boolean
                            },
-"_can_share_page":
-{ Args: { "p_page_id": string }; Returns: boolean
-                           },
 "_can_share_collection_rls":
 { Args: { "p_collection_id": string }; Returns: boolean
+                           },
+"_can_share_page":
+{ Args: { "p_page_id": string }; Returns: boolean
                            },
 "_consume_rate_limit":
 { Args: { "p_action": string,"p_limit": number,"p_uid": string,"p_window_seconds": number }; Returns: boolean
@@ -457,11 +457,11 @@ isOneToOne: false
 "get_public_collection":
 { Args: { "p_token": string }; Returns: Json
                            },
-"get_shared_collection":
-{ Args: { "p_collection_id": string }; Returns: Json
-                           },
 "get_public_page":
 { Args: { "p_token": string }; Returns: Json
+                           },
+"get_shared_collection":
+{ Args: { "p_collection_id": string }; Returns: Json
                            },
 "invite_to_collection":
 { Args: { "p_collection_id": string,"p_email": string }; Returns: undefined
@@ -487,11 +487,11 @@ isOneToOne: false
               "created_at": string,"id": string,"invited_by_name": string,"kind": string,"role": string,"workspace_id": string,"workspace_name": string
             }[]
                            },
-"remove_workspace_member":
-{ Args: { "p_user_id": string,"p_workspace_id": string }; Returns: undefined
-                           },
 "page_is_shared":
 { Args: { "p_page_id": string }; Returns: boolean
+                           },
+"remove_workspace_member":
+{ Args: { "p_user_id": string,"p_workspace_id": string }; Returns: undefined
                            },
 "respond_collection_invite":
 { Args: { "p_accept": boolean,"p_invite_id": string }; Returns: string
@@ -504,11 +504,11 @@ isOneToOne: false
               "id": string,"rank": number,"total": number
             }[]
                            },
-"set_page_share_link":
-{ Args: { "p_action": string,"p_page_id": string }; Returns: string
-                           },
 "set_collection_share_link":
 { Args: { "p_action": string,"p_collection_id": string }; Returns: string
+                           },
+"set_page_share_link":
+{ Args: { "p_action": string,"p_page_id": string }; Returns: string
                            },
 "set_post_tags":
 { Args: { "p_post_id": string,"p_tag_ids": (string)[] }; Returns: undefined
