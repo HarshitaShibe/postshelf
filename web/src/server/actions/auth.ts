@@ -81,6 +81,24 @@ export async function signUpAction(_prev: AuthFormState, formData: FormData): Pr
   return { message: "Check your inbox to confirm your email, then sign in.", email };
 }
 
+export type ResendResult = { ok: true } | { ok: false; error: string };
+
+/** Sends the sign-up confirmation email again. Supabase rate-limits this per address too. */
+export async function resendConfirmationAction(rawEmail: string): Promise<ResendResult> {
+  const parsed = emailSchema.safeParse(rawEmail);
+  if (!parsed.success) return { ok: false, error: "That email address isn't valid. Start over and re-enter it." };
+  const supabase = await createClient();
+  const { error } = await supabase.auth.resend({
+    type: "signup",
+    email: parsed.data,
+    options: { emailRedirectTo: `${await siteOrigin()}/auth/callback?next=/dashboard` },
+  });
+  if (!error) return { ok: true };
+  if (error.status === 429) return { ok: false, error: "Please wait a minute before asking for another email." };
+  logger.warn("auth.resend_failed", { code: error.code, status: error.status });
+  return { ok: false, error: "Couldn't send the email. Try again in a minute." };
+}
+
 export async function requestPasswordResetAction(_prev: AuthFormState, formData: FormData): Promise<AuthFormState> {
   const parsed = emailSchema.safeParse(formData.get("email"));
   const email = String(formData.get("email") ?? "");

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 import {
@@ -12,6 +12,8 @@ import {
 } from "@/server/actions/auth";
 import { Button } from "@/components/ui/button";
 import { FieldError, Input, Label } from "@/components/ui/input";
+import { AuthCard } from "@/components/auth/auth-card";
+import { CheckInbox } from "@/components/auth/check-inbox";
 
 function FormAlert({ state }: { state: AuthFormState }) {
   if (state?.error)
@@ -96,9 +98,47 @@ export function LoginForm({ next }: { next?: string }) {
   );
 }
 
-export function SignupForm() {
-  const [state, action, pending] = useActionState(signUpAction, undefined);
-  if (state?.message) return <FormAlert state={state} />;
+/** The whole sign-up card: the form, then a "check your inbox" screen once the email is sent. */
+export function SignupPanel() {
+  const [round, setRound] = useState(0);
+  const [sentTo, setSentTo] = useState<string | null>(null);
+  if (sentTo) {
+    return (
+      <AuthCard title="One more step" subtitle="Confirm your email to open your library.">
+        <CheckInbox
+          email={sentTo}
+          onStartOver={() => {
+            setSentTo(null);
+            setRound((r) => r + 1);
+          }}
+        />
+      </AuthCard>
+    );
+  }
+  return (
+    <AuthCard
+      title="Create your library"
+      subtitle="Free while in beta. No credit card."
+      footer={
+        <>
+          Already have an account?{" "}
+          <Link href="/login" className="font-medium text-fg hover:underline">
+            Sign in
+          </Link>
+        </>
+      }
+    >
+      <SignupForm key={round} onSent={setSentTo} />
+    </AuthCard>
+  );
+}
+
+function SignupForm({ onSent }: { onSent: (email: string) => void }) {
+  const [state, action, pending] = useActionState(async (prev: AuthFormState, data: FormData) => {
+    const next = await signUpAction(prev, data);
+    if (next?.message && next.email) onSent(next.email);
+    return next;
+  }, undefined);
   return (
     <form action={action} className="space-y-4" noValidate>
       <FormAlert state={state} />
