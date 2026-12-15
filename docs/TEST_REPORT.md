@@ -114,7 +114,6 @@ _Last run: 2026-12-07, Windows 11, Node 22.17, local Supabase (Postgres 17.12), 
 
 ## Not yet covered / outstanding
 
-- Google OAuth (needs credentials).
 - Extension toolbar click reading the active tab URL (E2E uses the `?url=` path the context menu uses).
 - Pagination beyond 30 posts, custom-order move up/down, bulk scenarios.
 - Cross-browser (Firefox/WebKit) and automated accessibility audit (axe).

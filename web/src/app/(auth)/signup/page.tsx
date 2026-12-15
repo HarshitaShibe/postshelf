@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AuthCard, OrDivider } from "@/components/auth/auth-card";
-import { GoogleButton } from "@/components/auth/google-button";
+import { AuthCard } from "@/components/auth/auth-card";
 import { SignupForm } from "@/components/auth/auth-forms";
 
 export const metadata: Metadata = { title: "Create account" };
@@ -20,8 +19,6 @@ export default function SignupPage() {
         </>
       }
     >
-      <GoogleButton label="Sign up with Google" />
-      <OrDivider />
       <SignupForm />
     </AuthCard>
   );

@@ -47,7 +47,7 @@ A tour of the app, from the first visit to sharing with a team. Every screenshot
 
 ### 1. Start your library
 
-The landing page explains the idea in one sentence. **Get started** creates an account with email and password or Google; there's no LinkedIn login anywhere.
+The landing page explains the idea in one sentence. **Get started** creates an account with email and password; there's no LinkedIn login anywhere.
 
 <img src="docs/images/landing.png" alt="Landing page: Never lose an idea worth keeping" width="100%" />
 
@@ -196,7 +196,7 @@ flowchart LR
     PREV["Link previews<br/>(SSRF-safe fetch, never LinkedIn)"]
   end
   DB[("Supabase Postgres<br/>RLS on every table")]
-  AUTH["Supabase Auth<br/>(email, Google)"]
+  AUTH["Supabase Auth<br/>(email + password)"]
   WEB(("Public websites,<br/>GitHub API, YouTube oEmbed"))
 
   UI --> SA --> DB
@@ -261,13 +261,6 @@ node scripts/readme-screenshots.mjs
 ```
 
 It signs in as the demo user, lets older items fetch their previews, captures every page above (and the extension popup, loaded into Edge) into `docs/images/`, then disconnects the extension again.
-
-<details>
-<summary><b>Google sign-in locally</b></summary>
-
-Create an OAuth client in Google Cloud with the redirect URI `http://127.0.0.1:54321/auth/v1/callback`. Set `"enabled": true` for `google` in `supabase/config.jsonc`, export `SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID` and `SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET`, then run `npx supabase stop` and `npx supabase start`.
-
-</details>
 
 <details>
 <summary><b>Scripts</b> (run in <code>web/</code>)</summary>

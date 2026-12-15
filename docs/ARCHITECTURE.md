@@ -6,7 +6,7 @@ Postshelf (working name for "LinkedIn Post Organizer") is a multi-tenant SaaS we
 
 ```
 Browser ──HTTPS──▶ Next.js 16 on Vercel ─────────────▶ Supabase
-  (React 19 UI)     ├─ proxy.ts  (session refresh,       ├─ Auth (email+password, Google OAuth)
+  (React 19 UI)     ├─ proxy.ts  (session refresh,       ├─ Auth (email + password)    
                     │             route gating)          ├─ PostgREST  ◀── every query carries the
                     ├─ Server Components (reads)         │               user's JWT → RLS applies
                     ├─ Server Actions (writes, zod)      └─ Postgres 17 (RLS, constraints, RPCs)
@@ -21,7 +21,7 @@ Browser ──HTTPS──▶ Next.js 16 on Vercel ──────────
 ```
 linkedin/
 ├─ supabase/
-│  ├─ config.jsonc              # local stack config (auth redirect URLs, Google provider)
+│  ├─ config.jsonc              # local stack config (auth redirect URLs)
 │  └─ migrations/               # version-controlled schema (applied in order)
 ├─ web/                         # Next.js app
 │  ├─ src/proxy.ts              # Next 16 "proxy" (formerly middleware): session refresh + redirects
@@ -83,7 +83,7 @@ linkedin/
 
 ## Auth
 
-- Email + password, Google OAuth (Supabase provider), password reset via email link.
+- Email + password with email confirmation, password reset via email link. (Google sign-in was removed on 15 Dec 2026.)
 - `@supabase/ssr` cookie sessions. `proxy.ts` refreshes the session on every request and redirects signed-out users away from app routes (UX only — authorization is enforced by RLS).
 - `/auth/callback` exchanges PKCE codes (OAuth, confirmation, recovery); `/auth/confirm` supports token-hash email templates. All `next=` redirects pass through `safeNextPath()` (no open redirects).
 - Auth errors never reveal whether an email exists.

@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { safeNextPath } from "@/lib/safe-redirect";
 import { logger } from "@/lib/logger";
 
-/** OAuth (Google), email confirmation and password-recovery links land here with a PKCE ?code=. */
+/** Email confirmation and password-recovery links land here with a PKCE ?code=. */
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl;
   const code = searchParams.get("code");

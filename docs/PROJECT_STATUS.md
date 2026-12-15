@@ -9,7 +9,7 @@ _Last updated: 2026-12-06 (session 2)_
 | Check | Status |
 |---|---|
 | Does the app run locally? | ✅ `npx supabase start`, then `cd web; npm run dev` (also `npm run build && npm start`) |
-| Is authentication working? | ✅ Sign-up, sign-in, sign-out, protected routes and password reset (email link through Mailpit) are all E2E-tested. Google OAuth is implemented but **needs your Google credentials to test** |
+| Is authentication working? | ✅ Sign-up, sign-in, sign-out, protected routes and password reset (email link through Mailpit) are all E2E-tested. |
 | Are migrations applied correctly? | ✅ 14 migrations apply cleanly on a fresh local Postgres 17, and the generated types match the DB |
 | Are RLS policies tested? | ✅ 92 integration tests with real users through the real API (RLS, account deletion, API tokens, sharing, workspaces, pins, private notes and discussion, link source) |
 | Are completed features functional? | ✅ Verified end-to-end in a real browser, including the real extension loaded into Edge (see TEST_REPORT) |
@@ -45,7 +45,7 @@ _Last updated: 2026-12-06 (session 2)_
 
 **Authentication**
 - [x] Sign up / sign in / sign out (email + password)
-- [x] Google OAuth (code path implemented; untested without credentials)
+- [ ] ~~Google OAuth~~ removed at your request (15 Dec 2026)
 - [x] Password recovery (E2E-tested with Mailpit)
 - [x] Protected routes (proxy redirect + server-side `requireUser` + RLS)
 - [x] Per-user data isolation (RLS + composite FKs, tested)
@@ -94,7 +94,7 @@ _Last updated: 2026-12-06 (session 2)_
 
 1. **Product name & domain**: "LinkedIn" can't be in a product name (trademark). The working name is "Postshelf"; change it in `web/src/lib/site.ts` and `extension/manifest.json`. (D-010)
 2. ~~GitHub repository~~ ✅ Done: pushed to HarshitaShibe/postshelf. Note that the repo is **public**; nothing secret is in it. If you'd rather keep it private, switch it in GitHub → Settings → Danger Zone. CI still runs on private repos (free minutes apply).
-3. **Google OAuth**: a Google Cloud OAuth client (ID + secret), so I can test Google sign-in.
+3. ~~Google OAuth~~ Removed: sign-in is email + password only.
 4. **Deployment go-ahead**: Supabase + Vercel projects (free tiers are fine). I won't create accounts or deploy without your explicit approval.
 5. **Email sending**: an SMTP provider for production auth emails (the free tiers of Resend or Postmark are fine).
 6. **Chrome Web Store** (later): publishing needs a developer account (one-time $5 fee). That is your call.

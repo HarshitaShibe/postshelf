@@ -13,12 +13,3 @@ export function AuthCard({ title, subtitle, children, footer }: { title: string;
   );
 }
 
-export function OrDivider() {
-  return (
-    <div className="my-5 flex items-center gap-3 text-[11px] font-medium uppercase tracking-wider text-faint">
-      <span className="h-px flex-1 bg-border" />
-      or
-      <span className="h-px flex-1 bg-border" />
-    </div>
-  );
-}

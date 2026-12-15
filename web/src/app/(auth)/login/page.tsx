@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AuthCard, OrDivider } from "@/components/auth/auth-card";
-import { GoogleButton } from "@/components/auth/google-button";
+import { AuthCard } from "@/components/auth/auth-card";
 import { LoginForm } from "@/components/auth/auth-forms";
 import { safeNextPath } from "@/lib/safe-redirect";
 
@@ -28,8 +27,6 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
           You were signed out because that account no longer exists. Sign in with another account or create a new one.
         </p>
       )}
-      <GoogleButton next={next} />
-      <OrDivider />
       <LoginForm next={next} />
     </AuthCard>
   );

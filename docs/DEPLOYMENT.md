@@ -67,22 +67,11 @@ Link previews make outbound HTTPS requests from Vercel's servers to the saved si
      That allows about 500 emails a day. Enter the app password yourself; never paste it into chat or into the repository.
    - **Brevo** (free, 300 emails a day) works by verifying a single sender address. Emails sent "from" a Gmail address through another service are more likely to land in spam.
    - **Resend** needs a domain you own before it can email anyone except you, so it isn't an option without a domain.
-5. **Google sign-in**
-   1. In Google Cloud Console, create a project. In **OAuth consent screen**, fill in:
-      - app name **Postshelf** and your support email;
-      - home page `https://<app>`;
-      - privacy policy `https://<app>/privacy`;
-      - authorised domain `<app>`. `vercel.app` is a public suffix, so your own subdomain counts as your domain.
-   2. Create an **OAuth client ID** (type *Web application*) with the authorised redirect URI `https://<ref>.supabase.co/auth/v1/callback`.
-   3. Paste the client ID and secret into **Supabase → Authentication → Sign In / Providers → Google**.
-   4. **Publish** the consent screen ("In production"). The app asks only for name, email and profile picture, which Google treats as non-sensitive, so no security review is needed. If Google asks you to verify the domain, add the verification tag it gives you and tell Claude where it goes.
-   5. Google's sign-in screen will say "continue to `<ref>.supabase.co`". Showing your own address there needs Supabase's paid custom-domain add-on.
 
 ## 4. Smoke test the live site (you and Claude)
 
 - [ ] The landing page loads over HTTPS, and `curl -I https://<app>` shows the security headers.
 - [ ] Sign up with email: the confirmation email arrives, and its link signs you in.
-- [ ] Google sign-in works.
 - [ ] Password reset: email → link → new password works.
 - [ ] Save a link; the duplicate warning appears on a second save. Then try collection, tag, search, favorite, archive and delete.
 - [ ] A second account can't open the first account's item (its URL gives 404).
@@ -150,7 +139,6 @@ Practise a restore into a spare free project once, so you know it works before y
 - [ ] Vercel project deployed with the environment variables
 - [ ] Site URL and redirect URLs set; email templates updated
 - [ ] SMTP connected (Gmail app password or Brevo)
-- [ ] Google OAuth client created and consent screen published
 - [ ] Smoke test passed on the live site
 - [ ] Backup secrets added and one backup run succeeded
 - [x] Privacy policy finalised, with a contact email for privacy requests
