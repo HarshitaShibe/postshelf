@@ -6,11 +6,11 @@ import { PALETTES, PALETTE_KEY, isPalette, type PaletteId } from "@/lib/palettes
 import { cn } from "@/lib/utils";
 
 const listeners = new Set<() => void>();
-function subscribe(fn: () => void) {
+export function subscribePalette(fn: () => void) {
   listeners.add(fn);
   return () => listeners.delete(fn);
 }
-function read(): PaletteId {
+export function readPalette(): PaletteId {
   const v = document.documentElement.getAttribute("data-palette");
   return isPalette(v) ? v : "classic";
 }
@@ -29,9 +29,9 @@ export function setPalette(id: PaletteId) {
 
 /** Swatches for the app's colour themes. Saved on this device. */
 export function PalettePicker({ className }: { className?: string }) {
-  const current = useSyncExternalStore(subscribe, read, () => "classic" as PaletteId);
+  const current = useSyncExternalStore(subscribePalette, readPalette, () => "classic" as PaletteId);
   return (
-    <div role="radiogroup" aria-label="Colour theme" className={cn("grid grid-cols-3 gap-2 sm:grid-cols-6", className)}>
+    <div role="radiogroup" aria-label="Colour theme" className={cn("grid grid-cols-4 gap-2 sm:grid-cols-7", className)}>
       {PALETTES.map((p) => {
         const active = current === p.id;
         return (

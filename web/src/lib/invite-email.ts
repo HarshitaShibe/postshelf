@@ -68,19 +68,19 @@ export function buildInviteEmail(input: InviteEmailInput): InviteEmail {
     eyebrow: input.kind === "workspace" ? "Workspace invitation" : "Collection invitation",
     headingHtml: `${e(name || email || "Someone")} invited you to “${e(space)}”`,
     bodyHtml:
-      emailText.p(`<strong style="color:#18181b">${e(who)}</strong> wants to share ${input.kind === "workspace" ? "a workspace" : "a collection"} with you on ${e(APP_NAME)}, where they keep the posts, articles and papers worth saving.`) +
-      `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:18px 0 4px;background:#f7f7fa;border:1px solid #ececf1;border-radius:12px"><tr>
+      emailText.p(`<strong style="color:#0a0a0a">${e(who)}</strong> wants to share ${input.kind === "workspace" ? "a workspace" : "a collection"} with you on ${e(APP_NAME)}, where they keep the posts, articles and papers worth saving.`) +
+      `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:18px 0 4px;background:#fafafa;border:1px solid #eeeeee;border-radius:12px"><tr>
         <td style="padding:14px 16px">
-          <p style="margin:0;font-size:12px;color:#8a8a94">${input.kind === "workspace" ? "Workspace" : "Collection"}</p>
-          <p style="margin:2px 0 0;font-size:16px;font-weight:600;color:#18181b">${e(space)}</p>
+          <p style="margin:0;font-size:12px;color:#737373">${input.kind === "workspace" ? "Workspace" : "Collection"}</p>
+          <p style="margin:2px 0 0;font-size:17px;font-weight:600;color:#0a0a0a">${e(space)}</p>
         </td>
         <td align="right" style="padding:14px 16px">
-          <span style="display:inline-block;padding:4px 10px;border-radius:999px;background:#eef0ff;color:#4f46e5;font-size:12px;font-weight:600;text-transform:capitalize">${e(roleLabel)}</span>
+          <span style="display:inline-block;padding:4px 10px;border-radius:999px;background:#0a0a0a;color:#ffffff;font-size:12px;font-weight:600;text-transform:capitalize">${e(roleLabel)}</span>
         </td>
       </tr></table>` +
-      `<p style="margin:10px 0 0;font-size:13.5px;line-height:1.6;color:#6b6b75">${e(access)}</p>`,
+      `<p style="margin:10px 0 0;font-size:13.5px;line-height:1.6;color:#525252">${e(access)}</p>`,
     button: { href: link, label: "Accept invitation" },
-    afterHtml: `<p style="margin:14px 0 0;font-size:13.5px;line-height:1.6;color:#6b6b75">Sign in with this email address, or create a free account with it, then accept under “Shared with you”.</p>`,
+    afterHtml: `<p style="margin:14px 0 0;font-size:14px;line-height:1.6;color:#525252">Sign in with this email address, or create a free account with it, then accept under “Shared with you”.</p>`,
     footnoteHtml: `You got this because ${e(who)} invited this address on ${e(APP_NAME)}. If you weren't expecting it, you can ignore this email. Nothing happens unless you accept.`,
   });
 

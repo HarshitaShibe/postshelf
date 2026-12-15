@@ -30,33 +30,9 @@
   color-scheme: light;
 }
 
-/* Forces the light tokens inside a scoped preview, even under html.dark. */
-.light-scope {
-  --bg: #fbfbfa;
-  --surface: #ffffff;
-  --surface-2: #f4f4f2;
-  --surface-3: #ebebe8;
-  --fg: #18181b;
-  --muted: #62626b;
-  --faint: #9a9aa2;
-  --border: #e6e6e3;
-  --border-strong: #d4d4d0;
-  --accent: #4f46e5;
-  --accent-fg: #ffffff;
-  --accent-soft: #eef0ff;
-  --danger: #dc2626;
-  --danger-soft: #fef2f2;
-  --success: #16a34a;
-  --warning: #b45309;
-  --ring: rgb(79 70 229 / 0.35);
-  --shadow-sm: 0 1px 2px rgb(16 16 20 / 0.04), 0 1px 1px rgb(16 16 20 / 0.03);
-  --shadow-md: 0 8px 24px -6px rgb(16 16 20 / 0.12), 0 2px 6px rgb(16 16 20 / 0.05);
-  color-scheme: light;
-}
-
 /* Colour themes (palettes). Chosen in Settings → Appearance, stored per device.
- * Light rules sit before .dark so dark mode wins on <html>; scoped wrappers
- * (the landing demo) get their dark variant from the `.dark [data-palette]` rules below. */
+ * Light rules sit before .dark so dark mode wins on <html>. */
+[data-palette="mono"] { --bg: #fafafa; --surface-2: #f4f4f5; --surface-3: #e9e9eb; --border: #e4e4e7; --border-strong: #d4d4d8; --accent: #18181b; --accent-fg: #ffffff; --accent-soft: #ececee; --ring: rgb(24 24 27 / 0.3); }
 [data-palette="ocean"] { --bg: #f7fafc; --surface-2: #eef4f8; --surface-3: #e2ebf2; --border: #e1e8ee; --border-strong: #cdd8e1; --accent: #0369a1; --accent-fg: #ffffff; --accent-soft: #e6f3fb; --ring: rgb(3 105 161 / 0.35); }
 [data-palette="forest"] { --bg: #f8faf7; --surface-2: #eff4ee; --surface-3: #e3ebe1; --border: #e2e8df; --border-strong: #cfd9cb; --accent: #047857; --accent-fg: #ffffff; --accent-soft: #e7f6ef; --ring: rgb(4 120 87 / 0.35); }
 [data-palette="sunset"] { --bg: #fcfaf7; --surface-2: #f7f1ea; --surface-3: #efe6dc; --border: #ece4da; --border-strong: #ddd1c3; --accent: #c2410c; --accent-fg: #ffffff; --accent-soft: #fdf0e7; --ring: rgb(194 65 12 / 0.35); }
@@ -86,11 +62,12 @@
   color-scheme: dark;
 }
 
-.dark[data-palette="ocean"], .dark [data-palette="ocean"]:not(.light-scope) { --bg: #0a0e12; --surface: #10161c; --surface-2: #151d24; --surface-3: #1d2730; --border: #1f2a33; --border-strong: #2b3843; --accent: #38bdf8; --accent-fg: #0a0e12; --accent-soft: rgb(56 189 248 / 0.13); --ring: rgb(56 189 248 / 0.45); }
-.dark[data-palette="forest"], .dark [data-palette="forest"]:not(.light-scope) { --bg: #0a0d0b; --surface: #111613; --surface-2: #161d19; --surface-3: #1e2822; --border: #202a24; --border-strong: #2c3830; --accent: #34d399; --accent-fg: #0a0d0b; --accent-soft: rgb(52 211 153 / 0.13); --ring: rgb(52 211 153 / 0.45); }
-.dark[data-palette="sunset"], .dark [data-palette="sunset"]:not(.light-scope) { --bg: #0f0c0a; --surface: #171310; --surface-2: #1e1915; --surface-3: #28211b; --border: #2a231d; --border-strong: #382f27; --accent: #fb923c; --accent-fg: #0f0c0a; --accent-soft: rgb(251 146 60 / 0.13); --ring: rgb(251 146 60 / 0.45); }
-.dark[data-palette="rose"], .dark [data-palette="rose"]:not(.light-scope) { --bg: #0f0b0c; --surface: #171113; --surface-2: #1e1619; --surface-3: #281e22; --border: #2a2024; --border-strong: #382b30; --accent: #fb7185; --accent-fg: #0f0b0c; --accent-soft: rgb(251 113 133 / 0.13); --ring: rgb(251 113 133 / 0.45); }
-.dark[data-palette="lavender"], .dark [data-palette="lavender"]:not(.light-scope) { --bg: #0c0b10; --surface: #131218; --surface-2: #1a1820; --surface-3: #23202b; --border: #25222e; --border-strong: #332f3d; --accent: #a78bfa; --accent-fg: #0c0b10; --accent-soft: rgb(167 139 250 / 0.13); --ring: rgb(167 139 250 / 0.45); }
+.dark[data-palette="mono"], .dark [data-palette="mono"] { --bg: #09090b; --surface: #111113; --surface-2: #18181b; --surface-3: #222225; --border: #27272a; --border-strong: #3f3f46; --accent: #fafafa; --accent-fg: #09090b; --accent-soft: rgb(250 250 250 / 0.1); --ring: rgb(250 250 250 / 0.35); }
+.dark[data-palette="ocean"], .dark [data-palette="ocean"] { --bg: #0a0e12; --surface: #10161c; --surface-2: #151d24; --surface-3: #1d2730; --border: #1f2a33; --border-strong: #2b3843; --accent: #38bdf8; --accent-fg: #0a0e12; --accent-soft: rgb(56 189 248 / 0.13); --ring: rgb(56 189 248 / 0.45); }
+.dark[data-palette="forest"], .dark [data-palette="forest"] { --bg: #0a0d0b; --surface: #111613; --surface-2: #161d19; --surface-3: #1e2822; --border: #202a24; --border-strong: #2c3830; --accent: #34d399; --accent-fg: #0a0d0b; --accent-soft: rgb(52 211 153 / 0.13); --ring: rgb(52 211 153 / 0.45); }
+.dark[data-palette="sunset"], .dark [data-palette="sunset"] { --bg: #0f0c0a; --surface: #171310; --surface-2: #1e1915; --surface-3: #28211b; --border: #2a231d; --border-strong: #382f27; --accent: #fb923c; --accent-fg: #0f0c0a; --accent-soft: rgb(251 146 60 / 0.13); --ring: rgb(251 146 60 / 0.45); }
+.dark[data-palette="rose"], .dark [data-palette="rose"] { --bg: #0f0b0c; --surface: #171113; --surface-2: #1e1619; --surface-3: #281e22; --border: #2a2024; --border-strong: #382b30; --accent: #fb7185; --accent-fg: #0f0b0c; --accent-soft: rgb(251 113 133 / 0.13); --ring: rgb(251 113 133 / 0.45); }
+.dark[data-palette="lavender"], .dark [data-palette="lavender"] { --bg: #0c0b10; --surface: #131218; --surface-2: #1a1820; --surface-3: #23202b; --border: #25222e; --border-strong: #332f3d; --accent: #a78bfa; --accent-fg: #0c0b10; --accent-soft: rgb(167 139 250 / 0.13); --ring: rgb(167 139 250 / 0.45); }
 
 
 @theme inline {

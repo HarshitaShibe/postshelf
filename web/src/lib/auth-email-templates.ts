@@ -26,10 +26,10 @@ export function authEmailTemplates(): AuthTemplate[] {
         eyebrow: "Welcome",
         headingHtml: "Confirm your email to open your library",
         bodyHtml:
-          emailText.p(`Thanks for signing up for ${APP_NAME}. Confirm <strong style="color:#18181b">{{ .Email }}</strong> and you'll land in your library, signed in.`) +
+          emailText.p(`Thanks for signing up for ${APP_NAME}. Confirm <strong style="color:#0a0a0a">{{ .Email }}</strong> and you'll land in your library, signed in.`) +
           emailText.p("Then save your first post, article or paper, add a note on why it matters, and find it again whenever you need it."),
         button: { href: `${SITE}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next=/dashboard`, label: "Confirm my email" },
-        afterHtml: `<p style="margin:14px 0 0;font-size:13.5px;line-height:1.6;color:#6b6b75">The link works once and expires after an hour. You can open it in any browser.</p>`,
+        afterHtml: `<p style="margin:14px 0 0;font-size:14px;line-height:1.6;color:#525252">The link works once and expires after an hour. You can open it in any browser.</p>`,
         footnoteHtml: `You got this because someone signed up for ${APP_NAME} with {{ .Email }}. If that wasn't you, ignore this email and the account won't be activated.`,
       }),
     },
@@ -41,9 +41,9 @@ export function authEmailTemplates(): AuthTemplate[] {
         preheader: "Choose a new password for your library.",
         eyebrow: "Password reset",
         headingHtml: "Reset your password",
-        bodyHtml: emailText.p(`Someone asked to reset the password for <strong style="color:#18181b">{{ .Email }}</strong> on ${APP_NAME}. If that was you, choose a new one below.`),
+        bodyHtml: emailText.p(`Someone asked to reset the password for <strong style="color:#0a0a0a">{{ .Email }}</strong> on ${APP_NAME}. If that was you, choose a new one below.`),
         button: { href: `${SITE}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery`, label: "Choose a new password" },
-        afterHtml: `<p style="margin:14px 0 0;font-size:13.5px;line-height:1.6;color:#6b6b75">The link works once and expires after an hour.</p>`,
+        afterHtml: `<p style="margin:14px 0 0;font-size:14px;line-height:1.6;color:#525252">The link works once and expires after an hour.</p>`,
         footnoteHtml: "If you didn't ask for this, ignore this email. Your password won't change.",
       }),
     },

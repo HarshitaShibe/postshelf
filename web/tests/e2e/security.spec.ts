@@ -37,6 +37,12 @@ test("pages send a nonce CSP + security headers and nothing is blocked by it", a
   // Client-side interactivity works (React hydrated under the CSP).
   await page.getByRole("radio", { name: "Dark theme" }).first().click();
   await expect(page.locator("html")).toHaveClass(/\bdark\b/);
+  // Colour theme from the sidebar's Theme menu applies and survives a reload (boot script runs under the CSP).
+  await page.getByRole("button", { name: "Theme" }).click();
+  await page.getByRole("dialog", { name: "Appearance" }).getByRole("radio", { name: "Forest" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-palette", "forest");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-palette", "forest");
 
   expect(violations).toEqual([]);
 });

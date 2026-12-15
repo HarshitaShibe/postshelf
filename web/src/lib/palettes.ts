@@ -1,6 +1,7 @@
 /** Colour themes for the app. "classic" is the default (no attribute set). */
 export const PALETTES = [
   { id: "classic", label: "Classic", accent: "#4f46e5", tint: "#f4f4f2" },
+  { id: "mono", label: "Mono", accent: "#18181b", tint: "#f4f4f5" },
   { id: "ocean", label: "Ocean", accent: "#0369a1", tint: "#eef4f8" },
   { id: "forest", label: "Forest", accent: "#047857", tint: "#eff4ee" },
   { id: "sunset", label: "Sunset", accent: "#c2410c", tint: "#f7f1ea" },

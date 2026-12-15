@@ -7,7 +7,7 @@ import { Archive, FolderPlus, NotebookPen, Hash, Inbox, LayoutGrid, Library, Log
 import { Brand } from "@/components/brand";
 import { Button } from "@/components/ui/button";
 import { ColorDot, Kbd } from "@/components/ui/misc";
-import { ThemeToggle } from "./theme-toggle";
+import { AppearanceMenu } from "./appearance-menu";
 import { useLibrary } from "./library-context";
 import { CollectionFormDialog } from "./collection-form-dialog";
 import { WorkspaceSwitcher } from "./workspace-switcher";
@@ -272,7 +272,7 @@ function SidebarInner({ user }: { user: ShellUser }) {
           </div>
         </div>
         <div className="mt-2 flex items-center justify-between gap-2 px-1">
-          <ThemeToggle />
+          <AppearanceMenu />
           <div className="flex items-center gap-0.5">
             <Link href="/settings" aria-label="Settings" title="Settings" className={cn("rounded-md p-1.5 text-faint hover:bg-surface-2 hover:text-fg", pathname === "/settings" && "text-fg")}>
               <Settings className="h-4 w-4" />

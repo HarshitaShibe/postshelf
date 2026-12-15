@@ -9,7 +9,6 @@ import { DemoLibrary } from "@/components/landing/demo-library";
 import { HowItWorks } from "@/components/landing/how-it-works";
 import { SpotlightGrid } from "@/components/landing/spotlight-grid";
 import { APP_NAME, APP_TAGLINE, CONTACT_EMAIL } from "@/lib/site";
-import { ThemeShowcase } from "@/components/landing/theme-showcase";
 import { UseCases } from "@/components/landing/use-cases";
 import { cn } from "@/lib/utils";
 
@@ -64,7 +63,7 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
         <div className="landing-header mx-auto grid h-12 max-w-7xl grid-cols-[1fr_auto] items-center rounded-full border border-border/80 bg-surface/70 pl-3.5 pr-1.5 shadow-[0_1px_2px_rgb(16_16_20/0.04),0_8px_24px_-12px_rgb(16_16_20/0.12)] backdrop-blur-xl md:grid-cols-[1fr_auto_1fr] sm:pl-4">
           <Brand />
           <nav aria-label="Page sections" className="hidden items-center gap-1 md:flex">
-            {[["How it works", "#how"], ["Use cases", "#use-cases"], ["Themes", "#themes"], ["FAQ", "#faq"], ["Privacy", "#privacy"]].map(([label, href]) => (
+            {[["How it works", "#how"], ["Use cases", "#use-cases"], ["FAQ", "#faq"], ["Privacy", "#privacy"]].map(([label, href]) => (
               <a key={href} href={href} className="rounded-full px-3 py-1 text-[13.5px] text-muted transition-colors hover:bg-surface-2 hover:text-fg">
                 {label}
               </a>
@@ -184,13 +183,6 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
               </div>
             ))}
           </SpotlightGrid>
-        </section>
-
-        {/* Themes */}
-        <section id="themes" className="mx-auto max-w-6xl scroll-mt-24 px-6 pb-24 sm:pb-32">
-          <div className="landing-reveal">
-            <ThemeShowcase />
-          </div>
         </section>
 
         {/* Privacy band */}

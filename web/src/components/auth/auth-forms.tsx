@@ -2,7 +2,7 @@
 
 import { useActionState, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, TriangleAlert } from "lucide-react";
 import {
   requestPasswordResetAction,
   signInAction,
@@ -16,6 +16,20 @@ import { AuthCard } from "@/components/auth/auth-card";
 import { CheckInbox } from "@/components/auth/check-inbox";
 
 function FormAlert({ state }: { state: AuthFormState }) {
+  if (state?.exists)
+    return (
+      <div role="alert" className="rounded-lg border border-warning/30 bg-warning/10 px-3 py-3 text-[13px] text-fg">
+        <p className="flex items-start gap-2 font-medium">
+          <TriangleAlert className="mt-px h-4 w-4 shrink-0 text-warning" aria-hidden />
+          {state.error}
+        </p>
+        <p className="mt-1 pl-6 text-muted">
+          <Link href="/login" className="font-medium text-fg underline underline-offset-4">Sign in instead</Link>
+          {" · "}
+          <Link href="/forgot-password" className="font-medium text-fg underline underline-offset-4">Reset your password</Link>
+        </p>
+      </div>
+    );
   if (state?.error)
     return (
       <div role="alert" className="rounded-lg border border-danger/20 bg-danger-soft px-3 py-2.5 text-[13px] text-danger">

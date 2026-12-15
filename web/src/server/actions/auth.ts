@@ -9,7 +9,18 @@ import { safeNextPath } from "@/lib/safe-redirect";
 import { publicEnv } from "@/lib/env";
 import { logger } from "@/lib/logger";
 
-export type AuthFormState = { error?: string; message?: string; fieldErrors?: Record<string, string>; email?: string } | undefined;
+export type AuthFormState =
+  | {
+      error?: string;
+      message?: string;
+      fieldErrors?: Record<string, string>;
+      email?: string;
+      /** Sign-up hit an address that already has an account. */
+      exists?: boolean;
+    }
+  | undefined;
+
+const ACCOUNT_EXISTS = "An account with this email already exists.";
 
 function firstErrors(issues: ReadonlyArray<{ path: ReadonlyArray<PropertyKey>; message: string }>) {
   const out: Record<string, string> = {};
@@ -73,11 +84,15 @@ export async function signUpAction(_prev: AuthFormState, formData: FormData): Pr
   if (error) {
     if (error.code === "weak_password") return { fieldErrors: { password: error.message }, email };
     if (error.status === 429) return { error: "Too many attempts. Wait a minute and try again.", email };
-    if (error.code === "user_already_exists") return { error: "An account with this email already exists. Sign in instead.", email };
+    if (error.code === "user_already_exists") return { error: ACCOUNT_EXISTS, exists: true, email };
     logger.warn("auth.sign_up_failed", { code: error.code, status: error.status });
     return { error: "Could not create your account. Please try again.", email };
   }
   if (data.session) redirect("/dashboard");
+  // With email confirmation on, Supabase answers a sign-up for an already
+  // confirmed address with a placeholder user that has no identities, and sends
+  // nothing. Say so, instead of pretending a confirmation email is on its way.
+  if (data.user && (data.user.identities?.length ?? 0) === 0) return { error: ACCOUNT_EXISTS, exists: true, email };
   return { message: "Check your inbox to confirm your email, then sign in.", email };
 }
 
