@@ -105,13 +105,6 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
               </Link>
               <Link href="/login" className={cn(buttonClasses("outline", "lg"), "rounded-full px-6")}>I have an account</Link>
             </div>
-            <ul className="landing-rise mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] text-faint" style={{ animationDelay: "720ms" }}>
-              {["No credit card", "Any email address", "Export any time"].map((t) => (
-                <li key={t} className="inline-flex items-center gap-1.5">
-                  <Check className="h-3.5 w-3.5 text-success" aria-hidden /> {t}
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
