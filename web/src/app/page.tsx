@@ -1,29 +1,64 @@
+import { Fragment } from "react";
 import Link from "next/link";
-import { Bookmark, FolderOpen, Layers, Lock, Search, StickyNote } from "lucide-react";
+import { Inter } from "next/font/google";
+import { ArrowRight, Bookmark, EyeOff, FolderOpen, Layers, Lock, Search, ShieldCheck, StickyNote, Trash2 } from "lucide-react";
 import { Brand } from "@/components/brand";
+import { SourceIcon } from "@/components/app/source-badge";
 import { buttonClasses } from "@/components/ui/button";
+import { DemoLibrary } from "@/components/landing/demo-library";
+import { HowItWorks } from "@/components/landing/how-it-works";
+import { SpotlightGrid } from "@/components/landing/spotlight-grid";
 import { APP_NAME, APP_TAGLINE } from "@/lib/site";
+import { cn } from "@/lib/utils";
+
+/*
+ * OpenAI's own typeface (OpenAI Sans) is proprietary, so the landing page uses
+ * Inter, the closest freely licensed neo-grotesk, with the same tight display
+ * tracking. next/font self-hosts it, so the CSP's font-src 'self' still holds.
+ */
+const inter = Inter({ subsets: ["latin"], variable: "--font-landing", display: "swap" });
 
 const FEATURES = [
-  { icon: Bookmark, title: "Save from LinkedIn in a click", body: "Right-click a post with the browser extension, or paste its link. No LinkedIn login and no scraping." },
-  { icon: Layers, title: "More than LinkedIn", body: "Articles, research papers, GitHub repositories and YouTube videos live in the same library, filterable by source." },
-  { icon: FolderOpen, title: "Collections and tags", body: "File things into collections like “Hiring” or “Thesis”, tag across them, and pin the ones you use most." },
-  { icon: Search, title: "Search your own words", body: "Find anything by its title, your notes, the author or the website, not by scrolling a feed." },
-  { icon: StickyNote, title: "Your notes stay yours", body: "If a post is deleted later, the title, notes and tags you wrote are still here. We keep the link, not a copy of the post." },
-  { icon: Lock, title: "Private by design", body: "We store links and what you write. Post text is never collected, and nothing is tracked." },
+  { icon: Bookmark, title: "Save in a click", body: "Right-click a post with the browser extension, or paste its link. No LinkedIn login and no scraping.", glow: "from-indigo-400/40" },
+  { icon: Layers, title: "More than LinkedIn", body: "Articles, research papers, GitHub repositories and YouTube videos live in the same library.", glow: "from-amber-400/40" },
+  { icon: FolderOpen, title: "Collections and tags", body: "File things into “Hiring” or “Thesis”, tag across them, and pin the ones you use most.", glow: "from-emerald-400/40" },
+  { icon: Search, title: "Search your own words", body: "Find anything by its title, your notes, the author or the website, not by scrolling a feed.", glow: "from-sky-400/40" },
+  { icon: StickyNote, title: "Your notes stay yours", body: "If a post is deleted later, the title, notes and tags you wrote are still here.", glow: "from-rose-400/40" },
+  { icon: Lock, title: "Private by design", body: "We store links and what you write. Post text is never collected, and nothing is tracked.", glow: "from-violet-400/40" },
+];
+
+const SOURCES = [
+  { s: "linkedin" as const, label: "LinkedIn posts" },
+  { s: "paper" as const, label: "Research papers" },
+  { s: "github" as const, label: "GitHub repositories" },
+  { s: "youtube" as const, label: "YouTube videos" },
+  { s: "article" as const, label: "Articles and blogs" },
+  { s: "article" as const, label: "Newsletters" },
+  { s: "paper" as const, label: "Docs and guides" },
+];
+
+const PROMISES = [
+  { icon: EyeOff, title: "No scraping", body: "We never read LinkedIn pages or your cookies. You choose what to save." },
+  { icon: ShieldCheck, title: "Only what you write", body: "A link, a title and your notes. That's all we keep." },
+  { icon: Trash2, title: "Leave any time", body: "Export everything, or delete your account and all of its data." },
 ];
 
 export default async function LandingPage({ searchParams }: PageProps<"/">) {
   const { account } = await searchParams;
+  const words = APP_TAGLINE.split(" ");
+
   return (
-    <div className="relative min-h-dvh overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[480px] bg-[radial-gradient(50%_55%_at_50%_0%,var(--accent-soft),transparent)] opacity-70" />
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-        <Brand />
-        <nav className="flex items-center gap-2">
-          <Link href="/login" className={buttonClasses("ghost")}>Sign in</Link>
-          <Link href="/signup" className={buttonClasses("primary")}>Get started</Link>
-        </nav>
+    <div className={cn(inter.variable, "landing relative min-h-dvh overflow-x-clip")}>
+      <header className="sticky top-0 z-30 border-b border-transparent bg-bg/70 backdrop-blur-xl supports-[backdrop-filter]:bg-bg/55">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+          <Brand />
+          <nav className="flex items-center gap-1 sm:gap-2">
+            <a href="#how" className={cn(buttonClasses("ghost"), "hidden sm:inline-flex")}>How it works</a>
+            <a href="#privacy" className={cn(buttonClasses("ghost"), "hidden sm:inline-flex")}>Privacy</a>
+            <Link href="/login" className={buttonClasses("ghost")}>Sign in</Link>
+            <Link href="/signup" className={cn(buttonClasses("primary"), "rounded-full px-4")}>Get started</Link>
+          </nav>
+        </div>
       </header>
 
       <main>
@@ -32,38 +67,133 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
             Your account and all of its data have been deleted.
           </p>
         )}
-        <section className="mx-auto max-w-3xl px-6 pb-20 pt-16 text-center sm:pt-24">
-          <p className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted shadow-sm">
-            <span className="h-1.5 w-1.5 rounded-full bg-success" /> Free during beta
-          </p>
-          <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-6xl">{APP_TAGLINE}</h1>
-          <p className="mx-auto mt-5 max-w-xl text-pretty text-lg text-muted">
-            You find a brilliant LinkedIn post today. Three months later it&apos;s buried. Save it to Postshelf with your notes, alongside the articles, papers and videos worth keeping, and find it again in seconds.
-          </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link href="/signup" className={buttonClasses("primary", "lg")}>Start your library</Link>
-            <Link href="/login" className={buttonClasses("outline", "lg")}>I have an account</Link>
+
+        {/* Hero */}
+        <section className="relative px-6 pb-24 pt-14 sm:pt-24">
+          <div aria-hidden className="landing-drift pointer-events-none absolute inset-x-0 -top-24 -z-10 mx-auto h-[760px] max-w-[1400px] bg-[url(/landing/aurora.svg)] bg-cover bg-center opacity-60 [mask-image:radial-gradient(60%_60%_at_50%_40%,black,transparent)] dark:opacity-30" />
+          <div className="mx-auto max-w-4xl text-center">
+            <p className="landing-rise mx-auto mb-7 inline-flex items-center gap-2 rounded-full border border-border bg-surface/70 px-3.5 py-1 text-xs text-muted shadow-sm backdrop-blur">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60" />
+                <span className="relative h-1.5 w-1.5 rounded-full bg-success" />
+              </span>
+              Free during beta
+            </p>
+            <h1 className="landing-display text-balance text-[44px] font-semibold leading-[1.02] sm:text-7xl lg:text-[88px]">
+              {words.map((w, i) => (
+                <Fragment key={i}>
+                  <span className="landing-word" style={{ animationDelay: `${120 + i * 70}ms` }}>{w}</span>{" "}
+                </Fragment>
+              ))}
+            </h1>
+            <p className="landing-rise mx-auto mt-7 max-w-2xl text-pretty text-lg leading-relaxed text-muted sm:text-xl" style={{ animationDelay: "520ms" }}>
+              That brilliant post you found today is buried in three months. Save it to {APP_NAME} with your notes, next to the articles, papers and videos worth keeping, and find it again in seconds.
+            </p>
+            <div className="landing-rise mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row" style={{ animationDelay: "640ms" }}>
+              <Link href="/signup" className={cn(buttonClasses("primary", "lg"), "group rounded-full px-6")}>
+                Start your library
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
+              </Link>
+              <Link href="/login" className={cn(buttonClasses("outline", "lg"), "rounded-full px-6")}>I have an account</Link>
+            </div>
+          </div>
+
+          <div className="landing-rise mx-auto mt-16 max-w-6xl sm:mt-20" style={{ animationDelay: "780ms" }}>
+            <DemoLibrary />
           </div>
         </section>
 
-        <section className="mx-auto max-w-5xl px-6 pb-24">
-          <div className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map(({ icon: Icon, title, body }) => (
-              <div key={title} className="bg-surface p-6">
-                <Icon className="h-5 w-5 text-fg" strokeWidth={1.75} aria-hidden />
-                <h2 className="mt-4 text-[15px] font-semibold tracking-tight">{title}</h2>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted">{body}</p>
+        {/* Sources marquee */}
+        <section aria-label="What you can save" className="border-y border-border bg-surface/50 py-6">
+          <div className="landing-marquee-mask overflow-hidden">
+            <div className="landing-marquee flex w-max gap-3">
+              {[...SOURCES, ...SOURCES].map((x, i) => (
+                <span key={i} aria-hidden={i >= SOURCES.length || undefined} className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm text-muted shadow-sm">
+                  <SourceIcon source={x.s} />
+                  {x.label}
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* How it works */}
+        <section id="how" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:py-32">
+          <div className="landing-reveal max-w-2xl">
+            <p className="text-sm font-medium text-accent">How it works</p>
+            <h2 className="landing-display mt-3 text-balance text-4xl font-semibold leading-[1.05] sm:text-5xl">Three steps from “I’ll read this later” to actually finding it.</h2>
+          </div>
+          <div className="landing-reveal mt-14">
+            <HowItWorks />
+          </div>
+        </section>
+
+        {/* Features */}
+        <section className="mx-auto max-w-6xl px-6 pb-24 sm:pb-32">
+          <div className="landing-reveal mx-auto max-w-2xl text-center">
+            <h2 className="landing-display text-balance text-4xl font-semibold leading-[1.05] sm:text-5xl">A library that remembers why you saved it.</h2>
+            <p className="mt-4 text-lg text-muted">Everything you need to keep ideas, and nothing that gets in the way.</p>
+          </div>
+          <SpotlightGrid className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {FEATURES.map(({ icon: Icon, title, body, glow }) => (
+              <div key={title} data-spot className="landing-reveal landing-spot group relative overflow-hidden rounded-3xl border border-border bg-surface p-7 transition-transform duration-300 hover:-translate-y-1">
+                <div aria-hidden className={cn("pointer-events-none absolute -left-10 -top-10 h-32 w-32 rounded-full bg-gradient-to-br to-transparent blur-2xl transition-opacity duration-500 group-hover:opacity-100", glow, "opacity-50")} />
+                <span className="relative inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-border bg-surface shadow-sm">
+                  <Icon className="h-5 w-5 text-fg" strokeWidth={1.75} aria-hidden />
+                </span>
+                <h3 className="relative mt-6 text-lg font-semibold tracking-tight">{title}</h3>
+                <p className="relative mt-2 text-[15px] leading-relaxed text-muted">{body}</p>
               </div>
             ))}
+          </SpotlightGrid>
+        </section>
+
+        {/* Privacy band */}
+        <section id="privacy" className="scroll-mt-24 px-4 sm:px-6">
+          <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] bg-[#0f0e1a] px-6 py-20 text-white sm:px-14 sm:py-28">
+            <div aria-hidden className="landing-drift absolute inset-0 bg-[url(/landing/dusk.svg)] bg-cover bg-center opacity-90" />
+            <div className="relative">
+              <p className="landing-reveal text-sm font-medium text-white/60">Privacy</p>
+              <h2 className="landing-reveal landing-display mt-3 max-w-3xl text-balance text-4xl font-semibold leading-[1.05] sm:text-6xl">We keep the link, not the post.</h2>
+              <div className="mt-14 grid gap-4 sm:grid-cols-3">
+                {PROMISES.map(({ icon: Icon, title, body }) => (
+                  <div key={title} className="landing-reveal rounded-2xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur-md transition-colors hover:bg-white/[0.1]">
+                    <Icon className="h-5 w-5 text-white/80" strokeWidth={1.75} aria-hidden />
+                    <h3 className="mt-5 font-semibold tracking-tight">{title}</h3>
+                    <p className="mt-1.5 text-[15px] leading-relaxed text-white/65">{body}</p>
+                  </div>
+                ))}
+              </div>
+              <Link href="/privacy" className="landing-reveal mt-10 inline-flex items-center gap-1.5 text-sm text-white/75 underline-offset-4 hover:text-white hover:underline">
+                Read the privacy policy <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Final CTA */}
+        <section className="relative px-6 py-28 text-center sm:py-36">
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 mx-auto h-[420px] max-w-5xl bg-[url(/landing/aurora.svg)] bg-cover bg-center opacity-40 [mask-image:radial-gradient(50%_50%_at_50%_60%,black,transparent)] dark:opacity-20" />
+          <h2 className="landing-reveal landing-display mx-auto max-w-3xl text-balance text-4xl font-semibold leading-[1.05] sm:text-6xl">Start keeping the good stuff.</h2>
+          <p className="landing-reveal mx-auto mt-5 max-w-lg text-lg text-muted">Free while in beta. Sign up with any email address.</p>
+          <div className="landing-reveal mt-9 flex justify-center">
+            <Link href="/signup" className={cn(buttonClasses("primary", "lg"), "group rounded-full px-7")}>
+              Create your library
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
+            </Link>
           </div>
         </section>
       </main>
 
       <footer className="border-t border-border">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-6 text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {APP_NAME}. Not affiliated with or endorsed by LinkedIn.</p>
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-6 py-8 text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3">
+            <Brand className="text-fg" />
+            <p>© {new Date().getFullYear()} {APP_NAME}. Not affiliated with or endorsed by LinkedIn.</p>
+          </div>
           <nav className="flex gap-4">
             <Link href="/privacy" className="hover:text-fg">Privacy</Link>
+            <Link href="/login" className="hover:text-fg">Sign in</Link>
           </nav>
         </div>
       </footer>

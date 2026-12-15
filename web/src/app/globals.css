@@ -109,3 +109,79 @@
     *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
   }
 }
+
+/* ---------- Landing page ---------- */
+.landing {
+  font-family: var(--font-landing), var(--font-sans);
+  font-feature-settings: "cv11", "ss01", "ss03";
+}
+.landing-display { letter-spacing: -0.035em; }
+
+.landing-tilt {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.landing-spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 70%);
+}
+.landing-spot:hover::before { opacity: 1; }
+
+@keyframes landing-rise {
+  from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes landing-pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes landing-marquee { to { transform: translateX(calc(-50% - 6px)); } }
+@keyframes landing-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-2%, 1.5%, 0) scale(1.05); }
+}
+@keyframes landing-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes landing-blink { 50% { opacity: 0; } }
+@keyframes landing-float {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-6px, -4px); }
+}
+
+.landing-word {
+  display: inline-block;
+  animation: landing-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.landing-rise { animation: landing-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.landing-pop { animation: landing-pop 450ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.landing-drift { animation: landing-drift 18s ease-in-out infinite; }
+.landing-marquee { animation: landing-marquee 40s linear infinite; }
+.landing-marquee:hover { animation-play-state: paused; }
+.landing-marquee-mask { mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent); }
+.landing-progress { animation: landing-progress linear both; }
+.landing-caret { animation: landing-blink 1s steps(1) infinite; }
+.landing-float { animation: landing-float 2.4s ease-in-out infinite; }
+
+/* Reveal on scroll with CSS scroll-driven animations, where supported.
+   Elsewhere (and with reduced motion) content is simply visible. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .landing-reveal {
+      animation: landing-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-tilt { transform: none; }
+  .landing-marquee { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
+  .landing-marquee > [aria-hidden] { display: none; }
+}
