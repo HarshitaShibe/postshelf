@@ -246,6 +246,23 @@ export const PAGE_TEMPLATES: PageTemplate[] = [
     ],
   },
   {
+    id: "todo",
+    name: "To-do list",
+    description: "Today, this week and later, with checkboxes and a progress count.",
+    icon: "✅",
+    title: "To-do list",
+    blocks: () => [
+      b("h2", "Today"),
+      b("todo", ""),
+      b("h2", "This week"),
+      b("todo", ""),
+      b("h2", "Later"),
+      b("todo", ""),
+      b("divider"),
+      b("callout", "Tick items off as you go. The count of done to-dos sits under the title."),
+    ],
+  },
+  {
     id: "research",
     name: "Research notes",
     description: "Question, sources from your library, findings, takeaways.",
