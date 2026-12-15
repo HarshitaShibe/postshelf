@@ -271,22 +271,28 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
       </main>
 
       <footer className="dark bg-bg text-fg">
-        <div className="mx-auto flex max-w-6xl flex-col items-center px-6 py-14 text-center">
-          <Brand />
-          <p className="mt-3 max-w-sm text-balance text-sm text-muted">{APP_TAGLINE} A private library for the links you mean to come back to.</p>
-          <nav aria-label="Footer" className="mt-8">
-            <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-muted">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-10 px-6 py-14 sm:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))]">
+          <div className="col-span-2 sm:col-span-1">
+            <Brand />
+            <p className="mt-3 max-w-xs text-sm text-muted">{APP_TAGLINE} A private library for the links you mean to come back to.</p>
+          </div>
+          <nav aria-label="Product">
+            <p className="type-overline">Product</p>
+            <ul className="mt-3 space-y-2 text-sm text-muted">
               {[["How it works", "#how"], ["Use cases", "#use-cases"], ["Sharing", "#sharing"], ["Features", "#features"], ["FAQ", "#faq"]].map(([label, href]) => (
                 <li key={href}><a href={href} className="transition-colors hover:text-fg">{label}</a></li>
               ))}
-              <li><Link href="/privacy" className="transition-colors hover:text-fg">Privacy</Link></li>
-              <li><a href={`mailto:${CONTACT_EMAIL}`} className="transition-colors hover:text-fg">Contact</a></li>
             </ul>
           </nav>
-          <div className="mt-8 flex items-center gap-3">
-            <Link href="/login" className="text-sm text-muted transition-colors hover:text-fg">Sign in</Link>
-            <Link href="/signup" className={cn(buttonClasses("primary", "sm"), "rounded-full px-4")}>Create an account</Link>
-          </div>
+          <nav aria-label="Company">
+            <p className="type-overline">Company</p>
+            <ul className="mt-3 space-y-2 text-sm text-muted">
+              <li><Link href="/privacy" className="transition-colors hover:text-fg">Privacy</Link></li>
+              <li><a href={`mailto:${CONTACT_EMAIL}`} className="transition-colors hover:text-fg">Contact</a></li>
+              <li><Link href="/login" className="transition-colors hover:text-fg">Sign in</Link></li>
+              <li><Link href="/signup" className="transition-colors hover:text-fg">Create an account</Link></li>
+            </ul>
+          </nav>
         </div>
         <div className="border-t border-border">
           <p className="mx-auto max-w-6xl px-6 py-5 text-center text-xs text-faint">© {new Date().getFullYear()} {APP_NAME}</p>
