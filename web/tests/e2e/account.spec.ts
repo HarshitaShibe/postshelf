@@ -73,8 +73,9 @@ test("export library as CSV/JSON, then delete the account", async ({ page, brows
   await page.goto("/login");
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill(password);
-  await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page.getByText("Incorrect email or password.")).toBeVisible();
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  // Read the form's own message, so a failure shows what the page said instead.
+  await expect(page.locator("main form [role=alert]").first()).toHaveText(/Incorrect email or password\./);
 });
 
 test("export endpoint rejects signed-out requests", async ({ request }) => {

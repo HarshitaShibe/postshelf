@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Mail, Plus, X } from "lucide-react";
+import { ArrowRight, Check, Link2, Mail, Plus, UserPlus, Users, X } from "lucide-react";
 import { Brand } from "@/components/brand";
 import { SourceIcon } from "@/components/app/source-badge";
 import { buttonClasses } from "@/components/ui/button";
@@ -23,27 +23,19 @@ const SOURCES = [
 ];
 
 const FAQ = [
+  { q: "How is this different from LinkedIn's Saved list?", a: "LinkedIn's Saved list has no folders, notes or search. In Postshelf every item gets your own title and notes, sits in collections with tags, and comes back with full-text search. It also keeps links from anywhere else, not just LinkedIn." },
+  { q: "What can I save?", a: "Any link: LinkedIn posts, articles and blogs, research papers, GitHub repositories and YouTube videos. Each one is labelled by its source automatically, so you can filter by it later." },
+  { q: "How do I save something?", a: "Paste a link on your Overview, or press N anywhere in the app. To save the page you're reading, add the Save to Postshelf bookmark from Settings. It works in every browser, Safari included. A Chrome and Edge extension with right-click saving is on its way to the stores." },
   { q: "Does Postshelf read my LinkedIn account or posts?", a: "No. You choose what to save. We keep the link, plus the title, notes and tags you write. We never ask for your LinkedIn login, never touch your cookies and never scrape pages." },
-  { q: "What can I save?", a: "Any link: LinkedIn posts, articles and blogs, research papers, GitHub repositories and YouTube videos. Each one is sorted by its source automatically, so you can filter by it later." },
-  { q: "How do I save a LinkedIn post?", a: "On LinkedIn, use “Copy link to post”, then paste it into Postshelf and add your note. A browser extension for one-click saving is on its way." },
-  { q: "Can I share with my team?", a: "Yes. Create a workspace and invite people as admins, editors or viewers, share a single collection, or send a read-only link to anyone." },
-  { q: "Do I have to sign in every time?", a: "No. Once you sign in, you stay signed in on that browser until you sign out, so your library is a click away. People you send a share link to don't need an account at all." },
-  { q: "Is it free?", a: "Yes, Postshelf is free to use, with no credit card needed." },
+  { q: "What happens if the original post is deleted?", a: "Postshelf keeps the link, not a copy of the post, so a deleted post can't be opened any more. Your title, notes and tags stay in your library." },
+  { q: "What can I share, and with whom?", a: "Any collection: with a read-only link that anyone can open without an account, or with specific people by email. For a team, create a workspace with its own library, roles and discussions. Your private notes are never shared." },
+  { q: "Do I have to sign in every time?", a: "No. You stay signed in on that browser until you sign out. Forgot your password? Sign in with a code we email you instead." },
+  { q: "Is it free?", a: "Yes. Postshelf is free to use, with no credit card." },
   { q: "Can I get my data out, or delete it?", a: "Export your whole library as CSV or JSON at any time. Deleting your account removes it and all of its data." },
 ];
 
 const STORED = ["The link you save (for non-LinkedIn links, also its public title, description and image link)", "The notes, tags and collections you create", "Who you share a collection or workspace with", "Your name and email address, to sign you in"];
 const NEVER = ["The text of LinkedIn posts", "Your LinkedIn password or cookies", "LinkedIn's private APIs", "Trackers, ads or selling your data"];
-
-function Eyebrow({ n, children, className }: { n: string; children: React.ReactNode; className?: string }) {
-  return (
-    <p className={cn("inline-flex items-center gap-2.5 text-sm font-medium text-accent", className)}>
-      <span className="font-mono text-xs tabular-nums text-faint">{n}</span>
-      <span aria-hidden className="h-px w-6 bg-border-strong" />
-      {children}
-    </p>
-  );
-}
 
 export default async function LandingPage({ searchParams }: PageProps<"/">) {
   const { account } = await searchParams;
@@ -125,9 +117,9 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
 
         {/* Live demo, just below the first screen */}
         <section aria-labelledby="demo-heading" className="px-6 pt-20 sm:pt-24">
-          <div className="landing-reveal mx-auto mb-8 max-w-2xl text-center">
-            <h2 id="demo-heading" className="text-xl font-semibold tracking-tight sm:text-2xl">Try it right here</h2>
-            <p className="mt-2 text-sm text-muted">A sample library. Paste a link, search, filter and pin. Nothing is saved.</p>
+          <div className="landing-reveal mx-auto mb-10 max-w-2xl text-center">
+            <h2 id="demo-heading" className="type-title">Try it right here.</h2>
+            <p className="type-lead mx-auto mt-4 max-w-lg">A sample library to play with. Paste a link, search, filter and pin. Nothing is saved.</p>
           </div>
           <div className="landing-reveal mx-auto max-w-6xl">
             <DemoLibrary />
@@ -137,8 +129,7 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
         {/* How it works */}
         <section id="how" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:py-28">
           <div className="landing-reveal max-w-2xl">
-            <Eyebrow n="01">How it works</Eyebrow>
-            <h2 className="type-title mt-3">Three steps from “I’ll read this later” to actually finding it.</h2>
+            <h2 className="type-title">Three steps from “I’ll read this later” to actually finding it.</h2>
           </div>
           <div className="landing-reveal mt-14">
             <HowItWorks />
@@ -149,8 +140,7 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
         <section id="use-cases" className="scroll-mt-24 border-y border-border bg-surface/40 px-6 py-24 sm:py-28">
           <div className="mx-auto max-w-6xl">
             <div className="landing-reveal mx-auto mb-12 max-w-2xl text-center">
-              <Eyebrow n="02">Use cases</Eyebrow>
-              <h2 className="type-title mt-3">One library for everything you mean to come back to.</h2>
+              <h2 className="type-title">One library for everything you mean to come back to.</h2>
               <p className="type-lead mx-auto mt-4 max-w-xl">Whatever you’re into, the good stuff you find online ends up in one place, with your notes.</p>
             </div>
             <UseCases />
@@ -161,28 +151,30 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
         <section id="sharing" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:py-28">
           <div className="landing-reveal grid gap-6 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-end">
             <div>
-              <Eyebrow n="03">Sharing</Eyebrow>
-              <h2 className="type-title mt-3">Send a whole collection with one link.</h2>
+              <h2 className="type-title">Share what&apos;s worth sharing. Keep the rest private.</h2>
             </div>
             <p className="type-lead lg:pb-1.5">
-              Turn on a read-only link and anyone can open it, no account needed. Invite people by email, or bring your team into a shared workspace. Try the switch below.
+              Your library stays yours. Open up exactly the parts you choose: one collection for anyone with a link, specific people by email, or a whole team in a shared workspace.
             </p>
           </div>
           <div className="landing-reveal mt-12">
             <ShareDemo />
           </div>
-          <ul className="landing-reveal mt-8 grid gap-x-8 gap-y-3 text-sm text-muted sm:grid-cols-3">
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
             {[
-              "Viewers see links, titles and tags. Never your private notes.",
-              "Turn the link off and it stops working for everyone at once.",
-              "Workspaces add admins, editors and viewers for a team library.",
-            ].map((t) => (
-              <li key={t} className="flex gap-2">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden />
-                {t}
-              </li>
+              { icon: Link2, title: "A link anyone can open", text: "Turn on a read-only link for a collection. No account needed to view it, and turning it off stops it working at once." },
+              { icon: UserPlus, title: "Invite people by email", text: "Give specific people access to a collection. They see links, titles and tags, never your private notes." },
+              { icon: Users, title: "Workspaces for teams", text: "A shared library with admins, editors and viewers, team notes and a discussion on every item." },
+            ].map(({ icon: Icon, title, text }) => (
+              <div key={title} className="landing-reveal rounded-2xl border border-border bg-surface p-6 shadow-sm">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-surface-2">
+                  <Icon className="h-4 w-4" aria-hidden />
+                </span>
+                <h3 className="mt-4 font-semibold tracking-tight">{title}</h3>
+                <p className="mt-1.5 text-reading text-muted">{text}</p>
+              </div>
             ))}
-          </ul>
+          </div>
         </section>
 
         {/* Features */}
@@ -190,8 +182,7 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
           <div className="mx-auto max-w-6xl">
             <div className="landing-reveal grid gap-6 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-end">
               <div>
-                <Eyebrow n="04">Features</Eyebrow>
-                <h2 className="type-title mt-3">A library that remembers why you saved it.</h2>
+                <h2 className="type-title">A library that remembers why you saved it.</h2>
               </div>
               <p className="type-lead lg:pb-1.5">Everything you need to keep ideas, and nothing that gets in the way.</p>
             </div>
@@ -206,12 +197,7 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
           <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] bg-[#0f0e1a] px-6 py-20 text-white sm:px-14 sm:py-28">
             <div aria-hidden className="landing-drift absolute inset-0 bg-[url(/landing/dusk.svg)] bg-cover bg-center opacity-90" />
             <div className="relative">
-              <p className="landing-reveal inline-flex items-center gap-2.5 text-sm font-medium text-white/70">
-                <span className="font-mono text-xs text-white/45">05</span>
-                <span aria-hidden className="h-px w-6 bg-white/25" />
-                Privacy
-              </p>
-              <h2 className="landing-reveal type-title mt-3 max-w-3xl">We keep the link, not the post.</h2>
+              <h2 className="landing-reveal type-title max-w-3xl">We keep the link, not the post.</h2>
               <p className="landing-reveal mt-4 max-w-xl text-base leading-relaxed text-white/65 sm:text-lg">You decide what goes in. In plain terms, that means:</p>
               <div className="mt-12 grid gap-4 md:grid-cols-2">
                 {[
@@ -243,8 +229,7 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
         {/* FAQ */}
         <section id="faq" className="mx-auto grid max-w-6xl scroll-mt-24 gap-10 px-6 pt-24 sm:pt-32 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-14">
           <div className="landing-reveal">
-            <Eyebrow n="06">FAQ</Eyebrow>
-            <h2 className="type-title mt-3">Questions, answered.</h2>
+            <h2 className="type-title">Questions, answered.</h2>
             <p className="type-lead mt-4">The short version: you choose what to save, it stays private, and you can take it with you.</p>
             <a href={`mailto:${CONTACT_EMAIL}`} className="group mt-8 flex items-center gap-4 rounded-2xl border border-border bg-surface p-4 shadow-sm transition-colors hover:border-border-strong">
               <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface-2">
@@ -289,7 +274,7 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
         </section>
       </main>
 
-      <footer className="border-t border-border">
+      <footer className="dark bg-bg text-fg">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-10 px-6 py-14 sm:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))]">
           <div className="col-span-2 sm:col-span-1">
             <Brand />
@@ -298,7 +283,7 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
           <nav aria-label="Product">
             <p className="type-overline">Product</p>
             <ul className="mt-3 space-y-2 text-sm text-muted">
-              {[["How it works", "#how"], ["Use cases", "#use-cases"], ["Sharing", "#sharing"], ["FAQ", "#faq"]].map(([label, href]) => (
+              {[["How it works", "#how"], ["Use cases", "#use-cases"], ["Sharing", "#sharing"], ["Features", "#features"], ["FAQ", "#faq"]].map(([label, href]) => (
                 <li key={href}><a href={href} className="transition-colors hover:text-fg">{label}</a></li>
               ))}
             </ul>
