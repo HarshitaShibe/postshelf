@@ -9,10 +9,11 @@ import { HowItWorks } from "@/components/landing/how-it-works";
 import { SpotlightGrid } from "@/components/landing/spotlight-grid";
 import { APP_NAME, APP_TAGLINE, CONTACT_EMAIL } from "@/lib/site";
 import { UseCases } from "@/components/landing/use-cases";
+import { ShareDemo } from "@/components/landing/share-demo";
 import { cn } from "@/lib/utils";
 
 const FEATURES = [
-  { icon: Bookmark, title: "Save in a click", body: "Right-click a post with the browser extension, or paste its link. No LinkedIn login and no scraping.", glow: "from-indigo-400/40" },
+  { icon: Bookmark, title: "Save in a click", body: "Paste a link and add a note. A browser extension for right-click saving is on its way. No LinkedIn login, no scraping.", glow: "from-indigo-400/40" },
   { icon: Layers, title: "More than LinkedIn", body: "Articles, research papers, GitHub repositories and YouTube videos live in the same library.", glow: "from-amber-400/40" },
   { icon: FolderOpen, title: "Collections and tags", body: "File things into “Hiring” or “Thesis”, tag across them, and pin the ones you use most.", glow: "from-emerald-400/40" },
   { icon: Search, title: "Search your own words", body: "Find anything by its title, your notes, the author or the website, not by scrolling a feed.", glow: "from-sky-400/40" },
@@ -35,6 +36,7 @@ const FAQ = [
   { q: "What can I save?", a: "Any link: LinkedIn posts, articles and blogs, research papers, GitHub repositories and YouTube videos. Each one is sorted by its source automatically, so you can filter by it later." },
   { q: "How do I save a LinkedIn post?", a: "On LinkedIn, use “Copy link to post”, then paste it into Postshelf and add your note. A browser extension for one-click saving is on its way." },
   { q: "Can I share with my team?", a: "Yes. Create a workspace and invite people as admins, editors or viewers, share a single collection, or send a read-only link to anyone." },
+  { q: "Do I have to sign in every time?", a: "No. Once you sign in, you stay signed in on that browser until you sign out, so your library is a click away. People you send a share link to don't need an account at all." },
   { q: "Is it free?", a: "Yes, Postshelf is free to use, with no credit card needed." },
   { q: "Can I get my data out, or delete it?", a: "Export your whole library as CSV or JSON at any time. Deleting your account removes it and all of its data." },
 ];
@@ -55,7 +57,7 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
         <div className="landing-header mx-auto grid h-12 max-w-7xl grid-cols-[1fr_auto] items-center rounded-full border border-border/80 bg-surface/70 pl-3.5 pr-1.5 shadow-[0_1px_2px_rgb(16_16_20/0.04),0_8px_24px_-12px_rgb(16_16_20/0.12)] backdrop-blur-xl lg:grid-cols-[1fr_auto_1fr] sm:pl-4">
           <Brand />
           <nav aria-label="Page sections" className="hidden items-center gap-1 lg:flex">
-            {[["How it works", "#how"], ["Use cases", "#use-cases"], ["FAQ", "#faq"], ["Privacy", "#privacy"]].map(([label, href]) => (
+            {[["How it works", "#how"], ["Use cases", "#use-cases"], ["Sharing", "#sharing"], ["FAQ", "#faq"], ["Privacy", "#privacy"]].map(([label, href]) => (
               <a key={href} href={href} className="rounded-full px-3 py-1 text-[13.5px] text-muted transition-colors hover:bg-surface-2 hover:text-fg">
                 {label}
               </a>
@@ -157,6 +159,34 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
           </div>
         </section>
 
+        {/* Sharing */}
+        <section id="sharing" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:py-28">
+          <div className="landing-reveal grid gap-6 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-end">
+            <div>
+              <p className="text-sm font-medium text-accent">Sharing</p>
+              <h2 className="type-title mt-3">Send a whole collection with one link.</h2>
+            </div>
+            <p className="type-lead lg:pb-1.5">
+              Turn on a read-only link and anyone can open it, no account needed. Invite people by email, or bring your team into a shared workspace. Try the switch below.
+            </p>
+          </div>
+          <div className="landing-reveal mt-12">
+            <ShareDemo />
+          </div>
+          <ul className="landing-reveal mt-8 grid gap-x-8 gap-y-3 text-sm text-muted sm:grid-cols-3">
+            {[
+              "Viewers see links, titles and tags. Never your private notes.",
+              "Turn the link off and it stops working for everyone at once.",
+              "Workspaces add admins, editors and viewers for a team library.",
+            ].map((t) => (
+              <li key={t} className="flex gap-2">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </section>
+
         {/* Features */}
         <section id="features" className="mx-auto max-w-6xl scroll-mt-24 px-6 pb-24 sm:pb-32">
           <div className="landing-reveal mx-auto max-w-2xl text-center">
@@ -171,7 +201,7 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
                   <Icon className="h-5 w-5 text-fg" strokeWidth={1.75} aria-hidden />
                 </span>
                 <h3 className="relative mt-6 text-lg font-semibold tracking-tight">{title}</h3>
-                <p className="relative mt-2 text-[15px] leading-relaxed text-muted">{body}</p>
+                <p className="relative mt-2 text-reading text-muted">{body}</p>
               </div>
             ))}
           </SpotlightGrid>
@@ -189,7 +219,7 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
                   <div key={title} className="landing-reveal rounded-2xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur-md transition-colors hover:bg-white/[0.1]">
                     <Icon className="h-5 w-5 text-white/80" strokeWidth={1.75} aria-hidden />
                     <h3 className="mt-5 font-semibold tracking-tight">{title}</h3>
-                    <p className="mt-1.5 text-[15px] leading-relaxed text-white/65">{body}</p>
+                    <p className="mt-1.5 text-reading text-white/65">{body}</p>
                   </div>
                 ))}
               </div>
@@ -217,7 +247,7 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
                   {q}
                   <Plus className="h-4 w-4 shrink-0 text-faint transition-transform duration-300 group-open:rotate-45" aria-hidden />
                 </summary>
-                <p className="pb-5 pr-8 text-[15px] leading-relaxed text-muted">{a}</p>
+                <p className="pb-5 pr-8 text-reading text-muted">{a}</p>
               </details>
             ))}
           </div>
@@ -238,15 +268,31 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
       </main>
 
       <footer className="border-t border-border">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-6 py-8 text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3">
-            <Brand className="text-fg" />
-            <p>© {new Date().getFullYear()} {APP_NAME}. Not affiliated with or endorsed by LinkedIn.</p>
+        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-10 px-6 py-14 sm:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))]">
+          <div className="col-span-2 sm:col-span-1">
+            <Brand />
+            <p className="mt-3 max-w-xs text-sm text-muted">{APP_TAGLINE} A private library for the links you mean to come back to.</p>
           </div>
-          <nav className="flex gap-4">
-            <Link href="/privacy" className="hover:text-fg">Privacy</Link>
-            <Link href="/login" className="hover:text-fg">Sign in</Link>
+          <nav aria-label="Product">
+            <p className="type-overline">Product</p>
+            <ul className="mt-3 space-y-2 text-sm text-muted">
+              {[["How it works", "#how"], ["Use cases", "#use-cases"], ["Sharing", "#sharing"], ["FAQ", "#faq"]].map(([label, href]) => (
+                <li key={href}><a href={href} className="transition-colors hover:text-fg">{label}</a></li>
+              ))}
+            </ul>
           </nav>
+          <nav aria-label="Company">
+            <p className="type-overline">Company</p>
+            <ul className="mt-3 space-y-2 text-sm text-muted">
+              <li><Link href="/privacy" className="transition-colors hover:text-fg">Privacy</Link></li>
+              <li><a href={`mailto:${CONTACT_EMAIL}`} className="transition-colors hover:text-fg">Contact</a></li>
+              <li><Link href="/login" className="transition-colors hover:text-fg">Sign in</Link></li>
+              <li><Link href="/signup" className="transition-colors hover:text-fg">Create an account</Link></li>
+            </ul>
+          </nav>
+        </div>
+        <div className="border-t border-border">
+          <p className="mx-auto max-w-6xl px-6 py-5 text-xs text-faint">© {new Date().getFullYear()} {APP_NAME}. Not affiliated with or endorsed by LinkedIn.</p>
         </div>
       </footer>
     </div>
