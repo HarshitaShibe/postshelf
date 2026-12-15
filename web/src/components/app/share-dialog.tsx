@@ -97,7 +97,7 @@ export function ShareDialog({ open, onClose, collectionId, collectionName }: { o
       open={open}
       onClose={onClose}
       title={`Share “${collectionName}”`}
-      description="People you share with can view the links, titles, descriptions and tags in this collection. Your private notes and archived posts are never shared."
+      description="People you share with can view the links, titles, descriptions and tags in this collection. Notes (yours or your team's), discussions and archived posts are never shared."
     >
       {!state ? (
         <div className="flex items-center gap-2 py-6 text-sm text-muted">

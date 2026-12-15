@@ -117,14 +117,16 @@ export function PinButton({ collectionId, name, pinned, className, withLabel = f
   );
 }
 
-/** Who else can see a personal collection, in plain words. */
+/** Who else can see a collection, in plain words. */
 export function SharingBadge({ sharing, compact = false }: { sharing: CollectionSharing; compact?: boolean }) {
   const parts: string[] = [];
   if (sharing.link) parts.push("anyone with the link");
   if (sharing.people) parts.push(pluralize(sharing.people, "person", "people"));
   const shared = parts.length > 0;
   const Icon = sharing.link ? Globe : shared ? Users : Lock;
-  const label = shared ? `Shared with ${parts.join(" and ")}` : "Private";
+  // A workspace collection is always visible to the workspace's members.
+  const base = sharing.workspace ? "Workspace members" : "Private";
+  const label = shared ? `${sharing.workspace ? "Workspace members, and " : "Shared with "}${parts.join(" and ")}` : base;
   const pending = sharing.pending ? ` · ${pluralize(sharing.pending, "invite")} pending` : "";
   return (
     <span
@@ -137,7 +139,7 @@ export function SharingBadge({ sharing, compact = false }: { sharing: Collection
       <Icon className="h-3 w-3" aria-hidden />
       {compact ? (
         <>
-          <span aria-hidden>{shared ? "Shared" : "Private"}</span>
+          <span aria-hidden>{shared ? "Shared" : sharing.workspace ? "Workspace" : "Private"}</span>
           <span className="sr-only">{label + pending}</span>
         </>
       ) : (
@@ -155,6 +157,8 @@ export function CollectionHeader({ collection, total }: { collection: Tables<"co
   const [pending, startTransition] = useTransition();
   const router = useRouter();
   const { openNewPost, space } = useLibrary();
+  // Personal collections: their owner. Workspace collections: the workspace's owner and admins.
+  const canShare = collection.workspace_id === null ? space.canEdit : space.canManage;
 
   function onDelete() {
     startTransition(async () => {
@@ -174,7 +178,7 @@ export function CollectionHeader({ collection, total }: { collection: Tables<"co
           <div className="min-w-0">
             <h1 className="type-h1 truncate">{collection.name}</h1>
             <p className="mt-0.5 text-sm text-muted">{collection.description || pluralize(total, "item")}</p>
-            {collection.sharing && space.canEdit && (
+            {collection.sharing && canShare && (
               <button type="button" onClick={() => setShareOpen(true)} className="mt-2 rounded-md hover:opacity-80" title="Change sharing">
                 <SharingBadge sharing={collection.sharing} />
                 <span className="sr-only"> (change sharing)</span>
@@ -193,8 +197,7 @@ export function CollectionHeader({ collection, total }: { collection: Tables<"co
           <Button variant="ghost" size="icon" onClick={() => setDeleteOpen(true)} aria-label="Delete collection" title="Delete collection">
             <Trash2 className="h-4 w-4" />
           </Button>
-          {/* Workspace collections are shared through workspace membership. */}
-          {collection.workspace_id === null && (
+          {canShare && (
             <Button variant="outline" onClick={() => setShareOpen(true)}>
               <Share2 className="h-4 w-4" aria-hidden /> Share
             </Button>

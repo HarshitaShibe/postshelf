@@ -261,3 +261,10 @@ You asked for a cleaner popup, saving from LinkedIn's feed, and rich previews fo
   - The popup's preview icon is now the same plain outline glyph the web app uses for each source (globe, document, branch, play), and the LinkedIn mark for LinkedIn. It replaces site favicons and letter monograms, so the extension no longer reads the tab's favicon.
   - GitHub previews include the repository page's own social image (`opengraph.githubassets.com`).
   - Items saved before previews existed are filled in the background while they're shown in the Library or on the Overview: six at a time, each tried once, LinkedIn never sent, within the per-user rate limit.
+
+### D-038: Workspace collections can be shared too
+You asked for every collection to be shareable. Before this, only personal collections had a Share button, and workspace collections were shared through workspace membership alone (D-025).
+- **Who can share:** a personal collection's owner (unchanged), and for a workspace collection, the workspace's **owner and admins**. Editors and viewers can't publish team content outside the workspace. This rule is enforced in the database (`_can_share_collection`, migration `20261219000001`), not just by hiding the button.
+- **Same sharing as personal collections:** a read-only link anyone can open, and invitations by email. Shared viewers see links, titles, descriptions and tags only. They never see notes (private or team), discussions or archived posts, and get no access to the rest of the workspace.
+- **Storage:** workspace rows are owned by the workspace owner (D-026), so a workspace collection's links, invites and memberships carry the workspace owner's id. The existing foreign keys and cascades still hold. Owners and admins see and manage them through added RLS policies.
+- **Labels:** a workspace collection's badge says "Workspace members" when it isn't shared further, instead of "Private".

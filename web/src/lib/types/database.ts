@@ -352,6 +352,12 @@ isOneToOne: false
             "_api_user":
 { Args: { "p_token": string }; Returns: string
                            },
+"_can_share_collection":
+{ Args: { "p_collection_id": string }; Returns: boolean
+                           },
+"_can_share_collection_rls":
+{ Args: { "p_collection_id": string }; Returns: boolean
+                           },
 "_consume_rate_limit":
 { Args: { "p_action": string,"p_limit": number,"p_uid": string,"p_window_seconds": number }; Returns: boolean
                            },

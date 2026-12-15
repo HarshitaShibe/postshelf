@@ -56,7 +56,7 @@ test("share a collection by link and by invitation", async ({ browser }) => {
   // Turn on the link.
   await page.getByRole("button", { name: "Share", exact: true }).click();
   const share = page.getByRole("dialog", { name: "Share “Reading list”" });
-  await expect(share.getByText("Your private notes and archived posts are never shared.")).toBeVisible();
+  await expect(share.getByText("Notes (yours or your team's), discussions and archived posts are never shared.")).toBeVisible();
   await share.getByRole("switch", { name: "Share with anyone who has the link" }).click();
   const linkInput = share.getByRole("textbox", { name: "Share link" });
   await expect(linkInput).toHaveValue(/\/s\/[A-Za-z0-9_-]{32}$/);

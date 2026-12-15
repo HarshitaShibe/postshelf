@@ -18,7 +18,7 @@ export type PostWithRelations = Tables<"saved_posts"> & {
 };
 
 /** Who can see a personal collection besides you (null for workspace collections, shared by membership). */
-export type CollectionSharing = { link: boolean; people: number; pending: number };
+export type CollectionSharing = { link: boolean; people: number; pending: number; workspace: boolean };
 export type CollectionWithCount = Tables<"collections"> & { post_count: number; sharing?: CollectionSharing | null; pinned_at?: string | null };
 
 /** Your own pin (RLS returns only your row), newest pins first, then the library's order. */
@@ -40,9 +40,8 @@ type RawSharing = {
 };
 
 function shapeSharing(c: RawSharing): CollectionSharing | null {
-  if (c.workspace_id) return null;
   const link = Array.isArray(c.collection_share_links) ? c.collection_share_links.length > 0 : Boolean(c.collection_share_links);
-  return { link, people: c.collection_members?.[0]?.count ?? 0, pending: c.collection_invites?.[0]?.count ?? 0 };
+  return { link, people: c.collection_members?.[0]?.count ?? 0, pending: c.collection_invites?.[0]?.count ?? 0, workspace: Boolean(c.workspace_id) };
 }
 export type TagWithCount = Tag & { post_count: number; created_at: string };
 
