@@ -141,8 +141,34 @@ d("pages", () => {
     expect((await anon().rpc("get_public_page", { p_token: token })).data).toBeNull();
   });
 
-  it("rejects content that isn't a list of blocks", async () => {
+  it("rejects content that doesn't fit the page's kind", async () => {
     const bad = await u.outsider.c.from("pages").insert({ user_id: u.outsider.id, content: { not: "an array" } });
     expect(bad.error).not.toBeNull();
+    expect((await u.outsider.c.from("pages").insert({ user_id: u.outsider.id, kind: "sheet", content: [] })).error).not.toBeNull();
+    expect((await u.outsider.c.from("pages").insert({ user_id: u.outsider.id, kind: "slides", content: {} })).error).not.toBeNull();
+  });
+
+  it("spreadsheets and calendars: same rules, kind can't change, shared with their kind", async () => {
+    const sheet = await u.editor.c
+      .from("pages")
+      .insert({ user_id: u.editor.id, workspace_id: ws, kind: "sheet", title: "Budget", content: { columns: [{ id: "c1", name: "Item", type: "text" }], rows: [{ id: "r1", cells: { c1: "Rent" } }] } })
+      .select("id,kind")
+      .single();
+    expect(sheet.error).toBeNull();
+    expect(sheet.data!.kind).toBe("sheet");
+    expect((await u.viewer.c.from("pages").select("kind").eq("id", sheet.data!.id)).data).toEqual([{ kind: "sheet" }]);
+    expect((await u.editor.c.from("pages").update({ kind: "doc", content: [] }).eq("id", sheet.data!.id)).error).not.toBeNull();
+
+    const cal = await u.outsider.c
+      .from("pages")
+      .insert({ user_id: u.outsider.id, kind: "calendar", title: "Plan", content: { events: [{ id: "e1", title: "Launch", date: "2026-12-20" }] } })
+      .select("id")
+      .single();
+    expect(cal.error).toBeNull();
+    const token = (await u.outsider.c.rpc("set_page_share_link", { p_page_id: cal.data!.id, p_action: "enable" })).data!;
+    const shared = (await anon().rpc("get_public_page", { p_token: token })).data as { page: { kind: string; content: { events: { title: string }[] } }; items: object };
+    expect(shared.page.kind).toBe("calendar");
+    expect(shared.page.content.events[0].title).toBe("Launch");
+    expect(shared.items).toEqual({});
   });
 });

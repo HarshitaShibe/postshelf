@@ -5,7 +5,8 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { fail, ok, type ActionResult } from "@/lib/action-result";
 import { logger } from "@/lib/logger";
-import { pageInputSchema, templateById, type PageInput } from "@/lib/pages";
+import { MAX_TITLE } from "@/lib/pages";
+import { isPageKind, templateById, validateContent, type PageKind } from "@/lib/page-templates";
 import { getSessionUser } from "@/server/auth";
 import { consumeRateLimit } from "@/server/rate-limit";
 import { getPageShareToken } from "@/server/pages";
@@ -14,8 +15,17 @@ import { getCurrentSpace, inSpace, VIEW_ONLY } from "@/server/workspace";
 const idSchema = z.uuid();
 const SIGNED_OUT = "You're signed out. Sign in again.";
 const TOO_FAST = "Too many changes at once. Wait a minute and try again.";
+const metaSchema = z.object({ title: z.string().trim().max(MAX_TITLE), icon: z.string().trim().max(16).nullable() });
+const todaySchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
-export async function createPage(templateId: string): Promise<ActionResult<{ id: string }>> {
+export interface PageSaveInput {
+  title: string;
+  icon: string | null;
+  content: unknown;
+}
+
+/** `today` is the browser's local date, so calendar templates start in the right week. */
+export async function createPage(templateId: string, today?: string): Promise<ActionResult<{ id: string }>> {
   const user = await getSessionUser();
   if (!user) return fail(SIGNED_OUT, { code: "unauthorized" });
   const space = await getCurrentSpace();
@@ -25,7 +35,14 @@ export async function createPage(templateId: string): Promise<ActionResult<{ id:
   const t = templateById(templateId);
   const { data, error } = await supabase
     .from("pages")
-    .insert({ user_id: user.id, workspace_id: space.id, title: t.title, icon: t.id === "blank" ? null : t.icon, content: t.blocks() as never })
+    .insert({
+      user_id: user.id,
+      workspace_id: space.id,
+      kind: t.kind,
+      title: t.title,
+      icon: t.id === "blank" ? null : t.icon,
+      content: t.content(todaySchema.safeParse(today).success ? today! : new Date().toISOString().slice(0, 10)) as never,
+    })
     .select("id")
     .single();
   if (error) {
@@ -37,19 +54,21 @@ export async function createPage(templateId: string): Promise<ActionResult<{ id:
 }
 
 /** Autosave. Returns the saved time so the editor can show "Saved". */
-export async function savePage(id: string, input: PageInput): Promise<ActionResult<{ updated_at: string }>> {
+export async function savePage(id: string, kind: PageKind, input: PageSaveInput): Promise<ActionResult<{ updated_at: string }>> {
   const user = await getSessionUser();
   if (!user) return fail(SIGNED_OUT, { code: "unauthorized" });
   if (!idSchema.safeParse(id).success) return fail("Invalid page.", { code: "validation" });
-  const parsed = pageInputSchema.safeParse(input);
-  if (!parsed.success) return fail("This page has something we can't save. Undo the last change and try again.", { code: "validation" });
-  if (JSON.stringify(parsed.data.content).length > 450_000) return fail("This page is too long. Split it into two pages.", { code: "validation" });
+  const meta = metaSchema.safeParse({ title: input?.title, icon: input?.icon ?? null });
+  const content = isPageKind(kind) ? validateContent(kind, input?.content) : { ok: false as const };
+  if (!meta.success || !content.ok) return fail("This page has something we can't save. Undo the last change and try again.", { code: "validation" });
+  if (JSON.stringify(content.value).length > 450_000) return fail("This page is too long. Split it into two pages.", { code: "validation" });
   const supabase = await createClient();
   if (!(await consumeRateLimit(supabase, "page.write"))) return fail(TOO_FAST, { code: "rate_limited" });
   const { data, error } = await supabase
     .from("pages")
-    .update({ title: parsed.data.title, icon: parsed.data.icon || null, content: parsed.data.content as never })
+    .update({ title: meta.data.title, icon: meta.data.icon || null, content: content.value as never })
     .eq("id", id)
+    .eq("kind", kind)
     .select("updated_at")
     .maybeSingle();
   if (error) {
@@ -84,11 +103,11 @@ export async function duplicatePage(id: string): Promise<ActionResult<{ id: stri
   if (!space.canEdit) return fail(VIEW_ONLY, { code: "unauthorized" });
   const supabase = await createClient();
   if (!(await consumeRateLimit(supabase, "page.create"))) return fail(TOO_FAST, { code: "rate_limited" });
-  const { data: src } = await inSpace(supabase.from("pages").select("title,icon,content"), space).eq("id", id).maybeSingle();
+  const { data: src } = await inSpace(supabase.from("pages").select("kind,title,icon,content"), space).eq("id", id).maybeSingle();
   if (!src) return fail("Page not found.", { code: "not_found" });
   const { data, error } = await supabase
     .from("pages")
-    .insert({ user_id: user.id, workspace_id: space.id, title: `${src.title || "Untitled"} (copy)`.slice(0, 200), icon: src.icon, content: src.content })
+    .insert({ user_id: user.id, workspace_id: space.id, kind: src.kind, title: `${src.title || "Untitled"} (copy)`.slice(0, 200), icon: src.icon, content: src.content })
     .select("id")
     .single();
   if (error) {

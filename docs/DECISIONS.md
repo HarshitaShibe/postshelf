@@ -278,3 +278,26 @@ You asked for a new tab of notes with templates: documents with headings and sub
 - **Libraries and roles:** same as collections. Personal pages are private. Workspace pages are read by members, edited by editors, and stored with the workspace owner as `user_id` (`_space_guard`). Enforced by RLS.
 - **Sharing:** a read-only link (`/s/p/<token>`), turned on by the page's owner or a workspace owner/admin. The shared view includes linked items' title, link and author only if they're in the page's own library and not archived. Notes are never shared. Email invitations for pages are not part of Phase 1.
 - **Export:** personal pages are included in the JSON export as Markdown.
+
+### D-040: Spreadsheets and calendars as kinds of page
+You asked for spreadsheets and calendars too, before the extension work.
+- **One Pages tab, three kinds:** `pages.kind` is `doc`, `sheet` or `calendar` (migration `20261221000001`). It is set when the page is created and can't change. Content must match the kind: an array of blocks for documents, `{ columns, rows }` for spreadsheets, `{ events }` for calendars (checked in the database and by zod on every save). Libraries, roles, RLS, share links and export are the same as documents (D-039).
+- **Spreadsheets:**
+  - Column types: text, number, date, checkbox, select, link.
+  - Rename, change type, reorder and delete columns, with undo.
+  - Search and sort rows (view only, not saved).
+  - A totals row per column: sum, average, min, max or count.
+  - Paste blocks of cells from Excel or Google Sheets.
+  - Keyboard: Enter moves down and adds a row at the end; ↑ and ↓ move between rows; Tab moves right.
+  - Download as .csv (cells starting with = + - @ are prefixed so they can't run as formulas) or copy as Markdown.
+  - Limits: 50 columns, 2,000 rows.
+- **Calendars:**
+  - Month, week and agenda views.
+  - Events can be all-day or timed, span several days, and have a colour, a note and a done state.
+  - "Today" comes from the visitor's browser, not the server, which runs in UTC.
+  - Download as .ics for Google Calendar, Apple Calendar or Outlook, or copy as Markdown.
+  - Limit: 2,000 events.
+- **Templates:**
+  - Spreadsheets: Blank, Budget, Content plan, Reading tracker.
+  - Calendars: Blank, Content calendar, Study plan (dated from the current week).
+- **Not included:** formulas between cells, recurring events, and showing to-dos from documents on a calendar.

@@ -3,6 +3,8 @@ import { createClient } from "@/lib/supabase/server";
 import { postsToCsv, type ExportBundle, type ExportPost } from "@/lib/export";
 import { APP_NAME } from "@/lib/site";
 import { parseContent, toMarkdown } from "@/lib/pages";
+import { parseSheet, toMarkdownTable } from "@/lib/sheets";
+import { parseCalendar, toMarkdownAgenda } from "@/lib/calendar";
 import { logger } from "@/lib/logger";
 import { consumeRateLimit } from "@/server/rate-limit";
 
@@ -67,11 +69,17 @@ export async function GET(request: NextRequest) {
   const [collections, tags, pageRows] = await Promise.all([
     supabase.from("collections").select("name,description,color,icon,created_at").is("workspace_id", null).order("position"),
     supabase.from("tags").select("name,color").is("workspace_id", null).order("name"),
-    supabase.from("pages").select("title,content,created_at,updated_at").is("workspace_id", null).order("updated_at", { ascending: false }).limit(1000),
+    supabase.from("pages").select("kind,title,content,created_at,updated_at").is("workspace_id", null).order("updated_at", { ascending: false }).limit(1000),
   ]);
   const pages = (pageRows.data ?? []).map((pg) => ({
     title: pg.title,
-    markdown: toMarkdown(pg.title, parseContent(pg.content), itemLinks),
+    kind: pg.kind,
+    markdown:
+      pg.kind === "sheet"
+        ? toMarkdownTable(pg.title, parseSheet(pg.content))
+        : pg.kind === "calendar"
+          ? toMarkdownAgenda(pg.title, parseCalendar(pg.content))
+          : toMarkdown(pg.title, parseContent(pg.content), itemLinks),
     created_at: pg.created_at,
     updated_at: pg.updated_at,
   }));

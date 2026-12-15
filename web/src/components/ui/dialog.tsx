@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -16,6 +16,8 @@ interface DialogProps {
 /** Accessible modal built on the native <dialog> element (focus trap, Esc, inert background for free). */
 export function Dialog({ open, onClose, title, description, children, className }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
+  // Unique per dialog: several dialogs can be on one page at once.
+  const titleId = useId();
 
   useEffect(() => {
     const el = ref.current;
@@ -40,7 +42,7 @@ export function Dialog({ open, onClose, title, description, children, className 
       onClick={(e) => {
         if (e.target === ref.current) onClose();
       }}
-      aria-labelledby="dialog-title"
+      aria-labelledby={titleId}
       className={cn(
         "m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-border bg-surface p-0 text-fg shadow-md backdrop:animate-fade-in open:animate-pop-in",
         className,
@@ -50,7 +52,7 @@ export function Dialog({ open, onClose, title, description, children, className 
         <div className="flex max-h-[min(85vh,760px)] flex-col">
           <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4">
             <div>
-              <h2 id="dialog-title" className="type-h2">
+              <h2 id={titleId} className="type-h2">
                 {title}
               </h2>
               {description && <p className="mt-0.5 text-ui text-muted">{description}</p>}

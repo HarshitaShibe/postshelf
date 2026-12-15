@@ -216,7 +216,7 @@ export interface PageTemplate {
 }
 
 const b = block;
-export const PAGE_TEMPLATES: PageTemplate[] = [
+export const DOC_TEMPLATES: PageTemplate[] = [
   {
     id: "blank",
     name: "Blank page",
@@ -358,9 +358,6 @@ export const PAGE_TEMPLATES: PageTemplate[] = [
   },
 ];
 
-export function templateById(id: string | undefined): PageTemplate {
-  return PAGE_TEMPLATES.find((t) => t.id === id) ?? PAGE_TEMPLATES[0];
-}
 
 export function pageShareUrl(origin: string, token: string): string {
   return `${origin}/s/p/${token}`;

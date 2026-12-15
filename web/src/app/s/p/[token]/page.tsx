@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Brand } from "@/components/brand";
 import { PageRender } from "@/components/page-render";
+import { SheetReadOnly } from "@/components/app/sheet-editor";
+import { CalendarView } from "@/components/app/calendar-editor";
+import { parseSheet } from "@/lib/sheets";
+import { parseCalendar } from "@/lib/calendar";
 import { buttonClasses } from "@/components/ui/button";
 import { getPublicPage } from "@/server/pages";
 import { getSessionUser } from "@/server/auth";
@@ -21,7 +25,8 @@ export async function generateMetadata({ params }: PageProps<"/s/p/[token]">): P
 export default async function PublicPage({ params }: PageProps<"/s/p/[token]">) {
   const { token } = await params;
   const [data, user] = await Promise.all([getPublicPage(token), getSessionUser()]);
-  const toc = data ? outline(data.content) : [];
+  const toc = data && data.kind === "doc" ? outline(data.content) : [];
+  const wide = data && data.kind !== "doc";
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
@@ -33,7 +38,7 @@ export default async function PublicPage({ params }: PageProps<"/s/p/[token]">) 
       </header>
       {data ? (
         <div className="flex gap-10">
-          <main className="mx-auto min-w-0 max-w-3xl flex-1">
+          <main className={wide ? "min-w-0 flex-1" : "mx-auto min-w-0 max-w-3xl flex-1"}>
             {data.icon && <p className="mb-2 text-4xl leading-none">{data.icon}</p>}
             <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{data.title || "Untitled"}</h1>
             <p className="mt-2 text-xs text-faint">
@@ -41,7 +46,13 @@ export default async function PublicPage({ params }: PageProps<"/s/p/[token]">) 
               {data.updated_at && ` · Updated ${formatDate(data.updated_at)}`}
             </p>
             <div className="mt-8">
-              <PageRender blocks={data.content} items={data.items} />
+              {data.kind === "sheet" ? (
+                <SheetReadOnly sheet={parseSheet(data.raw)} />
+              ) : data.kind === "calendar" ? (
+                <CalendarView calendar={parseCalendar(data.raw)} />
+              ) : (
+                <PageRender blocks={data.content} items={data.items} />
+              )}
             </div>
           </main>
           {toc.length > 1 && (

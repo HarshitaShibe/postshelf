@@ -159,14 +159,14 @@ isOneToOne: false
                   ]
                 },"pages": {
                   Row: {
-                    "content": NonNullable<Json>,"created_at": string,"created_by": string | null,"icon": string | null,"id": string,"title": string,"updated_at": string,"user_id": string,"workspace_id": string | null
+                    "content": NonNullable<Json>,"created_at": string,"created_by": string | null,"icon": string | null,"id": string,"kind": string,"title": string,"updated_at": string,"user_id": string,"workspace_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "content"?: NonNullable<Json>,"created_at"?: string,"created_by"?: string | null,"icon"?: string | null,"id"?: string,"title"?: string,"updated_at"?: string,"user_id": string,"workspace_id"?: string | null
+                    "content"?: NonNullable<Json>,"created_at"?: string,"created_by"?: string | null,"icon"?: string | null,"id"?: string,"kind"?: string,"title"?: string,"updated_at"?: string,"user_id": string,"workspace_id"?: string | null
                   }
                   Update: {
-                    "content"?: NonNullable<Json>,"created_at"?: string,"created_by"?: string | null,"icon"?: string | null,"id"?: string,"title"?: string,"updated_at"?: string,"user_id"?: string,"workspace_id"?: string | null
+                    "content"?: NonNullable<Json>,"created_at"?: string,"created_by"?: string | null,"icon"?: string | null,"id"?: string,"kind"?: string,"title"?: string,"updated_at"?: string,"user_id"?: string,"workspace_id"?: string | null
                   }
                   Relationships: [
                     {

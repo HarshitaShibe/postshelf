@@ -3,7 +3,7 @@ import {
   block,
   listNumbers,
   outline,
-  PAGE_TEMPLATES,
+  DOC_TEMPLATES,
   pageContentSchema,
   parseContent,
   parseInline,
@@ -76,7 +76,7 @@ describe("content", () => {
   });
 
   it("every template is valid content", () => {
-    for (const t of PAGE_TEMPLATES) expect(pageContentSchema.safeParse(t.blocks()).success).toBe(true);
+    for (const t of DOC_TEMPLATES) expect(pageContentSchema.safeParse(t.blocks()).success).toBe(true);
   });
 });
 

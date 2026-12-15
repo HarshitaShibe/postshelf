@@ -108,7 +108,7 @@ export function PageEditor(props: PageEditorProps) {
     const v = version.current;
     setSave("saving");
     const { title: t, icon: ic, blocks: bs } = latest.current;
-    const res = await savePage(id, { title: t.trim(), icon: ic, content: bs });
+    const res = await savePage(id, "doc", { title: t.trim(), icon: ic, content: bs });
     inflight.current = false;
     if (res.ok) {
       savedVersion.current = v;

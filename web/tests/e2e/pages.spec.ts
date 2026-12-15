@@ -82,3 +82,50 @@ test("write a page with shortcuts, then share it", async ({ page, browser }) => 
   await expect(v.getByRole("heading", { name: "This link doesn't work" })).toBeVisible();
   await visitor.close();
 });
+
+test("spreadsheet and calendar pages: edit, total, autosave", async ({ page }) => {
+  await page.goto("/signup");
+  await page.getByLabel("Name").fill("Sheet Writer");
+  await page.getByLabel("Email").fill(`e2e-sheets-${run}@example.test`);
+  await page.getByLabel("Password").fill(`Sheets-${run}-password!`);
+  await page.getByRole("button", { name: "Create account" }).click();
+  await expect(page).toHaveURL(/\/dashboard/, { timeout: 60_000 });
+
+  // A budget spreadsheet: change an amount, the total follows, Enter adds a row.
+  await page.goto("/pages");
+  await page.getByRole("tab", { name: "Spreadsheets" }).click();
+  await page.getByRole("button", { name: /Budget/ }).click();
+  await expect(page).toHaveURL(/\/pages\/[0-9a-f-]{36}$/);
+  await expect(page.getByText("19,800")).toBeVisible(); // 15000 + 4000 + 800
+  const amount = page.getByRole("textbox", { name: "Amount, row 3", exact: true });
+  await amount.fill("1,200");
+  await amount.press("Enter");
+  await expect(page.getByText("20,200")).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "Item, row 4", exact: true })).toBeVisible();
+  await expect(page.getByText("Saved", { exact: true })).toBeVisible({ timeout: 15_000 });
+  await page.reload();
+  await expect(page.getByRole("textbox", { name: "Amount, row 3", exact: true })).toHaveValue("1200");
+  await expect(page.getByText("4 rows · 5 columns")).toBeVisible();
+
+  // A calendar: add an event, see it in the agenda, and after a reload.
+  await page.goto("/pages");
+  await page.getByRole("tab", { name: "Calendars" }).click();
+  await page.getByRole("button", { name: /Blank calendar/ }).click();
+  await expect(page).toHaveURL(/\/pages\/[0-9a-f-]{36}$/);
+  await page.getByRole("button", { name: "Event", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "New event" });
+  await dialog.getByLabel("Title").fill("Launch day");
+  await dialog.getByRole("button", { name: "Add event" }).click();
+  await expect(page.getByRole("button", { name: "Launch day" })).toBeVisible();
+  await page.getByRole("tab", { name: "Agenda" }).click();
+  await expect(page.getByText("Launch day")).toBeVisible();
+  await expect(page.getByText("Saved", { exact: true })).toBeVisible({ timeout: 15_000 });
+  await page.reload();
+  await page.getByRole("tab", { name: "Agenda" }).click();
+  await expect(page.getByText("Launch day")).toBeVisible();
+
+  // Both are listed on the Pages tab with their kind.
+  await page.goto("/pages");
+  await expect(page.getByRole("link", { name: /Budget.*Spreadsheet/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Calendar.*Calendar/ })).toBeVisible();
+});

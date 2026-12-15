@@ -2,10 +2,12 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { logger } from "@/lib/logger";
 import { parseContent, type Block } from "@/lib/pages";
+import { isPageKind, type PageKind } from "@/lib/page-templates";
 import { getCurrentSpace, inSpace } from "@/server/workspace";
 
 export interface PageSummary {
   id: string;
+  kind: PageKind;
   title: string;
   icon: string | null;
   updated_at: string;
@@ -14,7 +16,10 @@ export interface PageSummary {
 
 export interface PageDoc extends PageSummary {
   workspace_id: string | null;
+  /** Blocks, for documents (empty for other kinds). */
   content: Block[];
+  /** The stored content, for spreadsheets and calendars (parsed by their editors). */
+  raw: unknown;
   created_at: string;
 }
 
@@ -24,12 +29,13 @@ export type LinkedItems = Record<string, { title: string | null; url: string; au
 export async function listPages(): Promise<PageSummary[]> {
   const space = await getCurrentSpace();
   const supabase = await createClient();
-  const { data, error } = await inSpace(supabase.from("pages").select("id,title,icon,updated_at,page_share_links(page_id)"), space)
+  const { data, error } = await inSpace(supabase.from("pages").select("id,kind,title,icon,updated_at,page_share_links(page_id)"), space)
     .order("updated_at", { ascending: false })
     .limit(500);
   if (error) logger.error("pages.list_failed", error);
-  return (data ?? []).map(({ page_share_links, ...p }) => ({
+  return (data ?? []).map(({ page_share_links, kind, ...p }) => ({
     ...p,
+    kind: isPageKind(kind) ? kind : "doc",
     // Only owners and admins can read links (RLS); for everyone else this is false.
     shared: Array.isArray(page_share_links) ? page_share_links.length > 0 : Boolean(page_share_links),
   }));
@@ -39,13 +45,14 @@ export async function listPages(): Promise<PageSummary[]> {
 export async function getPage(id: string): Promise<PageDoc | null> {
   const space = await getCurrentSpace();
   const supabase = await createClient();
-  const { data, error } = await inSpace(supabase.from("pages").select("id,title,icon,updated_at,created_at,workspace_id,content"), space)
+  const { data, error } = await inSpace(supabase.from("pages").select("id,kind,title,icon,updated_at,created_at,workspace_id,content"), space)
     .eq("id", id)
     .maybeSingle();
   if (error) logger.error("pages.get_failed", error);
   if (!data) return null;
   const { data: shared } = await supabase.rpc("page_is_shared", { p_page_id: id });
-  return { ...data, content: parseContent(data.content), shared: shared === true };
+  const kind: PageKind = isPageKind(data.kind) ? data.kind : "doc";
+  return { ...data, kind, content: kind === "doc" ? parseContent(data.content) : [], raw: data.content, shared: shared === true };
 }
 
 /** Title and link of the saved items a page links to (same library only, via RLS). */
@@ -66,6 +73,8 @@ export async function getPageShareToken(id: string): Promise<string | null> {
 }
 
 export interface PublicPage {
+  kind: PageKind;
+  raw: unknown;
   title: string;
   icon: string | null;
   content: Block[];
@@ -81,7 +90,7 @@ export async function getPublicPage(token: string): Promise<PublicPage | null> {
   const { data, error } = await supabase.rpc("get_public_page", { p_token: token });
   if (error) logger.error("pages.public_get_failed", error);
   if (!data || typeof data !== "object") return null;
-  const d = data as { page?: { title?: unknown; icon?: unknown; content?: unknown; updated_at?: unknown }; owner_name?: unknown; items?: unknown };
+  const d = data as { page?: { kind?: unknown; title?: unknown; icon?: unknown; content?: unknown; updated_at?: unknown }; owner_name?: unknown; items?: unknown };
   if (!d.page) return null;
   const items: LinkedItems = {};
   if (d.items && typeof d.items === "object") {
@@ -89,10 +98,13 @@ export async function getPublicPage(token: string): Promise<PublicPage | null> {
       if (typeof v?.url === "string") items[k] = { title: typeof v.title === "string" ? v.title : null, url: v.url, author_name: typeof v.author_name === "string" ? v.author_name : null };
     }
   }
+  const kind: PageKind = isPageKind(d.page.kind) ? d.page.kind : "doc";
   return {
+    kind,
+    raw: d.page.content,
     title: typeof d.page.title === "string" ? d.page.title : "",
     icon: typeof d.page.icon === "string" ? d.page.icon : null,
-    content: parseContent(d.page.content),
+    content: kind === "doc" ? parseContent(d.page.content) : [],
     updated_at: typeof d.page.updated_at === "string" ? d.page.updated_at : "",
     owner_name: typeof d.owner_name === "string" ? d.owner_name : "A Postshelf user",
     items,
