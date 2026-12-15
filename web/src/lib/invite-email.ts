@@ -4,6 +4,7 @@
  * stripped of line breaks, so it can't inject markup or extra mail headers.
  */
 import { APP_NAME } from "@/lib/site";
+import { emailLayout, emailText } from "@/lib/email-layout";
 
 export type InviteEmailInput = {
   kind: "workspace" | "collection";
@@ -60,17 +61,28 @@ export function buildInviteEmail(input: InviteEmailInput): InviteEmail {
   ].join("\n");
 
   const e = escapeHtml;
-  const html = `<!doctype html><html><body style="margin:0;background:#f6f6f4;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#18181b">
-<div style="max-width:480px;margin:0 auto;padding:32px 20px">
-<p style="font-weight:600;font-size:15px;margin:0 0 24px">${e(APP_NAME)}</p>
-<div style="background:#fff;border:1px solid #e4e4e7;border-radius:14px;padding:24px">
-<p style="font-size:16px;line-height:1.5;margin:0 0 8px"><strong>${e(who)}</strong> invited you to ${input.kind === "workspace" ? "the workspace" : "the collection"} <strong>“${e(space)}”</strong>.</p>
-<p style="font-size:14px;line-height:1.5;color:#52525b;margin:0 0 20px">${e(access)}</p>
-<a href="${e(link)}" style="display:inline-block;background:#18181b;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:11px 18px;border-radius:9px">Open invitation</a>
-<p style="font-size:13px;line-height:1.5;color:#52525b;margin:20px 0 0">Sign in with this email address (or create an account with it), then accept under “Shared with you”.</p>
-</div>
-<p style="font-size:12px;line-height:1.5;color:#a1a1aa;margin:16px 4px 0">If you weren't expecting this, ignore this email. Nothing happens unless you accept.</p>
-</div></body></html>`;
+  const roleLabel = input.kind === "workspace" ? (input.role ?? "viewer") : "viewer";
+  const html = emailLayout({
+    siteUrl: input.siteUrl,
+    preheader: `${who} invited you to ${what}. ${access}`,
+    eyebrow: input.kind === "workspace" ? "Workspace invitation" : "Collection invitation",
+    headingHtml: `${e(name || email || "Someone")} invited you to “${e(space)}”`,
+    bodyHtml:
+      emailText.p(`<strong style="color:#18181b">${e(who)}</strong> wants to share ${input.kind === "workspace" ? "a workspace" : "a collection"} with you on ${e(APP_NAME)}, where they keep the posts, articles and papers worth saving.`) +
+      `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:18px 0 4px;background:#f7f7fa;border:1px solid #ececf1;border-radius:12px"><tr>
+        <td style="padding:14px 16px">
+          <p style="margin:0;font-size:12px;color:#8a8a94">${input.kind === "workspace" ? "Workspace" : "Collection"}</p>
+          <p style="margin:2px 0 0;font-size:16px;font-weight:600;color:#18181b">${e(space)}</p>
+        </td>
+        <td align="right" style="padding:14px 16px">
+          <span style="display:inline-block;padding:4px 10px;border-radius:999px;background:#eef0ff;color:#4f46e5;font-size:12px;font-weight:600;text-transform:capitalize">${e(roleLabel)}</span>
+        </td>
+      </tr></table>` +
+      `<p style="margin:10px 0 0;font-size:13.5px;line-height:1.6;color:#6b6b75">${e(access)}</p>`,
+    button: { href: link, label: "Accept invitation" },
+    afterHtml: `<p style="margin:14px 0 0;font-size:13.5px;line-height:1.6;color:#6b6b75">Sign in with this email address, or create a free account with it, then accept under “Shared with you”.</p>`,
+    footnoteHtml: `You got this because ${e(who)} invited this address on ${e(APP_NAME)}. If you weren't expecting it, you can ignore this email. Nothing happens unless you accept.`,
+  });
 
   return { subject, text, html };
 }

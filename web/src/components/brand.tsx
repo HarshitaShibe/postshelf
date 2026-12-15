@@ -2,17 +2,18 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 /**
- * The Postshelf mark: three items standing on a shelf, the tallest one a
- * bookmark in the accent colour. Same drawing as app/icon.svg and the
- * generated share and home-screen images.
+ * The Postshelf mark: a bookmark in front of a saved card, on an indigo tile.
+ * Same drawing as app/icon.svg (which also feeds the extension and email PNGs
+ * via scripts/render-icons.mjs) and the generated share/home-screen images.
  */
 export function LogoGlyph({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden>
-      <rect x="4" y="7" width="4" height="11.5" rx="1.2" fill="currentColor" />
-      <path d="M10.2 3.6c0-.6.4-1 1-1h2.6c.6 0 1 .4 1 1v14.9l-2.3-1.7-2.3 1.7Z" fill="var(--logo-accent, #a5b4fc)" />
-      <rect x="16.6" y="6.2" width="4" height="12.3" rx="1.2" fill="currentColor" transform="rotate(14 18.6 18.5)" opacity="0.85" />
-      <rect x="2.5" y="19.6" width="19" height="1.9" rx="0.95" fill="currentColor" />
+      <rect x="9" y="2.5" width="10.5" height="13.5" rx="2.6" fill="#fff" fillOpacity="0.42" />
+      <path
+        d="M4.5 8.6A2.6 2.6 0 0 1 7.1 6h7.3A2.6 2.6 0 0 1 17 8.6v12.2c0 .8-.9 1.3-1.6.8l-4.65-3.3-4.65 3.3c-.7.5-1.6 0-1.6-.8Z"
+        fill="#fff"
+      />
     </svg>
   );
 }
@@ -22,12 +23,12 @@ export function LogoMark({ className }: { className?: string }) {
     <span
       aria-hidden
       className={cn(
-        "relative inline-flex h-7 w-7 items-center justify-center overflow-hidden rounded-[9px] bg-fg text-bg shadow-sm ring-1 ring-black/5 [--logo-accent:#a5b4fc] dark:[--logo-accent:#4f46e5]",
+        "relative inline-flex h-7 w-7 items-center justify-center overflow-hidden rounded-[8px] bg-[linear-gradient(135deg,#8b7dff,#4f46e5_55%,#3127b8)] shadow-[0_1px_2px_rgb(49_39_184/0.3),inset_0_1px_0_rgb(255_255_255/0.25)]",
         className,
       )}
     >
-      <span className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/15 to-transparent" />
-      <LogoGlyph className="relative h-[68%] w-[68%]" />
+      <span className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_90%_at_30%_0%,rgb(255_255_255/0.35),transparent)]" />
+      <LogoGlyph className="relative h-[75%] w-[75%]" />
     </span>
   );
 }

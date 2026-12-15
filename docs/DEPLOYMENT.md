@@ -63,6 +63,10 @@ Link previews make outbound HTTPS requests from Vercel's servers to the saved si
 3. **Authentication → Emails → Templates:** change the links, so confirmation and reset links work even when they're opened on another device:
    - Confirm signup: `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email`
    - Reset password: `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery`
+   - Branded versions with those links are ready to paste: `supabase/templates/confirmation.html`
+     (subject "Confirm your email for Postshelf") and `supabase/templates/recovery.html`
+     (subject "Reset your Postshelf password"). Paste the whole file into the template's
+     "Source" box. They are generated from `web/src/lib/auth-email-templates.ts`.
 4. **Sending email without your own domain.** Supabase's built-in sender only sends a few emails an hour, so connect SMTP under **Authentication → Emails → SMTP Settings**. Without a domain of your own:
    - **Gmail (recommended for now):** turn on 2-step verification on a Google account you use for the app, create an **app password** (Google Account → Security → App passwords), and enter:
      - host `smtp.gmail.com`

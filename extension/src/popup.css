@@ -43,8 +43,8 @@ svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width:
 /* Header and footer */
 .bar { display: flex; align-items: center; gap: 9px; padding: 12px 14px; }
 .brand { font-size: 14px; font-weight: 600; letter-spacing: -0.015em; }
-.logo { display: inline-flex; width: 24px; height: 24px; align-items: center; justify-content: center; border-radius: 7px; background: var(--fg); color: var(--bg); box-shadow: var(--shadow-sm); }
-.logo svg { width: 13px; height: 13px; stroke-width: 2.2; }
+.logo { display: inline-flex; width: 24px; height: 24px; align-items: center; justify-content: center; border-radius: 7px; background: linear-gradient(135deg, #8b7dff, #4f46e5 55%, #3127b8); box-shadow: 0 1px 2px rgb(49 39 184 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.25); }
+.logo svg { width: 18px; height: 18px; }
 .icon-link { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px; border-radius: 8px; color: var(--muted); font-size: 12px; font-weight: 500; text-decoration: none; transition: background 120ms, color 120ms; }
 .icon-link:hover { background: var(--surface-2); color: var(--fg); }
 main { padding: 2px 14px 14px; flex: 1; overflow-y: auto; }

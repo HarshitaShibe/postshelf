@@ -42,11 +42,13 @@ test("forgot password → email link → set new password → sign in with it", 
   await page.getByRole("button", { name: "Send reset link" }).click();
   await expect(page.getByText("If an account exists for that email, a reset link is on its way.")).toBeVisible();
 
-  // Follow the link from the email (same browser, so the PKCE verifier cookie matches).
+  // Follow the reset link from the email. The template builds it from Supabase's
+  // site_url (:3000 locally), so point it at the server under test.
   const html = await latestEmailTo(email);
-  const link = html.match(/href="([^"]+)"/)?.[1]?.replace(/&amp;/g, "&");
+  const link = html.match(/href="([^"]*\/auth\/confirm[^"]*)"/)?.[1]?.replace(/&amp;/g, "&");
   expect(link, "reset link in email").toBeTruthy();
-  await page.goto(link!);
+  const base = test.info().project.use.baseURL!;
+  await page.goto(link!.replace(/^https?:\/\/[^/]+/, base.replace(/\/$/, "")));
   await expect(page).toHaveURL(/\/reset-password/, { timeout: 60_000 });
 
   // Mismatched confirmation is rejected.
