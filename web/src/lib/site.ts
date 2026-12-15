@@ -9,4 +9,4 @@ export const APP_DESCRIPTION =
   "Save the LinkedIn posts worth keeping, along with articles, papers, repositories and videos. Organise them, add your notes and find them again.";
 
 /** Public contact for privacy requests and support (privacy page, store listings). */
-export const CONTACT_EMAIL = "harshitashibe@gmail.com";
+export const CONTACT_EMAIL = "harshitaa2407@gmail.com";

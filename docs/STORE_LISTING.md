@@ -12,7 +12,7 @@ Ready-to-paste texts for submitting the extension. Replace **`<app>`** with your
 | Language | English |
 | Website / support URL | `https://<app>` |
 | Privacy policy URL | `https://<app>/privacy` |
-| Support / contact email | harshitashibe@gmail.com |
+| Support / contact email | harshitaa2407@gmail.com |
 | Price | Free |
 
 ## Short description (Chrome: up to 132 characters)
