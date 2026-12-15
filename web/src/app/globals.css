@@ -254,12 +254,14 @@ mark.landing-mark {
   line-height: 1.1;
   font-weight: 600;
   letter-spacing: -0.03em;
+  text-wrap: balance;
   @media (width >= 40rem) { font-size: 2.75rem; }
 }
 @utility type-lead {
   font-size: 1rem;
   line-height: 1.65;
   color: var(--muted);
+  text-wrap: pretty;
   @media (width >= 40rem) { font-size: 1.125rem; }
 }
 @utility type-h1 {

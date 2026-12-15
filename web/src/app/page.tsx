@@ -119,7 +119,7 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
         <section aria-labelledby="demo-heading" className="px-6 pt-20 sm:pt-24">
           <div className="landing-reveal mx-auto mb-10 max-w-2xl text-center">
             <h2 id="demo-heading" className="type-title">Try it right here.</h2>
-            <p className="type-lead mx-auto mt-4 max-w-lg">A sample library to play with. Paste a link, search, filter and pin. Nothing is saved.</p>
+            <p className="type-lead mx-auto mt-4 max-w-xl text-balance">A sample library to play with. Paste a link, search, filter and pin. Nothing is saved.</p>
           </div>
           <div className="landing-reveal mx-auto max-w-6xl">
             <DemoLibrary />
@@ -141,7 +141,7 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
           <div className="mx-auto max-w-6xl">
             <div className="landing-reveal mx-auto mb-12 max-w-2xl text-center">
               <h2 className="type-title">One library for everything you mean to come back to.</h2>
-              <p className="type-lead mx-auto mt-4 max-w-xl">Whatever you’re into, the good stuff you find online ends up in one place, with your notes.</p>
+              <p className="type-lead mx-auto mt-4 max-w-xl text-balance">Whatever you’re into, the good stuff you find online ends up in one place, with your notes.</p>
             </div>
             <UseCases />
           </div>
@@ -149,11 +149,9 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
 
         {/* Sharing */}
         <section id="sharing" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:py-28">
-          <div className="landing-reveal grid gap-6 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-end">
-            <div>
-              <h2 className="type-title">Share what&apos;s worth sharing. Keep the rest private.</h2>
-            </div>
-            <p className="type-lead lg:pb-1.5">
+          <div className="landing-reveal max-w-3xl">
+            <h2 className="type-title">Share what&apos;s worth sharing. Keep the rest private.</h2>
+            <p className="type-lead mt-4 max-w-2xl">
               Your library stays yours. Open up exactly the parts you choose: one collection for anyone with a link, specific people by email, or a whole team in a shared workspace.
             </p>
           </div>
@@ -180,11 +178,9 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
         {/* Features */}
         <section id="features" className="scroll-mt-24 border-t border-border bg-surface/40 px-6 py-24 sm:py-28">
           <div className="mx-auto max-w-6xl">
-            <div className="landing-reveal grid gap-6 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-end">
-              <div>
-                <h2 className="type-title">A library that remembers why you saved it.</h2>
-              </div>
-              <p className="type-lead lg:pb-1.5">Everything you need to keep ideas, and nothing that gets in the way.</p>
+            <div className="landing-reveal max-w-3xl">
+              <h2 className="type-title">A library that remembers why you saved it.</h2>
+              <p className="type-lead mt-4 max-w-2xl">Everything you need to keep ideas, and nothing that gets in the way.</p>
             </div>
             <div className="mt-12">
               <FeaturesBento />
@@ -261,7 +257,7 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
             <div aria-hidden className="landing-drift pointer-events-none absolute inset-0 bg-[url(/landing/aurora.svg)] bg-cover bg-center opacity-50 [mask-image:radial-gradient(70%_70%_at_50%_100%,black,transparent)] dark:opacity-25" />
             <div className="relative">
               <h2 className="type-title mx-auto max-w-3xl">Start keeping the good stuff.</h2>
-              <p className="type-lead mx-auto mt-5 max-w-lg">It takes a minute to sign up, with any email address. No credit card.</p>
+              <p className="type-lead mx-auto mt-5 max-w-lg text-balance">It takes a minute to sign up, with any email address. No credit card.</p>
               <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <Link href="/signup" className={cn(buttonClasses("primary", "lg"), "group rounded-full px-7")}>
                   Create your library
