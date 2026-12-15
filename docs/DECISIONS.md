@@ -268,3 +268,13 @@ You asked for every collection to be shareable. Before this, only personal colle
 - **Same sharing as personal collections:** a read-only link anyone can open, and invitations by email. Shared viewers see links, titles, descriptions and tags only. They never see notes (private or team), discussions or archived posts, and get no access to the rest of the workspace.
 - **Storage:** workspace rows are owned by the workspace owner (D-026), so a workspace collection's links, invites and memberships carry the workspace owner's id. The existing foreign keys and cascades still hold. Owners and admins see and manage them through added RLS policies.
 - **Labels:** a workspace collection's badge says "Workspace members" when it isn't shared further, instead of "Private".
+
+### D-039: Pages (documents), Phase 1
+You asked for a new tab of notes with templates: documents with headings and subheadings, and spreadsheets, like Notion but better, and shareable. Phase 1 is documents. Spreadsheets are Phase 2.
+- **Name:** the tab is **Pages**, so it isn't confused with **My Notes** (notes written on saved items).
+- **Model:** a page is an ordered list of blocks stored as JSON in `pages.content` (migration `20261220000001`, at most 512 KB). Block types: text, heading, subheading, small heading, bulleted and numbered lists, to-do, quote, callout, code, divider, and **saved item** (a link to something in the same library, with an optional note). Text supports `**bold**`, `*italic*`, `` `code` ``, `~~strike~~` and links, rendered as React elements, never as HTML.
+- **Editor:** Markdown shortcuts (`#`, `##`, `-`, `1.`, `[]`, `>`, `!`, ```` ``` ````, `---`), a `/` block menu, `@` to link a saved item, pasting Markdown keeps its structure, Alt+↑/↓ to move a block, Ctrl/Cmd+B/I, autosave with a visible Saved/Not saved state, an "On this page" outline, word and to-do counts, Copy as Markdown and Download .md.
+- **Templates:** Blank, Document, Research notes, Reading list, Meeting notes, Project brief, Weekly review.
+- **Libraries and roles:** same as collections. Personal pages are private. Workspace pages are read by members, edited by editors, and stored with the workspace owner as `user_id` (`_space_guard`). Enforced by RLS.
+- **Sharing:** a read-only link (`/s/p/<token>`), turned on by the page's owner or a workspace owner/admin. The shared view includes linked items' title, link and author only if they're in the page's own library and not archived. Notes are never shared. Email invitations for pages are not part of Phase 1.
+- **Export:** personal pages are included in the JSON export as Markdown.

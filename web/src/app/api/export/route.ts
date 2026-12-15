@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { postsToCsv, type ExportBundle, type ExportPost } from "@/lib/export";
 import { APP_NAME } from "@/lib/site";
+import { parseContent, toMarkdown } from "@/lib/pages";
 import { logger } from "@/lib/logger";
 import { consumeRateLimit } from "@/server/rate-limit";
 
@@ -19,10 +20,11 @@ export async function GET(request: NextRequest) {
   }
 
   const posts: ExportPost[] = [];
+  const itemLinks: Record<string, { title: string | null; url: string }> = {};
   for (let from = 0; ; from += BATCH) {
     const { data, error } = await supabase
       .from("saved_posts")
-      .select("title,url,author_name,description,notes,is_favorite,is_archived,created_at,updated_at,collection:collections(name),post_tags(tag:tags(name))")
+      .select("id,title,url,author_name,description,notes,is_favorite,is_archived,created_at,updated_at,collection:collections(name),post_tags(tag:tags(name))")
       .is("workspace_id", null) // your personal library; workspaces are shared data
       .order("created_at", { ascending: true })
       .order("id", { ascending: true })
@@ -33,6 +35,7 @@ export async function GET(request: NextRequest) {
     }
     for (const r of data ?? []) {
       const row = r as typeof r & { collection: { name: string } | null; post_tags: { tag: { name: string } | null }[] };
+      itemLinks[row.id] = { title: row.title, url: row.url };
       posts.push({
         title: row.title,
         url: row.url,
@@ -61,10 +64,17 @@ export async function GET(request: NextRequest) {
     return new NextResponse(postsToCsv(posts), { headers: { ...headers, "Content-Type": "text/csv; charset=utf-8" } });
   }
 
-  const [collections, tags] = await Promise.all([
+  const [collections, tags, pageRows] = await Promise.all([
     supabase.from("collections").select("name,description,color,icon,created_at").is("workspace_id", null).order("position"),
     supabase.from("tags").select("name,color").is("workspace_id", null).order("name"),
+    supabase.from("pages").select("title,content,created_at,updated_at").is("workspace_id", null).order("updated_at", { ascending: false }).limit(1000),
   ]);
+  const pages = (pageRows.data ?? []).map((pg) => ({
+    title: pg.title,
+    markdown: toMarkdown(pg.title, parseContent(pg.content), itemLinks),
+    created_at: pg.created_at,
+    updated_at: pg.updated_at,
+  }));
   const bundle: ExportBundle = {
     exported_at: new Date().toISOString(),
     app: APP_NAME,
@@ -72,6 +82,7 @@ export async function GET(request: NextRequest) {
     collections: collections.data ?? [],
     tags: tags.data ?? [],
     posts,
+    pages,
   };
   return new NextResponse(JSON.stringify(bundle, null, 2), { headers: { ...headers, "Content-Type": "application/json; charset=utf-8" } });
 }

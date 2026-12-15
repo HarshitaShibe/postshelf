@@ -21,6 +21,8 @@ export interface ExportBundle {
   collections: { name: string; description: string | null; color: string; icon: string | null; created_at: string }[];
   tags: { name: string; color: string }[];
   posts: ExportPost[];
+  /** Personal pages, as Markdown (linked items become links). */
+  pages?: { title: string; markdown: string; created_at: string; updated_at: string }[];
 }
 
 const CSV_COLUMNS: (keyof ExportPost)[] = ["title", "url", "collection", "tags", "author", "description", "notes", "favorite", "archived", "saved_at", "updated_at"];
