@@ -60,7 +60,9 @@ test("write a page with shortcuts, then share it", async ({ page, browser }) => 
   // Share a read-only link.
   await page.getByRole("button", { name: "Share", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: /Share “Launch plan”/ });
-  await dialog.getByRole("switch", { name: "Share with anyone who has the link" }).check();
+  // The switch turns on once the server has made the link.
+  await dialog.getByRole("switch", { name: "Share with anyone who has the link" }).click();
+  await expect(dialog.getByLabel("Share link")).toHaveValue(/\/s\/p\//);
   const link = await dialog.getByLabel("Share link").inputValue();
   expect(link).toMatch(/\/s\/p\/[A-Za-z0-9_-]{32}$/);
 
@@ -74,7 +76,7 @@ test("write a page with shortcuts, then share it", async ({ page, browser }) => 
   await expect(v.getByRole("textbox")).toHaveCount(0);
 
   // Turned off: the link stops working.
-  await dialog.getByRole("switch", { name: "Share with anyone who has the link" }).uncheck();
+  await dialog.getByRole("switch", { name: "Share with anyone who has the link" }).click();
   await expect(dialog.getByLabel("Share link")).toHaveCount(0);
   await v.reload();
   await expect(v.getByRole("heading", { name: "This link doesn't work" })).toBeVisible();
