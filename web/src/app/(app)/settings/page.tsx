@@ -6,6 +6,7 @@ import { DeleteAccountForm, ExportButtons, ProfileForm } from "@/components/app/
 import { ThemeToggle } from "@/components/app/theme-toggle";
 import { PalettePicker } from "@/components/app/palette-picker";
 import { ApiTokens } from "@/components/app/api-tokens";
+import { SaveBookmark } from "@/components/app/save-bookmark";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Settings" };
@@ -35,6 +36,9 @@ export default async function SettingsPage() {
         </Section>
         <Section id="extension" title="Browser extension" description="Connect the Chrome extension from its Connect button, or create a token here. Each token can save posts to your library.">
           <ApiTokens tokens={tokens.data ?? []} />
+        </Section>
+        <Section id="bookmark" title="Save from any browser" description="A bookmark that saves the page you're on. Works in Safari (Mac, iPhone, iPad), Firefox, Chrome and Edge, with nothing to install.">
+          <SaveBookmark />
         </Section>
         <Section title="Export your data" description="Download your whole library — posts, notes, tags and collections.">
           <ExportButtons />

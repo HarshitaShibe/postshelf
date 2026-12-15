@@ -8,7 +8,8 @@ import { getProfile } from "@/server/queries";
 import { PostCard } from "@/components/app/post-card";
 import { PreviewBackfill } from "@/components/app/resource-preview";
 import { PostsEmptyState } from "@/components/app/post-list";
-import { Greeting, PasswordUpdatedToast, QuickSave } from "@/components/app/dashboard-client";
+import { Greeting, PasswordUpdatedToast, QuickSave, SaveFromBookmark } from "@/components/app/dashboard-client";
+import { linkToSave } from "@/lib/save-link";
 import { SourceIcon } from "@/components/app/source-badge";
 import { sourceOfUrl } from "@/lib/source";
 import { ColorDot } from "@/components/ui/misc";
@@ -20,6 +21,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
   const user = await requireUser();
   const [{ stats, recent, favorites, collections, pinned, continueReading, inboxCount, inboxPreview }, profile, sp, space] = await Promise.all([getDashboardData(), getProfile(user.id), searchParams, getCurrentSpace()]);
   const firstName = profile?.display_name?.split(" ")[0];
+  const bookmarkLink = linkToSave(sp.save);
 
   const summary = [
     { label: pluralize(stats.totalPosts, "item") + " saved", href: "/posts" },
@@ -30,6 +32,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
   return (
     <div className="space-y-10">
       {sp.password === "updated" && <PasswordUpdatedToast />}
+      {bookmarkLink && <SaveFromBookmark url={bookmarkLink} />}
       <section>
         <h1 className="type-h1">
           <Greeting />

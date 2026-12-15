@@ -64,11 +64,22 @@ export function QuickSave() {
           <Kbd>/</Kbd> to search
         </span>
         <Link href="/settings#extension" className="inline-flex items-center gap-1 hover:text-fg">
-          <Puzzle className="h-3 w-3" aria-hidden /> Save from LinkedIn with the browser extension
+          <Puzzle className="h-3 w-3" aria-hidden /> Save from any page with the extension or bookmark
         </Link>
       </p>
     </section>
   );
+}
+
+/** Opened from the "Save to Postshelf" bookmark: show the save dialog with the page's link. */
+export function SaveFromBookmark({ url }: { url: string }) {
+  const { openNewPost } = useLibrary();
+  const router = useRouter();
+  useEffect(() => {
+    openNewPost({ url });
+    router.replace("/dashboard", { scroll: false });
+  }, [openNewPost, router, url]);
+  return null;
 }
 
 export function PasswordUpdatedToast() {
