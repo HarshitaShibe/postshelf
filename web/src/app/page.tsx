@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import { Inter } from "next/font/google";
-import { ArrowRight, Bookmark, EyeOff, FolderOpen, Layers, Lock, Search, ShieldCheck, StickyNote, Trash2 } from "lucide-react";
+import { ArrowRight, Bookmark, Check, EyeOff, FolderOpen, Layers, Lock, Search, ShieldCheck, StickyNote, Trash2 } from "lucide-react";
 import { Brand } from "@/components/brand";
 import { SourceIcon } from "@/components/app/source-badge";
 import { buttonClasses } from "@/components/ui/button";
@@ -49,7 +49,7 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
 
   return (
     <div className={cn(inter.variable, "landing relative min-h-dvh overflow-x-clip")}>
-      <header className="sticky top-0 z-30 border-b border-transparent bg-bg/70 backdrop-blur-xl supports-[backdrop-filter]:bg-bg/55">
+      <header className="landing-header sticky top-0 z-30 border-b border-transparent bg-bg/70 backdrop-blur-xl supports-[backdrop-filter]:bg-bg/55">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Brand />
           <nav className="flex items-center gap-1 sm:gap-2">
@@ -72,13 +72,11 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
         <section className="relative px-6 pb-24 pt-14 sm:pt-24">
           <div aria-hidden className="landing-drift pointer-events-none absolute inset-x-0 -top-24 -z-10 mx-auto h-[760px] max-w-[1400px] bg-[url(/landing/aurora.svg)] bg-cover bg-center opacity-60 [mask-image:radial-gradient(60%_60%_at_50%_40%,black,transparent)] dark:opacity-30" />
           <div className="mx-auto max-w-4xl text-center">
-            <p className="landing-rise mx-auto mb-7 inline-flex items-center gap-2 rounded-full border border-border bg-surface/70 px-3.5 py-1 text-xs text-muted shadow-sm backdrop-blur">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60" />
-                <span className="relative h-1.5 w-1.5 rounded-full bg-success" />
-              </span>
-              Free during beta
-            </p>
+            <a href="#how" className="landing-rise group mx-auto mb-7 inline-flex items-center gap-2 rounded-full border border-border bg-surface/70 py-1 pl-1 pr-3 text-xs text-muted shadow-sm backdrop-blur transition-colors hover:border-border-strong hover:text-fg">
+              <span className="rounded-full bg-fg px-2 py-0.5 text-[11px] font-medium text-bg">New</span>
+              Papers, repositories and videos live here too
+              <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
+            </a>
             <h1 className="landing-display text-balance text-[44px] font-semibold leading-[1.02] sm:text-7xl lg:text-[88px]">
               {words.map((w, i) => (
                 <Fragment key={i}>
@@ -96,6 +94,13 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
               </Link>
               <Link href="/login" className={cn(buttonClasses("outline", "lg"), "rounded-full px-6")}>I have an account</Link>
             </div>
+            <ul className="landing-rise mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] text-faint" style={{ animationDelay: "720ms" }}>
+              {["No credit card", "Any email address", "Export any time"].map((t) => (
+                <li key={t} className="inline-flex items-center gap-1.5">
+                  <Check className="h-3.5 w-3.5 text-success" aria-hidden /> {t}
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="landing-rise mx-auto mt-16 max-w-6xl sm:mt-20" style={{ animationDelay: "780ms" }}>
@@ -175,7 +180,7 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
         <section className="relative px-6 py-28 text-center sm:py-36">
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 mx-auto h-[420px] max-w-5xl bg-[url(/landing/aurora.svg)] bg-cover bg-center opacity-40 [mask-image:radial-gradient(50%_50%_at_50%_60%,black,transparent)] dark:opacity-20" />
           <h2 className="landing-reveal landing-display mx-auto max-w-3xl text-balance text-4xl font-semibold leading-[1.05] sm:text-6xl">Start keeping the good stuff.</h2>
-          <p className="landing-reveal mx-auto mt-5 max-w-lg text-lg text-muted">Free while in beta. Sign up with any email address.</p>
+          <p className="landing-reveal mx-auto mt-5 max-w-lg text-lg text-muted">It takes a minute to sign up, with any email address. No credit card.</p>
           <div className="landing-reveal mt-9 flex justify-center">
             <Link href="/signup" className={cn(buttonClasses("primary", "lg"), "group rounded-full px-7")}>
               Create your library

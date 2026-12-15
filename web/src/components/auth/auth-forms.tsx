@@ -118,7 +118,7 @@ export function SignupPanel() {
   return (
     <AuthCard
       title="Create your library"
-      subtitle="Free while in beta. No credit card."
+      subtitle="It takes a minute. No credit card needed."
       footer={
         <>
           Already have an account?{" "}

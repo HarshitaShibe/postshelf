@@ -185,3 +185,26 @@
   .landing-marquee { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
   .landing-marquee > [aria-hidden] { display: none; }
 }
+
+/* Header gains a hairline and shadow once the page scrolls (no JS). */
+@keyframes landing-header-in {
+  to { border-bottom-color: var(--border); box-shadow: 0 1px 12px -6px rgb(16 16 20 / 0.12); }
+}
+@supports (animation-timeline: scroll()) {
+  .landing-header {
+    animation: landing-header-in linear both;
+    animation-timeline: scroll();
+    animation-range: 0 80px;
+  }
+}
+mark.landing-mark {
+  background: rgb(251 191 36 / 0.35);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+@keyframes landing-flash {
+  0% { box-shadow: 0 0 0 0 var(--ring); }
+  100% { box-shadow: 0 0 0 10px transparent; }
+}
+.landing-flash { animation: landing-flash 900ms ease-out 2, landing-pop 450ms cubic-bezier(0.16, 1, 0.3, 1) both; }
