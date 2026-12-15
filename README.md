@@ -14,7 +14,9 @@ File them into collections, tag them, add your own notes, and find them again in
 ![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20Auth-3ECF8E?logo=supabase&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![Extension](https://img.shields.io/badge/Chrome%20%2F%20Edge-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-154%20unit%20%C2%B7%2099%20integration%20%C2%B7%2018%20E2E-success)
+![Tests](https://img.shields.io/badge/tests-169%20unit%20%C2%B7%2099%20integration%20%C2%B7%2021%20E2E-success)
+
+**Live at [postshelf.vercel.app](https://postshelf.vercel.app)**: free, any email address, no credit card.
 
 [Demo walkthrough](#demo-walkthrough) · [Features](#features) · [Browser extension](#browser-extension) · [Privacy](#privacy-by-design) · [Run it locally](#run-it-locally) · [Docs](#documentation)
 
@@ -43,11 +45,18 @@ Postshelf is a personal library for the things worth keeping:
 
 ## Demo walkthrough
 
-A tour of the app, from the first visit to sharing with a team. Every screenshot is the real app, running locally with the demo library ([how to reproduce them](#reproduce-the-screenshots)).
+A tour of the app, from the first visit to sharing with a team. Every screenshot is the real app: the landing page from the live site, the rest running locally with the demo library ([how to reproduce them](#reproduce-the-screenshots)).
 
 ### 1. Start your library
 
-The landing page explains the idea in one sentence. **Get started** creates an account with email and password; there's no LinkedIn login anywhere.
+The landing page explains the idea in one sentence, with a sample library to try, everyday use cases and an interactive preview of collection sharing. **Get started** creates an account with any email address; there's no LinkedIn login anywhere.
+
+Signing up and signing in are built to be quick:
+
+- **Confirm in the same tab:** the confirmation email has a 6-digit code. Type it on the page and you land in your library; the email's link also works in any browser.
+- **Sign in with a password or an emailed code**, for the days you can't remember the password.
+- **You stay signed in** on that browser until you sign out.
+- The email you typed carries over between sign-in, sign-up and password reset (kept in the tab only, never in links), plus Show/Hide password and a Caps Lock warning.
 
 <img src="docs/images/landing.png" alt="Landing page: Never lose an idea worth keeping" width="100%" />
 
@@ -108,9 +117,9 @@ Create a **workspace** with its own library and invite people as admin, editor o
 
 <img src="docs/images/workspace-discussion.png" alt="A workspace item with team notes, private notes and a two-message discussion" width="100%" />
 
-### 10. Light, dark, and on your phone
+### 10. Themes, and on your phone
 
-Light, dark or system theme, and a responsive layout with a drawer menu on small screens.
+Light, dark or system mode, plus seven colour themes (Classic, Mono, Ocean, Forest, Sunset, Rose, Lavender) from the **Theme** menu at the bottom of the sidebar or in Settings. The layout is responsive, with a drawer menu on small screens.
 
 | Dark theme | Phone |
 |:---:|:---:|
@@ -145,10 +154,11 @@ Light, dark or system theme, and a responsive layout with a drawer menu on small
 - Link previews: images, descriptions, authors, stars, channel and length
 
 **Collaborate and control**
-- Share collections read-only by link or invitation
+- Share collections read-only by link (no account needed to open it; turning it off kills the link) or by email invitation
 - Workspaces with roles, team notes, private notes and discussions
 - Export everything as CSV or JSON; delete your account and all its data
-- Light/dark themes, keyboard shortcuts, accessible dialogs and forms
+- Sign in with a password or an emailed code; email confirmation by code or link
+- Light/dark mode and seven colour themes, keyboard shortcuts, accessible dialogs and forms
 
 </td></tr>
 </table>
@@ -196,7 +206,7 @@ flowchart LR
     PREV["Link previews<br/>(SSRF-safe fetch, never LinkedIn)"]
   end
   DB[("Supabase Postgres<br/>RLS on every table")]
-  AUTH["Supabase Auth<br/>(email + password)"]
+  AUTH["Supabase Auth<br/>(password or email code)"]
   WEB(("Public websites,<br/>GitHub API, YouTube oEmbed"))
 
   UI --> SA --> DB
@@ -234,7 +244,7 @@ copy .env.example .env.local
 npm run dev
 ```
 
-Open http://localhost:3000 and create an account. Locally, email confirmation is off, so sign-up logs you straight in. Emails (password reset) are caught by Mailpit at http://127.0.0.1:54324; Supabase Studio is at http://127.0.0.1:54323.
+Open http://localhost:3000 and create an account. Locally, email confirmation is off, so sign-up logs you straight in. Emails (sign-in codes, password reset) are caught by Mailpit at http://127.0.0.1:54324; Supabase Studio is at http://127.0.0.1:54323.
 
 ### Try it with the demo library
 
@@ -319,9 +329,9 @@ Never edit a migration that has been applied to production; add a new one.
 
 | Check | Result |
 |---|---|
-| Unit tests (Vitest) | ✅ 154 passed |
+| Unit tests (Vitest) | ✅ 169 passed |
 | Integration tests: RLS, tokens, sharing, workspaces, search, previews (real local Supabase) | ✅ 99 passed |
-| End-to-end tests (Playwright, including the real extension) | ✅ 18 passed |
+| End-to-end tests (Playwright, including the real extension, sign-in codes and password reset by email) | ✅ 21 passed |
 | Typecheck, lint, production build, `npm audit` | ✅ clean |
 
 CI runs all of this on every push. The full report is in [TEST_REPORT.md](docs/TEST_REPORT.md).
@@ -330,9 +340,9 @@ CI runs all of this on every push. The full report is in [TEST_REPORT.md](docs/T
 
 ## Deployment
 
-Nothing is deployed yet. The plan is a public launch on a free `vercel.app` address, with Supabase's free plan, nightly encrypted backups through GitHub Actions, and the extension on the Edge Add-ons store (free) and optionally the Chrome Web Store ($5 once).
+The web app is live at **[postshelf.vercel.app](https://postshelf.vercel.app)** on Vercel and Supabase's free plans. Every push to `main` deploys automatically once it builds. Still to come: nightly encrypted backups through GitHub Actions (needs its secrets set), and the extension on the Edge Add-ons store (free) and optionally the Chrome Web Store ($5 once).
 
-- [DEPLOYMENT.md](docs/DEPLOYMENT.md): the step-by-step launch guide and checklists
+- [DEPLOYMENT.md](docs/DEPLOYMENT.md): the step-by-step launch guide and checklists, including the branded auth email templates (confirmation, sign-in code, password reset) to paste into Supabase
 - [STORE_LISTING.md](docs/STORE_LISTING.md): store texts, permission reasons, privacy answers and images
 - `node extension/build.mjs --origin https://<app>`: builds the store zip for your address
 
@@ -345,7 +355,7 @@ web/          Next.js app: pages in src/app, UI in src/components, server code i
   scripts/    DB type generation, the local demo seed, README screenshots and store images
   tests/      integration (tests/integration) and E2E (tests/e2e); unit tests sit next to the code
 extension/    Chrome / Edge MV3 extension (build.mjs makes the store build)
-supabase/     local stack config and SQL migrations
+supabase/     local stack config, SQL migrations and the auth email templates (generated from web/src/lib/auth-email-templates.ts)
 docs/         status, architecture, decisions, test report, log, deployment, UX audit, README images
 .github/      CI and the nightly encrypted database backup
 ```
