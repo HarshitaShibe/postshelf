@@ -26,6 +26,7 @@ export default defineConfig({
         url: `http://localhost:${PORT}`,
         reuseExistingServer: !process.env.CI,
         timeout: 180_000,
-        env: { NEXT_PUBLIC_SITE_URL: `http://localhost:${PORT}` },
+        // Invite emails go to the local stack's Mailpit (SMTP 54325), read back by the tests.
+        env: { NEXT_PUBLIC_SITE_URL: `http://localhost:${PORT}`, SMTP_HOST: "127.0.0.1", SMTP_PORT: "54325", SMTP_FROM: "invites@postshelf.test" },
       },
 });

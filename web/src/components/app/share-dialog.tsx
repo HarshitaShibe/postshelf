@@ -67,7 +67,8 @@ export function ShareDialog({ open, onClose, collectionId, collectionName }: { o
         return;
       }
       setEmail("");
-      toast.success(res.message);
+      if (res.data.emailed) toast.success(res.message);
+      else toast.warning(res.message, { duration: 10_000 });
       const fresh = await loadShareState(collectionId);
       if (fresh.ok) setState(fresh.data);
     });
@@ -167,7 +168,7 @@ export function ShareDialog({ open, onClose, collectionId, collectionName }: { o
                 </Button>
               </div>
               <FieldError id="share-email-error">{emailError}</FieldError>
-              <p className="mt-1.5 text-[12px] text-faint">They can view (not edit). No email is sent: tell them to sign in to {APP_NAME} with this address and open “Shared with you”.</p>
+              <p className="mt-1.5 text-[12px] text-faint">They can view (not edit). We email them the invitation; they accept it by signing in to {APP_NAME} with this address and opening “Shared with you”.</p>
             </form>
 
             {(state.members.length > 0 || state.invites.length > 0) && (

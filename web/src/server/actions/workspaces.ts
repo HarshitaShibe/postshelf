@@ -10,6 +10,7 @@ import { workspaceInputSchema, type InviteRole, type WorkspaceInput } from "@/li
 import { logger } from "@/lib/logger";
 import { getSessionUser } from "@/server/auth";
 import { getWorkspaceSpace, WORKSPACE_COOKIE } from "@/server/workspace";
+import { emailInvite, inviteMessage } from "@/server/invite-notify";
 
 const idSchema = z.uuid();
 const roleSchema = z.enum(["admin", "editor", "viewer"]);
@@ -123,7 +124,7 @@ export async function deleteWorkspace(id: string): Promise<ActionResult<{ id: st
   return ok({ id }, "Workspace deleted");
 }
 
-export async function inviteToWorkspace(workspaceId: string, email: string, role: InviteRole): Promise<ActionResult<{ email: string }>> {
+export async function inviteToWorkspace(workspaceId: string, email: string, role: InviteRole): Promise<ActionResult<{ email: string; emailed: boolean }>> {
   const user = await getSessionUser();
   if (!user) return fail(SIGNED_OUT, { code: "unauthorized" });
   if (!idSchema.safeParse(workspaceId).success || !roleSchema.safeParse(role).success) return fail("Invalid request.", { code: "validation" });
@@ -139,7 +140,8 @@ export async function inviteToWorkspace(workspaceId: string, email: string, role
     return dbFailure(error, "Could not invite them.");
   }
   revalidatePath("/workspace");
-  return ok({ email: parsed.data }, `Invited ${parsed.data}. They'll see it under “Shared with you” after signing in with that email.`);
+  const mail = await emailInvite(user, parsed.data, { kind: "workspace", id: workspaceId, role });
+  return ok({ email: parsed.data, emailed: mail.sent }, inviteMessage(parsed.data, mail));
 }
 
 export async function cancelWorkspaceInvite(inviteId: string): Promise<ActionResult<{ id: string }>> {

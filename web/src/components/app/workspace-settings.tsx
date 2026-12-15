@@ -57,7 +57,8 @@ export function WorkspaceSettings({ me, myRole, workspace, members, invites }: P
       const res = await inviteToWorkspace(workspace.id, email, role);
       if (!res.ok) return void setEmailError(res.fieldErrors?.email ?? res.error);
       setEmail("");
-      toast.success(res.message);
+      if (res.data.emailed) toast.success(res.message);
+      else toast.warning(res.message, { duration: 10_000 });
       router.refresh();
     });
   }
@@ -157,7 +158,7 @@ export function WorkspaceSettings({ me, myRole, workspace, members, invites }: P
             </div>
             <FieldError id="ws-invite-error">{emailError}</FieldError>
             <p className="mt-2 text-[12px] text-faint">
-              {ROLE_LABEL[role]}: {ROLE_HELP[role].toLowerCase()}. No email is sent yet: ask them to sign in with this address and open “Shared with you”.
+              {ROLE_LABEL[role]}: {ROLE_HELP[role].toLowerCase()}. We email them the invitation; they accept it by signing in with this address and opening “Shared with you”.
             </p>
           </form>
 

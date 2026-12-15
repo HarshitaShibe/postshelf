@@ -198,3 +198,9 @@ See PROJECT_STATUS.md › Prioritised task list.
 - **`.github/workflows/backup.yml`** makes a nightly database dump: roles, schema, data and auth accounts. It's encrypted with AES-256 before upload, because the repository is public, and kept for 30 days. It does nothing until its two secrets exist.
 - **`docs/DEPLOYMENT.md`** is rewritten as a step-by-step launch guide for this setup. It covers email without a domain (Gmail app password or Brevo; Resend needs a domain) and Google sign-in on a `vercel.app` address. Correction: Chrome can't install from the Edge store, though Edge can install from the Chrome Web Store.
 - **`docs/STORE_LISTING.md`** has the store texts, permission reasons and privacy answers. **`web/scripts/store-images.mjs`** makes the 1280×800 screenshots and the 440×280 promo tile.
+
+## 2026-12-15: Production fixes, email only sign-in, invitation emails
+
+- **Table grants** (`20261218000001_explicit_table_grants.sql`): new hosted Supabase projects don't grant tables to `authenticated` automatically, so production answered 403 on the core tables. The migration grants them explicitly, and the local stack no longer hands out automatic grants either.
+- **Google sign-in removed** at the user's request: sign-in is email + password only.
+- **Invitation emails**: inviting someone to a workspace or collection now emails them (subject, inviter, role, link to `/shared`). Sent server-side over SMTP (`SMTP_*` env vars; Gmail app password in production, Mailpit locally). The toast says honestly whether the email went out. Names are HTML-escaped and kept to one line, and the RPCs' rate limits still apply.

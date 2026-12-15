@@ -8,6 +8,7 @@ import { inviteEmailSchema } from "@/lib/shared-collection";
 import { logger } from "@/lib/logger";
 import { getSessionUser } from "@/server/auth";
 import { getShareState, type ShareState } from "@/server/sharing";
+import { emailInvite, inviteMessage } from "@/server/invite-notify";
 
 const idSchema = z.uuid();
 const SIGNED_OUT = "You're signed out. Sign in again.";
@@ -46,7 +47,7 @@ export async function setShareLink(collectionId: string, action: "enable" | "res
   return ok({ token: data ?? null }, message);
 }
 
-export async function inviteToCollection(collectionId: string, email: string): Promise<ActionResult<{ email: string }>> {
+export async function inviteToCollection(collectionId: string, email: string): Promise<ActionResult<{ email: string; emailed: boolean }>> {
   const user = await getSessionUser();
   if (!user) return fail(SIGNED_OUT, { code: "unauthorized" });
   if (!idSchema.safeParse(collectionId).success) return fail("Invalid collection.", { code: "validation" });
@@ -59,7 +60,8 @@ export async function inviteToCollection(collectionId: string, email: string): P
     return dbFailure(error, "Could not send the invitation.");
   }
   revalidatePath("/", "layout");
-  return ok({ email: parsed.data }, `Invited ${parsed.data}. They'll see it under “Shared with you” after signing in with that email.`);
+  const mail = await emailInvite(user, parsed.data, { kind: "collection", id: collectionId });
+  return ok({ email: parsed.data, emailed: mail.sent }, inviteMessage(parsed.data, mail));
 }
 
 export async function cancelInvite(inviteId: string): Promise<ActionResult<{ id: string }>> {

@@ -41,6 +41,13 @@ Throughout this guide, **`<app>`** stands for your Vercel address (for example `
    | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | the **publishable** key (Supabase → Project Settings → API keys) |
    | `NEXT_PUBLIC_SITE_URL` | `https://<app>` |
    | `NEXT_PUBLIC_EXTENSION_IDS` | leave out for now; see step 5 |
+   | `SMTP_HOST` | `smtp.gmail.com` (invite emails; same Gmail account as Supabase's SMTP) |
+   | `SMTP_PORT` | `465` |
+   | `SMTP_USER` | the Gmail address |
+   | `SMTP_PASSWORD` | the Gmail app password (type it in Vercel yourself; mark it **Sensitive**) |
+   | `SMTP_FROM` | the same Gmail address |
+
+   The `SMTP_*` values are server-only (no `NEXT_PUBLIC_` prefix), so the browser never sees them. Without them, invites still work but no email is sent, and the app says so. Redeploy after adding or changing them.
 
    Never add the secret (service-role) key: the app doesn't use it.
 3. Deploy, and note the final address.

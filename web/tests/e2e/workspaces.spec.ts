@@ -12,6 +12,21 @@ async function openMoreDetails(dialog: import("@playwright/test").Locator) {
  * read, keep personal libraries separate, then delete the workspace.
  */
 const run = Date.now().toString(36);
+const MAILPIT = process.env.MAILPIT_URL ?? "http://127.0.0.1:54324";
+
+/** The newest email Mailpit received for this address (subject + plain text), or null. */
+async function emailTo(address: string): Promise<{ subject: string; text: string } | null> {
+  for (let i = 0; i < 30; i++) {
+    const res = await fetch(`${MAILPIT}/api/v1/search?query=${encodeURIComponent(`to:"${address}"`)}`);
+    const body = (await res.json()) as { messages?: { ID: string; Subject: string }[] };
+    if (body.messages?.length) {
+      const msg = (await (await fetch(`${MAILPIT}/api/v1/message/${body.messages[0].ID}`)).json()) as { Subject: string; Text: string };
+      return { subject: msg.Subject, text: msg.Text };
+    }
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  return null;
+}
 const password = `E2e-${run}-password!`;
 
 async function signUp(browser: Browser, name: string) {
@@ -61,6 +76,15 @@ test("workspace: create, invite a viewer, read-only access, separate libraries, 
   await page.getByRole("combobox", { name: "Role" }).selectOption("viewer");
   await page.getByRole("button", { name: "Invite" }).click();
   await expect(page.getByRole("list", { name: "Pending invitations" })).toContainText(viewer.email);
+
+  // The invitee gets an email (only checkable when Playwright started the app with Mailpit SMTP).
+  if (!process.env.E2E_BASE_URL) {
+    await expect(page.getByText(`Invited ${viewer.email} and emailed them the invitation.`)).toBeVisible();
+    const mail = await emailTo(viewer.email);
+    expect(mail?.subject).toBe("Ada invited you to “Lab notes” on Postshelf");
+    expect(mail?.text).toContain("You'll join as a viewer");
+    expect(mail?.text).toContain("http://localhost:3100/shared");
+  }
 
   // Save a post into the workspace; notes are marked as shared.
   await page.getByRole("link", { name: "Overview" }).click();
