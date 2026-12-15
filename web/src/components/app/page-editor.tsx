@@ -270,6 +270,7 @@ export function PageEditor(props: PageEditorProps) {
       e.preventDefault();
       if (LIST_TYPES.includes(b.type) && !b.text.trim()) {
         patch(b.id, { type: "p", checked: undefined });
+        focusBlock(b.id, 0);
         return;
       }
       const s = el.selectionStart;
@@ -288,6 +289,7 @@ export function PageEditor(props: PageEditorProps) {
       if (b.type !== "p") {
         e.preventDefault();
         patch(b.id, { type: "p", checked: undefined });
+        focusBlock(b.id, 0);
         return;
       }
       const prev = blocks[i - 1];
@@ -321,6 +323,7 @@ export function PageEditor(props: PageEditorProps) {
   function onChange(b: Block, text: string) {
     if (b.type === "p" && text === "@") {
       patch(b.id, { type: "item", text: "", postId: undefined });
+      focusBlock(b.id);
       return;
     }
     // A shortcut only matches when it is the whole text, so it never fires mid-sentence.
@@ -328,7 +331,10 @@ export function PageEditor(props: PageEditorProps) {
       const sc = shortcutFor(text);
       if (sc && b.type !== sc.type) {
         if (sc.type === "divider") setType({ ...b, text: "" }, "divider");
-        else patch(b.id, { type: sc.type, text: "", checked: sc.type === "todo" ? Boolean(sc.checked) : undefined });
+        else {
+          patch(b.id, { type: sc.type, text: "", checked: sc.type === "todo" ? Boolean(sc.checked) : undefined });
+          focusBlock(b.id, 0); // the block's element may be rebuilt for its new type
+        }
         return;
       }
     }
