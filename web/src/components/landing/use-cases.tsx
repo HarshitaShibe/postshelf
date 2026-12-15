@@ -1,120 +1,188 @@
-"use client";
-
-import { useState } from "react";
-import { BookOpen, BriefcaseBusiness, GraduationCap, Rocket } from "lucide-react";
+import type { ReactNode } from "react";
+import { Check, Link2, Play } from "lucide-react";
 import { SourceIcon } from "@/components/app/source-badge";
-import type { Source } from "@/lib/source";
 import { cn } from "@/lib/utils";
 
-type Item = { s: Source; t: string; note: string };
-const CASES: { id: string; icon: typeof Rocket; label: string; pitch: string; collections: string[]; items: Item[] }[] = [
+/*
+ * Four everyday use cases, each with a drawn picture (pure HTML/CSS, no
+ * third-party images, so nothing loads from other sites).
+ */
+
+const CASES: { title: string; body: string; chips: string[]; picture: ReactNode; tint: string }[] = [
   {
-    id: "founders",
-    icon: Rocket,
-    label: "Founders",
-    pitch: "Keep the pricing threads, hiring playbooks and launch teardowns you'll need next quarter.",
-    collections: ["Pricing", "Hiring", "Fundraising"],
-    items: [
-      { s: "linkedin", t: "What we learned raising prices twice", note: "Grandfather existing users for 6 months." },
-      { s: "article", t: "The first 10 hires playbook", note: "Steal the scorecard template." },
-      { s: "youtube", t: "Launch teardown: from 0 to 1,000 users", note: "The waitlist trick at 12:40." },
-    ],
+    title: "Learn from what you watch and read",
+    body: "Keep the talks, tutorials and articles that taught you something, with the one line you want to remember.",
+    chips: ["Courses", "Talks", "How-tos"],
+    picture: <LearnPicture />,
+    tint: "from-sky-200/80 via-indigo-100 to-violet-200/70 dark:from-sky-500/25 dark:via-indigo-500/15 dark:to-violet-500/25",
   },
   {
-    id: "researchers",
-    icon: BookOpen,
-    label: "Researchers",
-    pitch: "Papers, repositories and the LinkedIn threads that explain them, side by side with your notes.",
-    collections: ["Thesis", "Reading group", "Methods"],
-    items: [
-      { s: "paper", t: "A survey of retrieval-augmented generation", note: "Table 3 for the related-work chapter." },
-      { s: "github", t: "Reference implementation and eval scripts", note: "Re-run with our dataset." },
-      { s: "linkedin", t: "A thread summarising the paper's key results", note: "Good intuition for section 2." },
-    ],
+    title: "Grow your career",
+    body: "Save advice, interview tips and job posts from LinkedIn the moment you see them, not after they’ve scrolled away.",
+    chips: ["Interview prep", "Advice", "Jobs"],
+    picture: <CareerPicture />,
+    tint: "from-amber-200/80 via-orange-100 to-rose-200/70 dark:from-amber-500/25 dark:via-orange-500/15 dark:to-rose-500/25",
   },
   {
-    id: "recruiters",
-    icon: BriefcaseBusiness,
-    label: "Recruiters",
-    pitch: "Save candidate posts and great job descriptions, and tag them by role so they're ready when a req opens.",
-    collections: ["Backend roles", "Design", "Sourcing ideas"],
-    items: [
-      { s: "linkedin", t: "An engineer's write-up on scaling Postgres", note: "Strong fit for the platform role." },
-      { s: "article", t: "How we write job descriptions people finish", note: "Use the 'first 90 days' section." },
-      { s: "linkedin", t: "Portfolio post: redesigning a checkout flow", note: "Reach out in March." },
-    ],
+    title: "Share the good stuff with your team",
+    body: "Build a reading list for onboarding or a project, and send it as one link. No account needed to open it.",
+    chips: ["Onboarding", "Team reads", "Research"],
+    picture: <TeamPicture />,
+    tint: "from-emerald-200/80 via-teal-100 to-sky-200/70 dark:from-emerald-500/25 dark:via-teal-500/15 dark:to-sky-500/25",
   },
   {
-    id: "students",
-    icon: GraduationCap,
-    label: "Students",
-    pitch: "Collect lectures, career advice and project ideas, and find them again at exam or interview time.",
-    collections: ["Interview prep", "Projects", "Courses"],
-    items: [
-      { s: "youtube", t: "System design interview, explained", note: "Watch before the onsite." },
-      { s: "linkedin", t: "How I landed my first internship", note: "Cold email template at the end." },
-      { s: "github", t: "Awesome beginner-friendly open source", note: "Pick one for the summer." },
-    ],
+    title: "Plan your next project",
+    body: "Collect the repositories, guides and examples you’ll need, all in one place for when you start building.",
+    chips: ["Side project", "Inspiration", "Tools"],
+    picture: <ProjectPicture />,
+    tint: "from-violet-200/80 via-fuchsia-100 to-rose-200/70 dark:from-violet-500/25 dark:via-fuchsia-500/15 dark:to-rose-500/25",
   },
 ];
 
 export function UseCases() {
-  const [id, setId] = useState(CASES[0].id);
-  const c = CASES.find((x) => x.id === id)!;
-
   return (
-    <div>
-      <div role="tablist" aria-label="Who it's for" className="mx-auto flex w-fit max-w-full gap-1 overflow-x-auto rounded-full border border-border bg-surface p-1 shadow-sm [scrollbar-width:none]">
-        {CASES.map(({ id: cid, icon: Icon, label }) => (
-          <button
-            key={cid}
-            type="button"
-            role="tab"
-            id={`uc-tab-${cid}`}
-            aria-selected={id === cid}
-            aria-controls="uc-panel"
-            onClick={() => setId(cid)}
-            className={cn(
-              "inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm transition-all duration-200",
-              id === cid ? "bg-fg text-bg shadow-sm" : "text-muted hover:text-fg",
-            )}
-          >
-            <Icon className="h-4 w-4" aria-hidden /> {label}
-          </button>
-        ))}
-      </div>
-
-      <div id="uc-panel" role="tabpanel" aria-labelledby={`uc-tab-${id}`} className="mt-10 grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
-        <div key={`${id}-text`} className="landing-pop">
-          <p className="text-2xl font-semibold leading-snug tracking-tight sm:text-[28px]">{c.pitch}</p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {c.collections.map((name) => (
-              <span key={name} className="rounded-full border border-border bg-surface px-3 py-1 text-ui text-muted">
-                {name}
-              </span>
-            ))}
+    <ul className="grid gap-5 lg:grid-cols-2">
+      {CASES.map((c) => (
+        <li key={c.title} className="landing-reveal group overflow-hidden rounded-3xl border border-border bg-surface shadow-sm transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-30px_rgb(16_16_20/0.3)]">
+          <div className={cn("relative h-72 overflow-hidden bg-gradient-to-br", c.tint)}>
+            <div aria-hidden className="absolute inset-0 grid place-items-center p-6 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] sm:p-8">
+              {c.picture}
+            </div>
           </div>
+          <div className="border-t border-border p-6 sm:p-7">
+            <h3 className="text-lg font-semibold tracking-tight">{c.title}</h3>
+            <p className="mt-2 text-reading text-muted">{c.body}</p>
+            <p className="mt-4 flex flex-wrap gap-1.5">
+              {c.chips.map((ch) => (
+                <span key={ch} className="rounded-full border border-border bg-bg/60 px-2.5 py-1 text-xs text-muted">{ch}</span>
+              ))}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/* ---------- Pictures ---------- */
+
+function Frame({ className, children }: { className?: string; children: ReactNode }) {
+  return <div className={cn("rounded-2xl border border-white/70 bg-surface shadow-[0_18px_40px_-18px_rgb(16_16_20/0.35)] dark:border-white/10", className)}>{children}</div>;
+}
+
+function LearnPicture() {
+  return (
+    <div className="relative w-full max-w-[16.5rem]">
+      <Frame className="overflow-hidden">
+        <div className="relative aspect-video bg-gradient-to-br from-indigo-500 via-violet-500 to-sky-400">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgb(255_255_255/0.35),transparent_55%)]" />
+          <span className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 shadow-lg">
+            <Play className="ml-0.5 h-5 w-5 fill-neutral-900 text-neutral-900" />
+          </span>
+          <span className="absolute bottom-2 right-2 rounded bg-black/70 px-1.5 py-0.5 font-mono text-micro text-white">18:42</span>
+          <span className="absolute inset-x-0 bottom-0 h-1 bg-white/30">
+            <span className="block h-full w-2/3 bg-red-500" />
+          </span>
         </div>
-        <ul key={`${id}-items`} className="space-y-3">
-          {c.items.map((it, i) => (
-            <li
-              key={it.t}
-              className="landing-pop flex items-start gap-4 rounded-2xl border border-border bg-surface p-4 shadow-sm transition-transform duration-300 hover:-translate-y-0.5"
-              style={{ animationDelay: `${i * 70}ms` }}
-            >
-              <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-surface-2 text-muted">
-                <SourceIcon source={it.s} className="h-4 w-4" />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-reading font-medium tracking-tight">{it.t}</span>
-                <span className="mt-1 block text-ui text-muted">
-                  <span className="text-faint">Your note: </span>
-                  {it.note}
-                </span>
-              </span>
-            </li>
+        <div className="flex items-center gap-2 px-3 py-2.5 text-ui font-medium">
+          <SourceIcon source="youtube" /> <span className="truncate">Designing systems that scale</span>
+        </div>
+      </Frame>
+      <Frame className="absolute -bottom-6 -right-3 w-44 rotate-2 p-3 sm:-right-8">
+        <p className="type-overline">Your note</p>
+        <p className="mt-1 text-xs leading-relaxed">
+          The caching idea at <span className="rounded bg-accent-soft px-1 font-medium text-accent">12:40</span> is the key bit.
+        </p>
+      </Frame>
+    </div>
+  );
+}
+
+function CareerPicture() {
+  return (
+    <div className="relative w-full max-w-xs">
+      <Frame className="p-4">
+        <div className="flex items-center gap-2.5">
+          <span className="h-9 w-9 shrink-0 rounded-full bg-gradient-to-br from-amber-300 to-rose-400" />
+          <div className="min-w-0">
+            <p className="text-ui font-semibold leading-tight">Priya Sharma</p>
+            <p className="text-micro text-faint">Engineering manager · 2d</p>
+          </div>
+          <SourceIcon source="linkedin" className="ml-auto" />
+        </div>
+        <p className="mt-3 text-xs leading-relaxed text-muted">5 questions I ask in every interview, and what a great answer sounds like…</p>
+        <div className="mt-3 h-16 rounded-xl bg-gradient-to-br from-amber-200 via-orange-200 to-rose-300 dark:from-amber-500/40 dark:via-orange-500/30 dark:to-rose-500/40" />
+      </Frame>
+      <Frame className="absolute -bottom-4 left-1/2 flex w-max -translate-x-1/2 items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium">
+        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-success text-white">
+          <Check className="h-3 w-3" strokeWidth={3} />
+        </span>
+        Saved to Interview prep
+      </Frame>
+    </div>
+  );
+}
+
+function TeamPicture() {
+  const people = [
+    { i: "A", c: "from-emerald-400 to-teal-500" },
+    { i: "M", c: "from-sky-400 to-indigo-500" },
+    { i: "R", c: "from-amber-400 to-rose-500" },
+  ];
+  return (
+    <Frame className="w-full max-w-xs p-4">
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-ui font-semibold">Onboarding reading</p>
+          <p className="text-micro text-faint">12 items · shared</p>
+        </div>
+        <span className="flex -space-x-2">
+          {people.map((p) => (
+            <span key={p.i} className={cn("flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br text-micro font-semibold text-white ring-2 ring-surface", p.c)}>
+              {p.i}
+            </span>
           ))}
-        </ul>
+        </span>
+      </div>
+      <ul className="mt-3 space-y-1.5">
+        {[
+          { s: "article" as const, t: "How we write and ship" },
+          { s: "linkedin" as const, t: "Our first year, in one post" },
+          { s: "paper" as const, t: "The architecture overview" },
+        ].map((r) => (
+          <li key={r.t} className="flex items-center gap-2 rounded-lg bg-surface-2/70 px-2.5 py-1.5 text-xs">
+            <SourceIcon source={r.s} /> <span className="truncate">{r.t}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 flex items-center gap-1.5 rounded-lg border border-dashed border-border-strong px-2.5 py-1.5 font-mono text-micro text-muted">
+        <Link2 className="h-3 w-3 shrink-0" /> <span className="truncate">postshelf.vercel.app/s/k7fq2xm9ta</span>
+      </p>
+    </Frame>
+  );
+}
+
+function ProjectPicture() {
+  const tiles = [
+    { s: "github" as const, t: "Starter template", c: "from-neutral-600 to-neutral-900" },
+    { s: "article" as const, t: "Deploy guide", c: "from-violet-400 to-fuchsia-500" },
+    { s: "youtube" as const, t: "Build walkthrough", c: "from-rose-400 to-orange-400" },
+    { s: "paper" as const, t: "Design notes", c: "from-sky-400 to-indigo-500" },
+  ];
+  return (
+    <div className="w-full max-w-xs">
+      <p className="mb-2.5 inline-flex items-center gap-1.5 rounded-full bg-surface/90 px-2.5 py-1 text-xs font-medium shadow-sm">
+        <span className="h-2 w-2 rounded-full bg-violet-500" /> Side project
+      </p>
+      <div className="grid grid-cols-2 gap-2.5">
+        {tiles.map((t, i) => (
+          <Frame key={t.t} className={cn("overflow-hidden", i % 2 === 1 && "translate-y-3")}>
+            <div className={cn("h-12 bg-gradient-to-br", t.c)} />
+            <p className="flex items-center gap-1.5 px-2.5 py-2 text-micro font-medium">
+              <SourceIcon source={t.s} /> <span className="truncate">{t.t}</span>
+            </p>
+          </Frame>
+        ))}
       </div>
     </div>
   );

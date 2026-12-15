@@ -159,13 +159,12 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
         {/* Use cases */}
         <section id="use-cases" className="scroll-mt-24 border-y border-border bg-surface/40 px-6 py-24 sm:py-28">
           <div className="mx-auto max-w-6xl">
-            <div className="landing-reveal mx-auto mb-10 max-w-2xl text-center">
+            <div className="landing-reveal mx-auto mb-12 max-w-2xl text-center">
               <Eyebrow n="02">Use cases</Eyebrow>
               <h2 className="type-title mt-3">One library for everything you mean to come back to.</h2>
+              <p className="type-lead mx-auto mt-4 max-w-xl">Whatever you’re into, the good stuff you find online ends up in one place, with your notes.</p>
             </div>
-            <div className="landing-reveal">
-              <UseCases />
-            </div>
+            <UseCases />
           </div>
         </section>
 
