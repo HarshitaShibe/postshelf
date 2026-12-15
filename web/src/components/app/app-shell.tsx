@@ -169,10 +169,10 @@ function NavLink({ href, icon, label, count, active, pinned }: { href: string; i
       aria-current={active ? "page" : undefined}
       className={cn(
         "group flex h-8 items-center gap-2.5 rounded-lg px-2.5 text-[13.5px] text-muted transition-colors hover:bg-surface-2 hover:text-fg",
-        active && "bg-surface-2 font-medium text-fg",
+        active && "bg-accent-soft font-medium text-fg",
       )}
     >
-      <span className={cn("text-faint group-hover:text-muted", active && "text-fg")}>{icon}</span>
+      <span className={cn("text-faint group-hover:text-muted", active && "text-accent")}>{icon}</span>
       <span className="truncate">{label}</span>
       {pinned && (
         <>

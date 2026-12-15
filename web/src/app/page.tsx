@@ -1,14 +1,16 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import { Inter } from "next/font/google";
-import { ArrowRight, Bookmark, Check, EyeOff, FolderOpen, Layers, Lock, Search, ShieldCheck, StickyNote, Trash2 } from "lucide-react";
+import { ArrowRight, Bookmark, Check, Plus, EyeOff, FolderOpen, Layers, Lock, Search, ShieldCheck, StickyNote, Trash2 } from "lucide-react";
 import { Brand } from "@/components/brand";
 import { SourceIcon } from "@/components/app/source-badge";
 import { buttonClasses } from "@/components/ui/button";
 import { DemoLibrary } from "@/components/landing/demo-library";
 import { HowItWorks } from "@/components/landing/how-it-works";
 import { SpotlightGrid } from "@/components/landing/spotlight-grid";
-import { APP_NAME, APP_TAGLINE } from "@/lib/site";
+import { APP_NAME, APP_TAGLINE, CONTACT_EMAIL } from "@/lib/site";
+import { ThemeShowcase } from "@/components/landing/theme-showcase";
+import { UseCases } from "@/components/landing/use-cases";
 import { cn } from "@/lib/utils";
 
 /*
@@ -37,6 +39,15 @@ const SOURCES = [
   { s: "paper" as const, label: "Docs and guides" },
 ];
 
+const FAQ = [
+  { q: "Does Postshelf read my LinkedIn account or posts?", a: "No. You choose what to save. We keep the link, plus the title, notes and tags you write. We never ask for your LinkedIn login, never touch your cookies and never scrape pages." },
+  { q: "What can I save?", a: "Any link: LinkedIn posts, articles and blogs, research papers, GitHub repositories and YouTube videos. Each one is sorted by its source automatically, so you can filter by it later." },
+  { q: "How do I save a LinkedIn post?", a: "On LinkedIn, use “Copy link to post”, then paste it into Postshelf and add your note. A browser extension for one-click saving is on its way." },
+  { q: "Can I share with my team?", a: "Yes. Create a workspace and invite people as admins, editors or viewers, share a single collection, or send a read-only link to anyone." },
+  { q: "Is it free?", a: "Yes, Postshelf is free to use, with no credit card needed." },
+  { q: "Can I get my data out, or delete it?", a: "Export your whole library as CSV or JSON at any time. Deleting your account removes it and all of its data." },
+];
+
 const PROMISES = [
   { icon: EyeOff, title: "No scraping", body: "We never read LinkedIn pages or your cookies. You choose what to save." },
   { icon: ShieldCheck, title: "Only what you write", body: "A link, a title and your notes. That's all we keep." },
@@ -49,19 +60,19 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
 
   return (
     <div className={cn(inter.variable, "landing relative min-h-dvh overflow-x-clip")}>
-      <header className="sticky top-0 z-30 px-3 pt-3 sm:px-6 sm:pt-4">
-        <div className="landing-header mx-auto grid h-14 max-w-5xl grid-cols-[1fr_auto] items-center rounded-full border border-border/80 bg-surface/70 pl-4 pr-2 shadow-[0_1px_2px_rgb(16_16_20/0.04),0_8px_24px_-12px_rgb(16_16_20/0.12)] backdrop-blur-xl md:grid-cols-[1fr_auto_1fr] sm:pl-5">
+      <header className="sticky top-0 z-30 px-3 pt-2.5 sm:px-6 sm:pt-3">
+        <div className="landing-header mx-auto grid h-12 max-w-7xl grid-cols-[1fr_auto] items-center rounded-full border border-border/80 bg-surface/70 pl-3.5 pr-1.5 shadow-[0_1px_2px_rgb(16_16_20/0.04),0_8px_24px_-12px_rgb(16_16_20/0.12)] backdrop-blur-xl md:grid-cols-[1fr_auto_1fr] sm:pl-4">
           <Brand />
           <nav aria-label="Page sections" className="hidden items-center gap-1 md:flex">
-            {[["How it works", "#how"], ["Features", "#features"], ["Privacy", "#privacy"]].map(([label, href]) => (
-              <a key={href} href={href} className="rounded-full px-3.5 py-1.5 text-[14px] text-muted transition-colors hover:bg-surface-2 hover:text-fg">
+            {[["How it works", "#how"], ["Use cases", "#use-cases"], ["Themes", "#themes"], ["FAQ", "#faq"], ["Privacy", "#privacy"]].map(([label, href]) => (
+              <a key={href} href={href} className="rounded-full px-3 py-1 text-[13.5px] text-muted transition-colors hover:bg-surface-2 hover:text-fg">
                 {label}
               </a>
             ))}
           </nav>
           <div className="flex items-center justify-end gap-1">
-            <Link href="/login" className="rounded-full px-3.5 py-1.5 text-[14px] font-medium text-muted transition-colors hover:text-fg">Sign in</Link>
-            <Link href="/signup" className="group inline-flex h-10 items-center gap-1.5 rounded-full bg-fg px-4 text-[14px] font-medium text-bg shadow-sm transition-[opacity,transform] hover:opacity-90 active:scale-[0.98]">
+            <Link href="/login" className="rounded-full px-3 py-1 text-[13.5px] font-medium text-muted transition-colors hover:text-fg">Sign in</Link>
+            <Link href="/signup" className="group inline-flex h-9 items-center gap-1.5 rounded-full bg-fg px-4 text-[13.5px] font-medium text-bg shadow-sm transition-[opacity,transform] hover:opacity-90 active:scale-[0.98]">
               Get started
               <ArrowRight className="hidden h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 sm:block" aria-hidden />
             </Link>
@@ -142,6 +153,19 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
           </div>
         </section>
 
+        {/* Use cases */}
+        <section id="use-cases" className="scroll-mt-24 border-y border-border bg-surface/40 px-6 py-24 sm:py-28">
+          <div className="mx-auto max-w-6xl">
+            <div className="landing-reveal mx-auto mb-10 max-w-2xl text-center">
+              <p className="text-sm font-medium text-accent">Use cases</p>
+              <h2 className="landing-display mt-3 text-balance text-[32px] font-semibold leading-[1.1] sm:text-[44px]">One library for everything you mean to come back to.</h2>
+            </div>
+            <div className="landing-reveal">
+              <UseCases />
+            </div>
+          </div>
+        </section>
+
         {/* Features */}
         <section id="features" className="mx-auto max-w-6xl scroll-mt-24 px-6 pb-24 sm:pb-32">
           <div className="landing-reveal mx-auto max-w-2xl text-center">
@@ -160,6 +184,13 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
               </div>
             ))}
           </SpotlightGrid>
+        </section>
+
+        {/* Themes */}
+        <section id="themes" className="mx-auto max-w-6xl scroll-mt-24 px-6 pb-24 sm:pb-32">
+          <div className="landing-reveal">
+            <ThemeShowcase />
+          </div>
         </section>
 
         {/* Privacy band */}
@@ -182,6 +213,29 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
                 Read the privacy policy <ArrowRight className="h-3.5 w-3.5" aria-hidden />
               </Link>
             </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="mx-auto grid max-w-6xl scroll-mt-24 gap-10 px-6 pt-24 sm:pt-32 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-14">
+          <div className="landing-reveal">
+            <p className="text-sm font-medium text-accent">FAQ</p>
+            <h2 className="landing-display mt-3 text-balance text-[32px] font-semibold leading-[1.1] sm:text-[44px]">Questions, answered.</h2>
+            <p className="mt-4 text-[17px] text-muted">
+              Anything else? Write to{" "}
+              <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-fg underline-offset-4 hover:underline">{CONTACT_EMAIL}</a>.
+            </p>
+          </div>
+          <div className="landing-reveal divide-y divide-border border-y border-border">
+            {FAQ.map(({ q, a }) => (
+              <details key={q} className="landing-faq group py-1">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[16px] font-medium tracking-tight [&::-webkit-details-marker]:hidden">
+                  {q}
+                  <Plus className="h-4 w-4 shrink-0 text-faint transition-transform duration-300 group-open:rotate-45" aria-hidden />
+                </summary>
+                <p className="pb-5 pr-8 text-[15px] leading-relaxed text-muted">{a}</p>
+              </details>
+            ))}
           </div>
         </section>
 

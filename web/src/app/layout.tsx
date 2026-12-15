@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Providers } from "@/components/providers";
+import { PALETTE_BOOT_SCRIPT } from "@/lib/palettes";
 import { APP_DESCRIPTION, APP_NAME, APP_TAGLINE } from "@/lib/site";
 import "./globals.css";
 
@@ -35,6 +36,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
     <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+      <head>
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: PALETTE_BOOT_SCRIPT }} />
+      </head>
       {/* Extensions such as Grammarly add attributes to <body> before React loads. */}
       <body className="min-h-full" suppressHydrationWarning>
         <Providers nonce={nonce}>{children}</Providers>

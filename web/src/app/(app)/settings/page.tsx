@@ -4,6 +4,7 @@ import { getProfile } from "@/server/queries";
 import { PageHeader } from "@/components/ui/misc";
 import { DeleteAccountForm, ExportButtons, ProfileForm } from "@/components/app/settings-forms";
 import { ThemeToggle } from "@/components/app/theme-toggle";
+import { PalettePicker } from "@/components/app/palette-picker";
 import { ApiTokens } from "@/components/app/api-tokens";
 import { createClient } from "@/lib/supabase/server";
 
@@ -23,8 +24,14 @@ export default async function SettingsPage() {
         <Section title="Profile" description="How you appear in the app.">
           <ProfileForm displayName={profile?.display_name ?? ""} email={user.email ?? ""} />
         </Section>
-        <Section title="Appearance" description="Choose light, dark, or follow your system.">
-          <ThemeToggle />
+        <Section title="Appearance" description="Pick light or dark, and a colour theme. Saved on this device.">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-sm text-muted">Mode</span>
+              <ThemeToggle />
+            </div>
+            <PalettePicker />
+          </div>
         </Section>
         <Section id="extension" title="Browser extension" description="Connect the Chrome extension from its Connect button, or create a token here. Each token can save posts to your library.">
           <ApiTokens tokens={tokens.data ?? []} />
