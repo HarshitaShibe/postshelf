@@ -72,11 +72,14 @@ export function CheckInbox({
         </a>
       )}
 
-      <div className="mt-5 rounded-xl bg-surface-2 px-4 py-3 text-ui text-muted">
-        <p>
-          Nothing yet? It can take a minute. Check <span className="font-medium text-fg">Spam</span> or <span className="font-medium text-fg">Promotions</span> too.
+      <div className="mt-5 flex flex-col items-center rounded-xl border border-border bg-surface-2/60 px-5 py-4 text-center text-ui text-muted">
+        <p className="mx-auto max-w-[18rem] leading-relaxed">
+          <span className="block font-medium text-fg">Nothing yet? It can take a minute.</span>
+          <span className="block">
+            Check <span className="font-medium text-fg">Spam</span> and <span className="font-medium text-fg">Promotions</span> too.
+          </span>
         </p>
-        <Button variant="outline" size="sm" className="mt-3" onClick={resend} loading={pending} disabled={wait > 0 || pending}>
+        <Button variant="outline" size="sm" className="mt-3.5 bg-surface" onClick={resend} loading={pending} disabled={wait > 0 || pending}>
           <RotateCw className="h-3.5 w-3.5" aria-hidden />
           {wait > 0 ? `Send a new code in ${wait}s` : "Send a new code"}
         </Button>
