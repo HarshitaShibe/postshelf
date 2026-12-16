@@ -7,7 +7,7 @@ import { buildCsp, generateNonce } from "@/lib/csp";
 const AUTH_PAGES = ["/login", "/signup", "/forgot-password"];
 // /s/<token>: read-only shared collections, open to anyone with the link.
 // Metadata images (link previews and home-screen icons) must load without a session.
-const PUBLIC_PREFIXES = ["/auth/", "/privacy", "/get-extension", "/downloads/", "/s/", "/opengraph-image", "/twitter-image", "/apple-icon"];
+const PUBLIC_PREFIXES = ["/auth/", "/privacy", "/get-extension", "/downloads/", "/monitoring", "/s/", "/opengraph-image", "/twitter-image", "/apple-icon"];
 
 function isPublicPath(pathname: string) {
   return pathname === "/" || AUTH_PAGES.includes(pathname) || PUBLIC_PREFIXES.some((p) => pathname.startsWith(p));

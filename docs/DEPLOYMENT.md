@@ -142,6 +142,14 @@ Practise a restore into a spare free project once, so you know it works before y
 ## 7. Watching it run
 
 - **Errors:** Vercel → your project → **Logs** shows server errors (free). The app's own logs never include links, notes or tokens.
+- **Error monitoring with Sentry (free plan, optional but recommended):** emails you when something breaks, for any visitor, in the browser or on the server (D-042). It's off until you add the key.
+  1. Create a free account at sentry.io (the Developer plan; no card). When asked, choose the **EU** data region if you prefer.
+  2. Create a project: platform **Next.js**, name `postshelf`. Skip the setup wizard; the code is already in place.
+  3. Copy the project's **DSN** (Settings → Projects → postshelf → Client Keys). It looks like `https://…@o….ingest….sentry.io/…`. It isn't a secret: it's meant to be in the browser.
+  4. In Vercel → Settings → Environment Variables, add `NEXT_PUBLIC_SENTRY_DSN` = that DSN, for **Production** (and Preview if you like). Redeploy.
+  5. Turn on alerts: Sentry → Alerts → "Send a notification for new issues" to your email.
+  - Optional, for readable stack traces: add `SENTRY_AUTH_TOKEN` (Sentry → Settings → Auth Tokens, mark it **Sensitive** in Vercel), `SENTRY_ORG` and `SENTRY_PROJECT`. Without them, errors still arrive, with compiled code in the traces.
+  - What's sent: the error, the page address without its query string, and the browser. Never emails, cookies, notes, saved links, searches, share-link tokens or extension keys (stripped in `web/src/lib/monitoring.ts`, tested in `monitoring.test.ts`). No performance tracing or session recording.
 - **Uptime (optional):** a free UptimeRobot check on `https://<app>` emails you if the site goes down.
 - **Database:** Supabase → **Reports** shows usage against the free limits.
 

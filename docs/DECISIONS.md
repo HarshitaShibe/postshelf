@@ -308,3 +308,20 @@ You asked for a choice of library in the extension, with the personal library as
 - **Switching** loads that library's collections and tags, and checks whether the link is already there ("Already in Research team. Open it"). New collections made from the popup go into the chosen library.
 - **Already saved in Personal?** If you have workspaces, the form still opens with a note, so the same link can go into a workspace too. Without workspaces it shows "Already in your library" as before.
 - **API:** `/api/v1/me?workspace=`, `/posts/lookup?workspace=`, and `workspaceId` on `POST /posts` and `POST /collections`. With none given, the personal library is used, so older extension versions keep working. The database checks membership: editor or above, otherwise `42501`, which the API returns as 403. A workspace item is owned by the workspace (as in the web app) with `created_by` set to you. Migration `20261222000001`.
+
+### D-042: Error monitoring with Sentry, errors only, private data stripped
+You asked for error monitoring before sharing Postshelf with friends.
+- **Sentry, free Developer plan, no cost.** It's off until `NEXT_PUBLIC_SENTRY_DSN` is set in Vercel. Setup steps are in DEPLOYMENT.md › 7.
+- **What's captured:**
+  - errors in the browser (including crashes of the whole page);
+  - errors on the server and edge: page rendering, route handlers and server actions, through `onRequestError`;
+  - everything `logger.error` logs (the message as a tag; never its fields).
+- **Errors only.** Performance tracing (`tracesSampleRate: 0`) and session replay are off: less data, and the free quota goes further.
+- **Private data never leaves** (`web/src/lib/monitoring.ts`, unit-tested). Removed before sending:
+  - the user, cookies, request bodies, `extra` fields;
+  - every header except the browser's name;
+  - query strings and fragments (they hold searches, saved links and sign-in codes);
+  - typed input from breadcrumbs.
+  Emails, `psk_` keys, bearer tokens, JWTs and share-link tokens (`/s/…`, `/s/p/…`) are masked in messages, error values, URLs and breadcrumbs. Checked in a real browser: an error containing an email and a key arrived with `[email]` and without the key or the query string.
+- **Tunnel:** browser reports go to `/monitoring` on Postshelf itself (public in the proxy), so the CSP keeps `connect-src 'self'` and ad blockers don't drop them.
+- **Privacy page:** updated to name Sentry and say what a report contains.

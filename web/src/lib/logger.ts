@@ -1,3 +1,5 @@
+import * as Sentry from "@sentry/nextjs";
+
 /**
  * Minimal structured logger. Emits one JSON line per event so Vercel / any log
  * drain can index fields. Never log secrets, tokens, notes or URLs of posts.
@@ -23,9 +25,19 @@ function emit(level: Level, msg: string, fields?: Fields) {
   else console.log(line);
 }
 
+/** Errors also go to monitoring when it's on (D-042): the message as a tag, never the fields. */
+function report(msg: string, err: unknown) {
+  if (!Sentry.getClient()) return;
+  const e = err instanceof Error ? err : new Error(`${msg}: ${serializeError(err).errorMessage ?? "unknown"}`);
+  Sentry.captureException(e, { tags: { log: msg, ...(err && typeof err === "object" && "code" in err ? { code: String((err as { code: unknown }).code) } : {}) } });
+}
+
 export const logger = {
   debug: (msg: string, fields?: Fields) => emit("debug", msg, fields),
   info: (msg: string, fields?: Fields) => emit("info", msg, fields),
   warn: (msg: string, fields?: Fields) => emit("warn", msg, fields),
-  error: (msg: string, err?: unknown, fields?: Fields) => emit("error", msg, { ...fields, ...serializeError(err) }),
+  error: (msg: string, err?: unknown, fields?: Fields) => {
+    emit("error", msg, { ...fields, ...serializeError(err) });
+    report(msg, err);
+  },
 };
