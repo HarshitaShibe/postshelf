@@ -74,6 +74,20 @@ export function isLinkedInNonPost(url) {
 }
 
 /**
+ * A person's LinkedIn profile (linkedin.com/in/{handle}, or its details pages), which can be
+ * saved as itself. Their activity pages list posts, so those still offer the posts instead.
+ */
+export function isLinkedInProfile(url) {
+  try {
+    const u = new URL(url);
+    const segs = u.pathname.split("/").filter(Boolean);
+    return LINKEDIN_HOST.test(u.hostname) && segs[0] === "in" && Boolean(segs[1]) && segs[2] !== "recent-activity";
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Should we ask the LinkedIn page which post was right-clicked? Only on LinkedIn, and only
  * when nothing better was picked: the page itself, media without a usable link, or a link
  * to a non-post LinkedIn page inside the post (e.g. the author's profile).

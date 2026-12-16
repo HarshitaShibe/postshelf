@@ -31,10 +31,10 @@ describe("intakeLink", () => {
   });
 
   it("refuses short links that lead somewhere unsavable", async () => {
-    const resolve = vi.fn(async () => ({ ok: true as const, url: "https://www.linkedin.com/in/someone/", hops: 1 }));
+    const resolve = vi.fn(async () => ({ ok: true as const, url: "https://www.linkedin.com/company/acme/", hops: 1 }));
     const r = await intakeLink("https://bit.ly/abc", { allowResolve: allow, resolve });
     expect(r.ok).toBe(false);
-    expect(!r.ok && r.error).toMatch(/leads to https:\/\/www\.linkedin\.com\/in\/someone\/.*not a post/);
+    expect(!r.ok && r.error).toMatch(/leads to https:\/\/www\.linkedin\.com\/company\/acme\/.*not a post/);
   });
 
   it("does no network work when the rate limit says no", async () => {

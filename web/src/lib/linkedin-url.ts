@@ -7,7 +7,7 @@
  * slashes, mobile host) collapse to the same key.
  */
 
-export type LinkedInUrlKind = "post" | "article" | "newsletter" | "event" | "unknown";
+export type LinkedInUrlKind = "post" | "article" | "newsletter" | "event" | "profile" | "unknown";
 
 export interface ParsedLinkedInUrl {
   /** Clean URL to store and open (https, www host, no query/fragment, trailing slash). */
@@ -97,16 +97,20 @@ export function parseLinkedInUrl(input: string): ParseResult {
   else if (first === "newsletters" && segments.length >= 2) kind = "newsletter";
   else if (first === "events" && segments.length >= 2) kind = "event";
   else if (urn) kind = "post";
+  // A person's profile: linkedin.com/in/{handle}. Sub-pages (/details/…, /recent-activity/…)
+  // are the same person, so they're saved as the profile itself. Only the link is kept.
+  else if (first === "in" && segments[1]) kind = "profile";
 
   if (kind === "unknown") {
     return {
       ok: false,
-      error: "That's a LinkedIn URL, but not a post. Use the post's link (… → Copy link to post).",
+      error: "That's a LinkedIn URL, but not a post or a profile. Use the post's link (… → Copy link to post) or the person's profile address.",
     };
   }
 
   // Rebuild a clean URL: canonical host, original (encoded) path, no query/fragment.
   let cleanPath = u.pathname.replace(/\/{2,}/g, "/");
+  if (kind === "profile") cleanPath = `/in/${cleanPath.split("/").filter(Boolean)[1]}`;
   if (!cleanPath.endsWith("/")) cleanPath += "/";
   const url = `https://www.linkedin.com${cleanPath}`;
 
@@ -130,6 +134,10 @@ export function suggestTitleFromUrl(url: string): string {
       slug = segs[1].replace(/-[a-z0-9]{4,}$/i, "");
     } else if ((first === "newsletters" || first === "events") && segs[1]) {
       slug = segs[1].replace(/-\d{6,}$/i, "");
+    } else if (first === "in" && segs[1]) {
+      // in/jane-doe-1a2b3c4d → "Jane Doe": drop LinkedIn's id suffix, capitalise each word.
+      const name = decodeURIComponent(segs[1]).replace(/-(?=[a-z0-9]*\d)[a-z0-9]{3,}$/i, "").replace(/[-_]+/g, " ").trim();
+      return name.replace(/(^|\s)(\p{Ll})/gu, (_m, sp, c) => sp + c.toUpperCase()).slice(0, 200);
     }
     slug = decodeURIComponent(slug).replace(/[-_]+/g, " ").trim();
     if (!slug) return "";
@@ -140,10 +148,11 @@ export function suggestTitleFromUrl(url: string): string {
   }
 }
 
-/** Author handle from a /posts/{handle}_... URL, if present. */
+/** Author handle from a /posts/{handle}_... URL, or the person's handle on a profile (/in/{handle}). */
 export function authorHandleFromUrl(url: string): string | null {
   try {
     const segs = new URL(url).pathname.split("/").filter(Boolean);
+    if (segs[0]?.toLowerCase() === "in" && segs[1]) return decodeURIComponent(segs[1]) || null;
     if (segs[0]?.toLowerCase() === "posts" && segs[1]?.includes("_")) {
       return decodeURIComponent(segs[1].slice(0, segs[1].indexOf("_"))) || null;
     }

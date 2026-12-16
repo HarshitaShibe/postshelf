@@ -11,7 +11,7 @@ import {
   mayShowPosts,
   savedLabel,
 } from "./preview.js";
-import { isLinkedInNonPost } from "./capture.js";
+import { isLinkedInNonPost, isLinkedInProfile } from "./capture.js";
 
 const view = document.getElementById("view");
 const footer = document.getElementById("footer");
@@ -618,7 +618,8 @@ async function start(session, url, tab = null, { tabId = null, origin = null } =
   loading.append(Object.assign(document.createElement("span"), { className: "spinner" }), Object.assign(document.createElement("p"), { className: "muted", textContent: "Checking the link…" }));
   view.replaceChildren(loading);
   try {
-    const linkedInPage = Boolean(url) && isLinkedInNonPost(url);
+    // A profile is saved as itself; other LinkedIn pages (feed, company, search…) offer their posts.
+    const linkedInPage = Boolean(url) && isLinkedInNonPost(url) && !isLinkedInProfile(url);
     const [{ body: library }, lookupRes] = await Promise.all([
       api(session, "/me"),
       linkedInPage ? null : api(session, `/posts/lookup?url=${encodeURIComponent(url)}`),

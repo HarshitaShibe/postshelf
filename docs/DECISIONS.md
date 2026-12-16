@@ -325,3 +325,15 @@ You asked for error monitoring before sharing Postshelf with friends.
   Emails, `psk_` keys, bearer tokens, JWTs and share-link tokens (`/s/…`, `/s/p/…`) are masked in messages, error values, URLs and breadcrumbs. Checked in a real browser: an error containing an email and a key arrived with `[email]` and without the key or the query string.
 - **Tunnel:** browser reports go to `/monitoring` on Postshelf itself (public in the proxy), so the CSP keeps `connect-src 'self'` and ad blockers don't drop them.
 - **Privacy page:** updated to name Sentry and say what a report contains.
+
+### D-043: LinkedIn profile links can be saved
+You asked for LinkedIn profile links to be savable, not just posts.
+- **What's accepted:** `linkedin.com/in/{handle}`, on any LinkedIn host (`www.`, `m.`, country subdomains like `in.`). It's labelled **LinkedIn profile**.
+- **One entry per person.** Sub-pages (`/details/…`, `/recent-activity/…`), query strings and letter case are dropped, so the same person isn't saved twice.
+- **Named from the link alone:** `in/jane-doe-1a2b3c4d` suggests the title "Jane Doe" and the author `jane-doe-1a2b3c4d`. Nothing is read from the profile page, its tab title included. Only the link and what you write are kept, as with posts.
+- **Extension (0.1.2):**
+  - opening the popup on a profile offers to save the profile;
+  - a profile's activity page still offers the posts on screen;
+  - right-clicking a person's name inside a post still saves the post. That was the earlier, deliberate choice, and the profile can be saved from its own page.
+- **Still not savable:** company pages, groups, hashtags, the feed, search, jobs and messages. Adding company pages would be the same small change if wanted.
+- **No database change:** the source is worked out from the host, and LinkedIn was already a source.

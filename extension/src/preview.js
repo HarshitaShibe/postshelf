@@ -58,7 +58,7 @@ export const SOURCE_GLYPHS = {
   youtube: '<circle cx="12" cy="12" r="10" /><path d="m10 8 6 4-6 4Z" />',
 };
 
-const KIND_LABELS = { post: "LinkedIn post", article: "LinkedIn article", newsletter: "LinkedIn newsletter", event: "LinkedIn event" };
+const KIND_LABELS = { post: "LinkedIn post", article: "LinkedIn article", newsletter: "LinkedIn newsletter", event: "LinkedIn event", profile: "LinkedIn profile" };
 
 /**
  * @returns {{ source: string, title: string, titleIsFallback: boolean, suggestedTitle: string, titleFromTab: boolean, icon: "linkedin" | "article" | "paper" | "github" | "youtube" }}
@@ -72,7 +72,7 @@ export function buildPreview(lookup, tab) {
   let source = host;
   if (isLinkedIn(lookup)) {
     source = KIND_LABELS[lookup.kind] ?? "LinkedIn";
-    if (lookup.author) source += ` · ${lookup.author}`;
+    if (lookup.author && lookup.kind !== "profile") source += ` · ${lookup.author}`;
   }
 
   const icon = isLinkedIn(lookup) ? "linkedin" : SOURCE_ICONS.includes(lookup.source) ? lookup.source : "article";

@@ -55,7 +55,8 @@ describe("parseSaveUrl — links from any website", () => {
   it("keeps LinkedIn's rules for LinkedIn URLs", () => {
     const v = ok("https://www.linkedin.com/feed/update/urn:li:activity:7123456789012345678/?utm_source=share");
     expect(v).toMatchObject({ isLinkedIn: true, kind: "post", canonicalKey: "urn:li:activity:7123456789012345678" });
-    expect(err("https://www.linkedin.com/in/someone/")).toMatch(/LinkedIn URL, but not a post/);
+    expect(err("https://www.linkedin.com/feed/")).toMatch(/LinkedIn URL, but not a post/);
+    expect(ok("https://www.linkedin.com/in/someone-12ab34/?trk=x")).toMatchObject({ isLinkedIn: true, kind: "profile", url: "https://www.linkedin.com/in/someone-12ab34/" });
     // Look-alike hosts are just ordinary links, never treated as LinkedIn.
     expect(ok("https://linkedin.com.evil.com/posts/x").isLinkedIn).toBe(false);
   });

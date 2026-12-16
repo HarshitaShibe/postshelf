@@ -59,9 +59,30 @@ describe("parseLinkedInUrl", () => {
     expect(err("https://user:pass@www.linkedin.com/posts/a_b-activity-7234567890123456789-x")).toBeTruthy();
   });
 
-  it("rejects non-post LinkedIn pages, short links and junk", () => {
-    expect(err("https://www.linkedin.com/in/janedoe/")).toMatch(/not a post/);
+  it("accepts profiles, one entry per person", () => {
+    const p = parseLinkedInUrl("https://in.linkedin.com/in/jane-doe-1a2b3c4d/?originalSubdomain=in");
+    expect(p).toMatchObject({ ok: true, value: { kind: "profile", url: "https://www.linkedin.com/in/jane-doe-1a2b3c4d/", urn: null } });
+    // Sub-pages and odd casing are the same person.
+    const key = p.ok && p.value.canonicalKey;
+    for (const same of ["https://www.linkedin.com/in/Jane-Doe-1a2b3c4d", "linkedin.com/in/jane-doe-1a2b3c4d/details/experience/", "https://m.linkedin.com/in/jane-doe-1a2b3c4d/recent-activity/all/#x"]) {
+      const q = parseLinkedInUrl(same);
+      expect(q.ok && q.value.canonicalKey).toBe(key);
+      expect(q.ok && q.value.kind).toBe("profile");
+    }
+    expect(err("https://www.linkedin.com/in/")).toMatch(/not a post or a profile/);
+  });
+
+  it("suggests a name and handle for a profile, from the link alone", () => {
+    expect(suggestTitleFromUrl("https://www.linkedin.com/in/jane-doe-1a2b3c4d/")).toBe("Jane Doe");
+    expect(suggestTitleFromUrl("https://www.linkedin.com/in/satyanadella/")).toBe("Satyanadella");
+    expect(suggestTitleFromUrl("https://www.linkedin.com/in/harshita-shibe-123456789/")).toBe("Harshita Shibe");
+    expect(suggestTitleFromUrl("https://www.linkedin.com/in/ana-de-la-cruz/")).toBe("Ana De La Cruz");
+    expect(authorHandleFromUrl("https://www.linkedin.com/in/jane-doe-1a2b3c4d/")).toBe("jane-doe-1a2b3c4d");
+  });
+
+  it("rejects other LinkedIn pages, short links and junk", () => {
     expect(err("https://www.linkedin.com/feed/")).toMatch(/not a post/);
+    expect(err("https://www.linkedin.com/company/acme/")).toMatch(/not a post or a profile/);
     expect(err("https://lnkd.in/abc123")).toMatch(/lnkd\.in/);
     expect(err("")).toMatch(/Paste/);
     expect(err("not a url at all")).toBeTruthy();

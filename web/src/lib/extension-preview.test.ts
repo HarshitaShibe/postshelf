@@ -31,6 +31,12 @@ describe("buildPreview", () => {
     expect(p).toMatchObject({ source: "LinkedIn post · janedoe", title: "Cold email", suggestedTitle: "Cold email", icon: "linkedin" });
     expect(JSON.stringify(p)).not.toContain("full post text");
   });
+  it("LinkedIn profile: labelled as a profile, named from the link, never from the page", () => {
+    const profile = { url: "https://www.linkedin.com/in/jane-doe-1a2b3c4d/", host: "www.linkedin.com", isLinkedIn: true, kind: "profile", author: "jane-doe-1a2b3c4d", suggestedTitle: "Jane Doe" };
+    const p = buildPreview(profile, { url: profile.url, title: "(2) Jane Doe | Head of Growth at Acme | LinkedIn", favIconUrl: "https://static.licdn.com/favicon.ico" });
+    expect(p).toMatchObject({ source: "LinkedIn profile", title: "Jane Doe", icon: "linkedin" });
+    expect(JSON.stringify(p)).not.toContain("Head of Growth");
+  });
 
   it("another site open in the tab: its page title (without the site suffix) and the clean website icon", () => {
     const p = buildPreview(article, { url: `${article.url}#top`, title: "How AI changes hiring | Example News", favIconUrl: "https://news.example.org/favicon.ico" });
