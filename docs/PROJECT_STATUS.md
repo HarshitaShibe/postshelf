@@ -23,7 +23,7 @@ _Last updated: 2026-12-06 (session 2)_
 |---|---|
 | 1. Foundation: architecture, schema, RLS, auth, structure | ✅ Done |
 | 2. Core SaaS: dashboard, save URL, collections, tags, notes, favorites, archive, search, filters, duplicates | ✅ Done |
-| 3. Chrome extension (MV3): token API + popup with collection/tags + context menu | ✅ Done (local; store listing pending a domain) |
+| 3. Chrome extension (MV3): token API + popup with collection/tags + context menu | ✅ Done; production build tested against postshelf.vercel.app; store listing ready, not submitted |
 | 4. Production readiness: CI, headers, **CSP with nonces**, rate limits and logging are done; monitoring and deploy are pending | 🟡 Mostly done |
 | 5. Future: **export**, **account deletion**, **read-only sharing** and **workspaces with roles** and **Smart Inbox** and **Advanced Search** are done; analytics and smart categorisation are not started | 🟡 Started |
 

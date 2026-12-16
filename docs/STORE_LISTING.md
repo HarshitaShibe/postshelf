@@ -1,6 +1,6 @@
 # Store listing: Edge Add-ons and Chrome Web Store
 
-Ready-to-paste texts for submitting the extension. Replace **`<app>`** with your Vercel address (for example `postshelf.vercel.app`). Build the upload with `node extension/build.mjs --origin https://<app>` (see [DEPLOYMENT.md › 5](DEPLOYMENT.md#5-the-extension-in-the-stores)).
+Ready-to-paste texts for submitting the extension to the stores. Upload `extension/dist/postshelf-<version>-STORE-UPLOAD.zip`, built with `node extension/build.mjs --origin https://postshelf.vercel.app` (see [DEPLOYMENT.md › 5](DEPLOYMENT.md#5-the-extension-in-the-stores)).
 
 ## Basics
 
@@ -10,8 +10,8 @@ Ready-to-paste texts for submitting the extension. Replace **`<app>`** with your
 | Short name | Postshelf |
 | Category | Productivity (Chrome: *Productivity → Tools*; Edge: *Productivity*) |
 | Language | English |
-| Website / support URL | `https://<app>` |
-| Privacy policy URL | `https://<app>/privacy` |
+| Website / support URL | `https://postshelf.vercel.app` |
+| Privacy policy URL | `https://postshelf.vercel.app/privacy` |
 | Support / contact email | harshitaa2407@gmail.com |
 | Price | Free |
 
@@ -43,7 +43,7 @@ Ready-to-paste texts for submitting the extension. Replace **`<app>`** with your
 > • It doesn't add buttons to LinkedIn or change how LinkedIn works
 > • It talks only to your Postshelf library, using a connection you can revoke at any time
 >
-> You need a free Postshelf account at `https://<app>`.
+> You need a free Postshelf account at `https://postshelf.vercel.app`.
 >
 > Postshelf is an independent product and is not affiliated with, endorsed by, or sponsored by LinkedIn Corporation.
 
@@ -72,7 +72,7 @@ All are in [`docs/images/store/`](images/store) (made by `web/scripts/store-imag
 | `contextMenus` | Adds "Save to Postshelf" to the right-click menu. |
 | `sidePanel` | Shows the save form beside the page after a right-click, so you can finish saving without leaving it. |
 | `storage` | Keeps the connection to your Postshelf library (a revocable token) on this device. |
-| Host permission `https://<app>/*` | Sends what you save to your Postshelf library. It's the only server the extension talks to. |
+| Host permission `https://postshelf.vercel.app/*` | Sends what you save to your Postshelf library. It's the only server the extension talks to. |
 | Content script on `https://*.linkedin.com/*` | Finds the ID of the LinkedIn post you right-click, or of the posts on screen when you open the extension on the feed, so the right post's link is saved. It reads post IDs and positions only, never post text, and only when you ask. It adds nothing to the page. |
 | Remote code | **No.** All code is in the package. |
 
@@ -83,7 +83,7 @@ Data the extension handles, and why:
 | Chrome category | Collected? | What and why |
 |---|---|---|
 | Personally identifiable information | Yes | Your account email, shown in the popup so you know which library you're saving to. |
-| Authentication information | Yes | The Postshelf connection token, kept on your device and sent only to `https://<app>`. |
+| Authentication information | Yes | The Postshelf connection token, kept on your device and sent only to `https://postshelf.vercel.app`. |
 | Web history | Yes | Only the addresses of pages and links **you choose to save**. |
 | Website content | Yes | The tab's title, used to suggest a title. It's saved only if you save the item. |
 | Health, financial, personal communications, location, user activity | No | |
@@ -95,4 +95,4 @@ Certify all three:
 
 ## Notes for the reviewer
 
-> To test, create a free account at `https://<app>/signup`, then click the extension's toolbar button → Connect → approve. Right-click any link → Save to Postshelf, or open the popup on any page. On LinkedIn, the extension only identifies post IDs; it never reads post content. No test credentials are needed.
+> To test, create a free account at `https://postshelf.vercel.app/signup`, then click the extension's toolbar button → Connect → approve. Right-click any link → Save to Postshelf, or open the popup on any page. On LinkedIn, the extension only identifies post IDs; it never reads post content. No test credentials are needed.

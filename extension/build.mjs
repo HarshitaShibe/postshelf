@@ -4,7 +4,7 @@
 //   node extension/build.mjs --origin https://postshelf.vercel.app --keep-key
 //
 // Writes extension/dist/postshelf-<version>/ (load it unpacked to try it) and
-// extension/dist/postshelf-<version>.zip (upload it to the Edge Add-ons or Chrome Web Store).
+// extension/dist/postshelf-<version>-STORE-UPLOAD.zip (-test.zip with --keep-key) (upload it to the Edge Add-ons or Chrome Web Store).
 // The build talks only to that origin: localhost is removed from the manifest and config.
 // The dev "key" is removed too, so each store gives the extension its own ID; --keep-key keeps
 // it (the ID stays the dev ID) for trying the build unpacked before a store ID exists.
@@ -123,7 +123,7 @@ end.writeUInt16LE(files.length, 8);
 end.writeUInt16LE(files.length, 10);
 end.writeUInt32LE(centralSize, 12);
 end.writeUInt32LE(offset, 16);
-const zipPath = path.join(dist, `${name}.zip`);
+const zipPath = path.join(dist, keepKey ? `${name}-test.zip` : `${name}-STORE-UPLOAD.zip`);
 writeFileSync(zipPath, Buffer.concat([...local, ...central, end]));
 
 console.log(`Built for ${origin}${keepKey ? " (dev key kept: ID hgmnbcinbnelkpfdpckjbmmckgcflgmh)" : ""}`);

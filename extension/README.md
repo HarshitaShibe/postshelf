@@ -3,6 +3,17 @@
 Saves the LinkedIn post you're looking at to your Postshelf library: title, notes, collection and tags.
 It stores **the link and what you write**. It never reads page content, your LinkedIn cookies or your LinkedIn account.
 
+## Install it now, on the live site (before store approval)
+
+**Chrome, Edge, Brave and other Chromium browsers:**
+1. Build it: `node extension/build.mjs --origin https://postshelf.vercel.app --keep-key`, then rename `extension/dist/postshelf-<version>` to something you'll keep (the next build replaces it).
+2. Open `chrome://extensions` (or `edge://extensions`), switch on **Developer mode**, click **Load unpacked** and choose that folder.
+3. Click the toolbar icon → **Connect** → sign in at postshelf.vercel.app → approve.
+
+It keeps the dev ID, which the live site accepts until `NEXT_PUBLIC_EXTENSION_IDS` is set to the store IDs. Chrome may show a "developer mode extensions" warning at start-up; that's expected for an unpacked extension.
+
+**Safari (Mac, iPhone, iPad) and Firefox:** use the **Save to Postshelf bookmark** in Settings → Browser extension. It works in any browser, with no install. A real Safari extension would need Xcode and a paid Apple Developer account ($99/year), so it isn't built.
+
 ## Load it (development)
 
 1. Start the web app (`cd web && npm run dev`, which serves http://localhost:3000) and the local Supabase stack.

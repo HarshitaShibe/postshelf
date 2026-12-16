@@ -103,7 +103,7 @@ Link previews make outbound HTTPS requests from Vercel's servers to the saved si
 node extension/build.mjs --origin https://<app>
 ```
 
-This makes `extension/dist/postshelf-<version>.zip`, which talks only to `https://<app>`: localhost and the dev `key` are removed.
+This makes `extension/dist/postshelf-<version>-STORE-UPLOAD.zip`, which talks only to `https://<app>`: localhost and the dev `key` are removed.
 
 **Try it before publishing:**
 - Build with `--keep-key` and load `extension/dist/postshelf-<version>/` unpacked.
