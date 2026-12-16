@@ -30,7 +30,7 @@ describe("extension store build", () => {
     const out = execFileSync(process.execPath, [path.join(ROOT, "build.mjs"), "--origin", "https://postshelf-test.vercel.app"], { encoding: "utf8" });
     expect(out).toContain("Built for https://postshelf-test.vercel.app");
     const version = JSON.parse(readFileSync(path.join(ROOT, "manifest.json"), "utf8")).version;
-    const files = unzip(path.join(ROOT, "dist", `postshelf-${version}.zip`));
+    const files = unzip(path.join(ROOT, "dist", `postshelf-${version}-STORE-UPLOAD.zip`));
     const manifest = JSON.parse(files.get("manifest.json")!);
     expect(manifest.key).toBeUndefined();
     expect(manifest.host_permissions).toEqual(["https://postshelf-test.vercel.app/*"]);
