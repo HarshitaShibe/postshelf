@@ -194,7 +194,7 @@ export function PostFormDialog({ open, onClose, post, defaultCollectionId, defau
               </p>
             )}
             {urlStatus.state === "idle" && !fieldErrors.url && (
-              <FieldHint>A LinkedIn post (••• → Copy link to post), a LinkedIn profile, or any web link. Short links like bit.ly are followed for you.</FieldHint>
+              <FieldHint>A LinkedIn post (••• → Copy link to post), a LinkedIn profile or company page, or any web link. Short links like bit.ly are followed for you.</FieldHint>
             )}
           </div>
         </div>

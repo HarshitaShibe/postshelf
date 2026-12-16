@@ -2,7 +2,7 @@
 import { allowedExtensionIds } from "@/lib/extension";
 
 /** The version offered on /get-extension. Must match extension/manifest.json (checked by a test). */
-export const EXTENSION_VERSION = "0.1.2";
+export const EXTENSION_VERSION = "0.1.3";
 export const EXTENSION_DOWNLOAD = `/downloads/postshelf-extension-${EXTENSION_VERSION}.zip`;
 
 export type ExtensionStatus =

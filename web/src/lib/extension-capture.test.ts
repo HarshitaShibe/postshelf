@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 // The browser extension's pure helpers for "which URL did the user right-click?".
-import { isLinkedInNonPost, isLinkedInProfile, pickUrl, shouldDetectLinkedInPost, urlFromSelection } from "../../../extension/src/capture.js";
+import { isLinkedInNonPost, isLinkedInSavablePage, pickUrl, shouldDetectLinkedInPost, urlFromSelection } from "../../../extension/src/capture.js";
 
 const page = "https://news.example.com/today";
 
@@ -51,15 +51,21 @@ describe("extension: when to ask LinkedIn which post was clicked", () => {
     expect(isLinkedInNonPost("https://www.linkedin.com/feed/update/urn:li:activity:7123456789012345678/")).toBe(false);
     expect(isLinkedInNonPost("https://linkedin.com.evil.com/in/x")).toBe(false);
   });
-  it("recognises a profile the popup can save as itself", () => {
-    expect(isLinkedInProfile("https://www.linkedin.com/in/alice/")).toBe(true);
-    expect(isLinkedInProfile("https://in.linkedin.com/in/alice-1a2b3c/details/experience/")).toBe(true);
+  it("recognises a profile or company page the popup can save as itself", () => {
+    expect(isLinkedInSavablePage("https://www.linkedin.com/in/alice/")).toBe(true);
+    expect(isLinkedInSavablePage("https://in.linkedin.com/in/alice-1a2b3c/details/experience/")).toBe(true);
     // Their activity lists posts: offer those instead.
-    expect(isLinkedInProfile("https://www.linkedin.com/in/alice/recent-activity/all/")).toBe(false);
-    expect(isLinkedInProfile("https://www.linkedin.com/in/")).toBe(false);
-    expect(isLinkedInProfile("https://www.linkedin.com/company/acme/")).toBe(false);
-    expect(isLinkedInProfile("https://linkedin.com.evil.com/in/alice/")).toBe(false);
-    expect(isLinkedInProfile("not a url")).toBe(false);
+    expect(isLinkedInSavablePage("https://www.linkedin.com/in/alice/recent-activity/all/")).toBe(false);
+    expect(isLinkedInSavablePage("https://www.linkedin.com/in/")).toBe(false);
+    expect(isLinkedInSavablePage("https://www.linkedin.com/company/acme/")).toBe(true);
+    expect(isLinkedInSavablePage("https://www.linkedin.com/showcase/acme-ai/about/")).toBe(true);
+    expect(isLinkedInSavablePage("https://www.linkedin.com/school/thapar-university/")).toBe(true);
+    // A company's posts page lists posts: offer those instead.
+    expect(isLinkedInSavablePage("https://www.linkedin.com/company/acme/posts/")).toBe(false);
+    expect(isLinkedInSavablePage("https://www.linkedin.com/groups/12345/")).toBe(false);
+    expect(isLinkedInSavablePage("https://www.linkedin.com/feed/")).toBe(false);
+    expect(isLinkedInSavablePage("https://linkedin.com.evil.com/in/alice/")).toBe(false);
+    expect(isLinkedInSavablePage("not a url")).toBe(false);
   });
 });
 

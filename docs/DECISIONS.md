@@ -335,5 +335,10 @@ You asked for LinkedIn profile links to be savable, not just posts.
   - opening the popup on a profile offers to save the profile;
   - a profile's activity page still offers the posts on screen;
   - right-clicking a person's name inside a post still saves the post. That was the earlier, deliberate choice, and the profile can be saved from its own page.
-- **Still not savable:** company pages, groups, hashtags, the feed, search, jobs and messages. Adding company pages would be the same small change if wanted.
+- **Company pages too (extension 0.1.3), added at your request the same day:**
+  - `linkedin.com/company/…`, `/showcase/…` and `/school/…`, labelled **LinkedIn company page**;
+  - one entry per page: sub-pages like `/about/` and `/jobs/` collapse to the page itself;
+  - named from the link (`company/acme-corp` → "Acme Corp"); pages with only a number get no suggested title;
+  - a company's `/posts/` page still offers the posts on screen in the extension.
+- **Still not savable:** groups, hashtags, the feed, search, jobs and messages.
 - **No database change:** the source is worked out from the host, and LinkedIn was already a source.

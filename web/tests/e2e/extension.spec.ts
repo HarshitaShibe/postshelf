@@ -161,7 +161,7 @@ test("connect, save from the popup and the side panel, detect duplicates, revoke
   await expect(choices.nth(1)).toContainText("Middle of your screen");
   await expect(choices.nth(1)).toBeFocused();
   await expect(choices.nth(2)).toContainText("Lower on your screen, partly visible");
-  await expect(popup.getByLabel("Or paste a post or profile link")).toBeVisible();
+  await expect(popup.getByLabel("Or paste a post, profile or company link")).toBeVisible();
   await popup.screenshot({ path: test.info().outputPath("popup-linkedin-feed.png") });
   expect(await li.content()).toBe(feedPage.before); // nothing on LinkedIn changed
   await choices.nth(1).click();
@@ -172,8 +172,8 @@ test("connect, save from the popup and the side panel, detect duplicates, revoke
   await expect(popup.getByRole("heading", { name: "Saved to Postshelf" })).toBeVisible();
   await expect(popup.getByText("LinkedIn", { exact: true })).toBeVisible();
 
-  // A company page with one post on screen: straight to saving it.
-  await openOn("https://www.linkedin.com/company/acme/");
+  // A company's posts page with one post on screen: straight to saving it.
+  await openOn("https://www.linkedin.com/company/acme/posts/");
   await expect(popup.getByLabel("Title")).toBeVisible();
   await expect(popup.getByText("The post on your screen.")).toBeVisible();
   await expect(popup.getByText("https://www.linkedin.com/feed/update/urn:li:activity:7666666666666666661/")).toBeVisible();
@@ -189,11 +189,11 @@ test("connect, save from the popup and the side panel, detect duplicates, revoke
   await expect(popup.getByRole("heading", { name: "This is a profile, not a single post" })).toBeVisible();
   await expect(popup.getByText(/Scroll a post into view and open Postshelf again/)).toBeVisible();
   await expect(popup.getByRole("list", { name: "Posts on your screen" })).toHaveCount(0);
-  await expect(popup.getByLabel("Or paste a post or profile link")).toBeFocused();
+  await expect(popup.getByLabel("Or paste a post, profile or company link")).toBeFocused();
   await popup.screenshot({ path: test.info().outputPath("popup-linkedin-profile.png") });
   // The paste fallback works; an already-saved post is recognised.
-  await popup.getByLabel("Or paste a post or profile link").fill("https://www.linkedin.com/feed/update/urn:li:activity:7555555555555555552/");
-  await popup.getByLabel("Or paste a post or profile link").press("Enter");
+  await popup.getByLabel("Or paste a post, profile or company link").fill("https://www.linkedin.com/feed/update/urn:li:activity:7555555555555555552/");
+  await popup.getByLabel("Or paste a post, profile or company link").press("Enter");
   await expect(popup.getByRole("heading", { name: "Already in your library" })).toBeVisible();
   await expect(popup.getByText("Picked from the feed")).toBeVisible();
 
@@ -303,17 +303,22 @@ test("connect, save from the popup and the side panel, detect duplicates, revoke
   await popup.getByRole("button", { name: "Continue" }).click();
   await expect(popup.getByText("Links to local or private addresses can't be saved.")).toBeVisible();
 
-  // A pasted LinkedIn profile link can be saved; a company page is explained, with a way to fix it.
+  // Pasted profile and company links can be saved; a group is explained, with a way to fix it.
   await popup.goto(panelUrl);
   await popup.getByLabel("Link", { exact: true }).fill("https://in.linkedin.com/in/someone-1a2b3c/details/experience/?trk=x");
   await popup.getByRole("button", { name: "Continue" }).click();
   await expect(popup.getByLabel("Title")).toHaveValue("Someone");
   await expect(popup.getByText("LinkedIn profile")).toBeVisible();
   await popup.goto(panelUrl);
-  await popup.getByLabel("Link", { exact: true }).fill("https://www.linkedin.com/company/acme/");
+  await popup.getByLabel("Link", { exact: true }).fill("https://www.linkedin.com/company/acme-corp/about/");
   await popup.getByRole("button", { name: "Continue" }).click();
-  await expect(popup.getByRole("heading", { name: "This is a company page, not a single post" })).toBeVisible();
-  await expect(popup.getByLabel("Or paste a post or profile link")).toBeVisible();
+  await expect(popup.getByLabel("Title")).toHaveValue("Acme Corp");
+  await expect(popup.getByText("LinkedIn company page")).toBeVisible();
+  await popup.goto(panelUrl);
+  await popup.getByLabel("Link", { exact: true }).fill("https://www.linkedin.com/groups/12345/");
+  await popup.getByRole("button", { name: "Continue" }).click();
+  await expect(popup.getByRole("heading", { name: "This is a group, not a single post" })).toBeVisible();
+  await expect(popup.getByLabel("Or paste a post, profile or company link")).toBeVisible();
 
   // Both saves are in the web library with their tags and collection.
   await page.goto(`${baseURL}/posts`);
@@ -356,7 +361,7 @@ const LINKEDIN_MOCKS: Record<string, string> = {
     ${card('data-urn="urn:li:activity:7555555555555555553"', "3")}
     ${card('data-urn="urn:li:activity:7555555555555555554"', "4")}
   </div></main></body></html>`,
-  "https://www.linkedin.com/company/acme/": `<!doctype html><html><body style="margin:0"><main><h1>Acme</h1><div style="height:200px"></div>
+  "https://www.linkedin.com/company/acme/posts/": `<!doctype html><html><body style="margin:0"><main><h1>Acme</h1><div style="height:200px"></div>
     <article style="height:300px"><a href="/feed/update/urn:li:activity:7666666666666666661/">3d</a><p>Company post</p></article>
     <div style="height:900px"></div></main></body></html>`,
   "https://www.linkedin.com/in/someone/": `<!doctype html><html><body style="margin:0"><main><h1>Someone</h1><p>About</p></main></body></html>`,

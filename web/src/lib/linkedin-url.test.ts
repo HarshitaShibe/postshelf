@@ -69,7 +69,27 @@ describe("parseLinkedInUrl", () => {
       expect(q.ok && q.value.canonicalKey).toBe(key);
       expect(q.ok && q.value.kind).toBe("profile");
     }
-    expect(err("https://www.linkedin.com/in/")).toMatch(/not a post or a profile/);
+    expect(err("https://www.linkedin.com/in/")).toMatch(/not a post, a profile or a company page/);
+  });
+
+  it("accepts company, showcase and school pages, one entry per page", () => {
+    const p = parseLinkedInUrl("https://www.linkedin.com/company/acme-corp/about/?trk=x");
+    expect(p).toMatchObject({ ok: true, value: { kind: "company", url: "https://www.linkedin.com/company/acme-corp/", urn: null } });
+    const key = p.ok && p.value.canonicalKey;
+    for (const same of ["https://in.linkedin.com/company/Acme-Corp", "linkedin.com/Company/acme-corp/posts/?feedView=all", "https://m.linkedin.com/company/acme-corp/jobs/"]) {
+      const q = parseLinkedInUrl(same);
+      expect(q.ok && q.value.canonicalKey).toBe(key);
+    }
+    expect(ok("https://www.linkedin.com/showcase/acme-ai/")).toMatchObject({ kind: "company", url: "https://www.linkedin.com/showcase/acme-ai/" });
+    expect(ok("https://www.linkedin.com/school/thapar-university/")).toMatchObject({ kind: "company" });
+    expect(err("https://www.linkedin.com/company/")).toMatch(/company page/);
+  });
+
+  it("names a company page from its link; a numeric page gets no title", () => {
+    expect(suggestTitleFromUrl("https://www.linkedin.com/company/acme-corp/")).toBe("Acme Corp");
+    expect(suggestTitleFromUrl("https://www.linkedin.com/school/thapar-university/")).toBe("Thapar University");
+    expect(suggestTitleFromUrl("https://www.linkedin.com/company/1234567/")).toBe("");
+    expect(authorHandleFromUrl("https://www.linkedin.com/company/acme-corp/")).toBeNull();
   });
 
   it("suggests a name and handle for a profile, from the link alone", () => {
@@ -82,7 +102,7 @@ describe("parseLinkedInUrl", () => {
 
   it("rejects other LinkedIn pages, short links and junk", () => {
     expect(err("https://www.linkedin.com/feed/")).toMatch(/not a post/);
-    expect(err("https://www.linkedin.com/company/acme/")).toMatch(/not a post or a profile/);
+    expect(err("https://www.linkedin.com/groups/12345/")).toMatch(/not a post, a profile or a company page/);
     expect(err("https://lnkd.in/abc123")).toMatch(/lnkd\.in/);
     expect(err("")).toMatch(/Paste/);
     expect(err("not a url at all")).toBeTruthy();
