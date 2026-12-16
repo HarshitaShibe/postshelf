@@ -8,7 +8,7 @@ import { SourceIcon } from "@/components/app/source-badge";
 import { cn } from "@/lib/utils";
 
 const STEPS = [
-  { title: "Spot something worth keeping", body: "Paste the link into Postshelf. Soon you’ll be able to right-click it with the browser extension. No LinkedIn login, no scraping." },
+  { title: "Spot something worth keeping", body: "Right-click it with the browser extension, click the Save bookmark, or paste the link. No LinkedIn login, no scraping." },
   { title: "Say why it matters", body: "Add a note in your own words, drop it in a collection and tag it. That's what makes it findable later." },
   { title: "Find it again in seconds", body: "Search your titles, notes, authors and tags. Filter by source. Months later it's one query away." },
 ];

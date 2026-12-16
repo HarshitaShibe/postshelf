@@ -41,7 +41,8 @@ const keepKey = args.includes("--keep-key");
 
 const manifest = JSON.parse(readFileSync(path.join(here, "manifest.json"), "utf8"));
 const name = `postshelf-${manifest.version}`;
-const dist = path.join(here, "dist");
+// --out-dir: where to write (tests use a temp folder, so they never touch the real builds in dist/).
+const dist = arg("--out-dir") ? path.resolve(arg("--out-dir")) : path.join(here, "dist");
 const out = path.join(dist, name);
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });

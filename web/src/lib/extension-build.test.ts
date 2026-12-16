@@ -1,13 +1,16 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { execFileSync, spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { inflateRawSync } from "node:zlib";
 
 // The store build of the extension (extension/build.mjs).
 const ROOT = path.resolve(__dirname, "../../../extension");
-const build = (...args: string[]) => spawnSync(process.execPath, [path.join(ROOT, "build.mjs"), ...args], { encoding: "utf8" });
+// Builds go to a temp folder, so running the tests never overwrites the real builds in extension/dist.
+const OUT = mkdtempSync(path.join(os.tmpdir(), "ext-build-"));
+const build = (...args: string[]) => spawnSync(process.execPath, [path.join(ROOT, "build.mjs"), ...args, "--out-dir", OUT], { encoding: "utf8" });
 
 /** The files in a zip written by build.mjs (deflate only, no extras). */
 function unzip(file: string): Map<string, string> {
@@ -27,10 +30,10 @@ function unzip(file: string): Map<string, string> {
 
 describe("extension store build", () => {
   it("talks only to the given origin, drops the dev key and makes a valid zip", () => {
-    const out = execFileSync(process.execPath, [path.join(ROOT, "build.mjs"), "--origin", "https://postshelf-test.vercel.app"], { encoding: "utf8" });
+    const out = execFileSync(process.execPath, [path.join(ROOT, "build.mjs"), "--origin", "https://postshelf-test.vercel.app", "--out-dir", OUT], { encoding: "utf8" });
     expect(out).toContain("Built for https://postshelf-test.vercel.app");
     const version = JSON.parse(readFileSync(path.join(ROOT, "manifest.json"), "utf8")).version;
-    const files = unzip(path.join(ROOT, "dist", `postshelf-${version}-STORE-UPLOAD.zip`));
+    const files = unzip(path.join(OUT, `postshelf-${version}-STORE-UPLOAD.zip`));
     const manifest = JSON.parse(files.get("manifest.json")!);
     expect(manifest.key).toBeUndefined();
     expect(manifest.host_permissions).toEqual(["https://postshelf-test.vercel.app/*"]);
@@ -47,7 +50,7 @@ describe("extension store build", () => {
   it("keeps the dev key only when asked", () => {
     build("--origin", "https://postshelf-test.vercel.app", "--keep-key");
     const version = JSON.parse(readFileSync(path.join(ROOT, "manifest.json"), "utf8")).version;
-    expect(JSON.parse(readFileSync(path.join(ROOT, "dist", `postshelf-${version}`, "manifest.json"), "utf8")).key).toBeTruthy();
+    expect(JSON.parse(readFileSync(path.join(OUT, `postshelf-${version}`, "manifest.json"), "utf8")).key).toBeTruthy();
   });
 
   it("refuses anything but a plain https origin", () => {

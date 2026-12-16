@@ -6,6 +6,7 @@ import { SourceIcon } from "@/components/app/source-badge";
 import { buttonClasses } from "@/components/ui/button";
 import { DemoLibrary } from "@/components/landing/demo-library";
 import { HowItWorks } from "@/components/landing/how-it-works";
+import { HowToUse } from "@/components/landing/how-to-use";
 import { FeaturesBento } from "@/components/landing/features-bento";
 import { APP_NAME, APP_TAGLINE, CONTACT_EMAIL } from "@/lib/site";
 import { UseCases } from "@/components/landing/use-cases";
@@ -25,7 +26,7 @@ const SOURCES = [
 const FAQ = [
   { q: "How is this different from LinkedIn's Saved list?", a: "LinkedIn's Saved list has no folders, notes or search. In Postshelf every item gets your own title and notes, sits in collections with tags, and comes back with full-text search. It also keeps links from anywhere else, not just LinkedIn." },
   { q: "What can I save?", a: "Any link: LinkedIn posts, articles and blogs, research papers, GitHub repositories and YouTube videos. Each one is labelled by its source automatically, so you can filter by it later." },
-  { q: "How do I save something?", a: "Paste a link on your Overview, or press N anywhere in the app. To save the page you're reading, add the Save to Postshelf bookmark from Settings. It works in every browser, Safari included. A Chrome and Edge extension with right-click saving is on its way to the stores." },
+  { q: "How do I save something?", a: "In Chrome, Edge or Brave, install the extension and right-click any link → Save to Postshelf. In Safari, Firefox or on iPhone, use the Save to Postshelf bookmark from Settings. Or paste a link in the app: press N anywhere. See “How to use” above for the steps." },
   { q: "Does Postshelf read my LinkedIn account or posts?", a: "No. You choose what to save. We keep the link, plus the title, notes and tags you write. We never ask for your LinkedIn login, never touch your cookies and never scrape pages." },
   { q: "What happens if the original post is deleted?", a: "Postshelf keeps the link, not a copy of the post, so a deleted post can't be opened any more. Your title, notes and tags stay in your library." },
   { q: "What can I share, and with whom?", a: "Any collection: with a read-only link that anyone can open without an account, or with specific people by email. For a team, create a workspace with its own library, roles and discussions. Your private notes are never shared." },
@@ -47,7 +48,7 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
         <div className="landing-header mx-auto grid h-12 max-w-7xl grid-cols-[1fr_auto] items-center rounded-full border border-border/80 bg-surface/70 pl-3.5 pr-1.5 shadow-[0_1px_2px_rgb(16_16_20/0.04),0_8px_24px_-12px_rgb(16_16_20/0.12)] backdrop-blur-xl lg:grid-cols-[1fr_auto_1fr] sm:pl-4">
           <Brand />
           <nav aria-label="Page sections" className="hidden items-center gap-1 lg:flex">
-            {[["How it works", "#how"], ["Use cases", "#use-cases"], ["Sharing", "#sharing"], ["Features", "#features"], ["FAQ", "#faq"]].map(([label, href]) => (
+            {[["How it works", "#how"], ["How to use", "#guide"], ["Use cases", "#use-cases"], ["Sharing", "#sharing"], ["Features", "#features"], ["FAQ", "#faq"]].map(([label, href]) => (
               <a key={href} href={href} className="rounded-full px-3 py-1 text-[13.5px] text-muted transition-colors hover:bg-surface-2 hover:text-fg">
                 {label}
               </a>
@@ -133,6 +134,19 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
           </div>
           <div className="landing-reveal mt-14">
             <HowItWorks />
+          </div>
+        </section>
+
+        {/* How to use */}
+        <section id="guide" className="scroll-mt-24 border-t border-border bg-surface/40 px-6 py-24 sm:py-28">
+          <div className="mx-auto max-w-6xl">
+            <div className="landing-reveal max-w-2xl">
+              <h2 className="type-title">How to use Postshelf.</h2>
+              <p className="mt-4 text-reading text-muted">Set up a way to save in two minutes, then let collections, tags and search do the remembering.</p>
+            </div>
+            <div className="landing-reveal mt-12">
+              <HowToUse />
+            </div>
           </div>
         </section>
 
@@ -279,7 +293,7 @@ export default async function LandingPage({ searchParams }: PageProps<"/">) {
           <nav aria-label="Product">
             <p className="type-overline">Product</p>
             <ul className="mt-3 space-y-2 text-sm text-muted">
-              {[["How it works", "#how"], ["Use cases", "#use-cases"], ["Sharing", "#sharing"], ["Features", "#features"], ["FAQ", "#faq"]].map(([label, href]) => (
+              {[["How it works", "#how"], ["How to use", "#guide"], ["Use cases", "#use-cases"], ["Sharing", "#sharing"], ["Features", "#features"], ["FAQ", "#faq"]].map(([label, href]) => (
                 <li key={href}><a href={href} className="transition-colors hover:text-fg">{label}</a></li>
               ))}
             </ul>
