@@ -135,6 +135,16 @@
           <input id="title" name="title" maxlength="200" required placeholder="Add a title you'll recognise later" autocomplete="off" />
         </div>
 
+        <div class="field row" data-slot="library-field" hidden>
+          <label for="library">Library</label>
+          <div class="select">
+            <span class="select-mark" data-slot="library-mark" aria-hidden="true"></span>
+            <select id="library" name="library"></select>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </div>
+        </div>
+        <p class="note" data-slot="library-note" role="status" hidden></p>
+
         <div class="field row">
           <label for="collection">Collection</label>
           <div class="collection-pick">

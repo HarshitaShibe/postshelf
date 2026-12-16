@@ -301,3 +301,10 @@ You asked for spreadsheets and calendars too, before the extension work.
   - Spreadsheets: Blank, Budget, Content plan, Reading tracker.
   - Calendars: Blank, Content calendar, Study plan (dated from the current week).
 - **Not included:** formulas between cells, recurring events, and showing to-dos from documents on a calendar.
+
+### D-041: The extension saves into workspaces; Personal is the default
+You asked for a choice of library in the extension, with the personal library as the default.
+- **Popup:** a **Library** picker above Collection, set to Personal every time the popup opens (it's not remembered). It lists Personal, then each workspace where you're an owner, admin or editor. Viewers can't save, so their workspaces aren't listed. It's hidden when you have no workspace.
+- **Switching** loads that library's collections and tags, and checks whether the link is already there ("Already in Research team. Open it"). New collections made from the popup go into the chosen library.
+- **Already saved in Personal?** If you have workspaces, the form still opens with a note, so the same link can go into a workspace too. Without workspaces it shows "Already in your library" as before.
+- **API:** `/api/v1/me?workspace=`, `/posts/lookup?workspace=`, and `workspaceId` on `POST /posts` and `POST /collections`. With none given, the personal library is used, so older extension versions keep working. The database checks membership: editor or above, otherwise `42501`, which the API returns as 403. A workspace item is owned by the workspace (as in the web app) with `created_by` set to you. Migration `20261222000001`.

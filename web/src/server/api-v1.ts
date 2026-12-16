@@ -33,6 +33,7 @@ export const unauthorized = () => json({ error: "invalid_token", message: "Recon
 /** Map database errors from the api_* functions to HTTP responses. */
 export function fromDbError(error: PostgrestError, where: string) {
   if (error.code === "28000") return unauthorized();
+  if (error.code === "42501") return json({ error: "no_access", message: "You can't save to that workspace. Ask its owner to make you an editor." }, 403);
   if (error.message?.includes("rate limited")) return json({ error: "rate_limited", message: "Too many saves. Wait a minute." }, 429);
   if (error.code === "23503") return json({ error: "invalid_collection", message: "That collection no longer exists." }, 400);
   if (error.code === "23514" || error.code === "22023" || error.code === "22001") {
@@ -56,4 +57,10 @@ export function tokenRateGate(token: string, action: `api.${string}`, limit: num
     });
     return !error && data === true;
   };
+}
+
+/** The library a request is for: a workspace id, or null for the personal library. Undefined if malformed. */
+export function workspaceParam(value: unknown): string | null | undefined {
+  if (value === null || value === undefined || value === "" || value === "personal") return null;
+  return typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value) ? value : undefined;
 }

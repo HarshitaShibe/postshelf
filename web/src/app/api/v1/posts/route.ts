@@ -13,6 +13,8 @@ const bodySchema = z.object({
   notes: z.string().trim().max(10000).optional().default(""),
   collectionId: z.uuid().nullable().optional().default(null),
   tags: z.array(z.string().trim().min(1).max(40)).max(20).optional().default([]),
+  /** A workspace the user can edit; null or absent saves to the personal library. */
+  workspaceId: z.uuid().nullable().optional().default(null),
 });
 
 /**
@@ -52,6 +54,7 @@ export async function POST(request: NextRequest) {
     p_notes: body.notes,
     p_collection_id: body.collectionId ?? undefined,
     p_tag_names: body.tags,
+    p_workspace_id: body.workspaceId ?? undefined,
   });
   if (error) return fromDbError(error, "save");
   const result = data as { id: string; duplicate: boolean };

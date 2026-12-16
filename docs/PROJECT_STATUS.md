@@ -115,7 +115,7 @@ _Last updated: 2026-12-06 (session 2)_
 - **Roles:** owner, admin, editor, viewer, enforced in the database. Viewers see "View only" and no editing controls.
 - Workspace invitations appear under **Shared with you**, with Join and Decline.
 - Notes on workspace posts are visible to all members, and the form says so.
-- Not yet: moving posts from personal into a workspace, the extension saving into a workspace, ownership transfer, invitation emails, private notes in workspaces, activity feed.
+- Not yet: moving posts from personal into a workspace, ownership transfer, invitation emails, private notes in workspaces, activity feed.
 - Tests: 83 unit, 58 integration, 13 E2E.
 
 ### Session 2, later: Smart Inbox (D-027)

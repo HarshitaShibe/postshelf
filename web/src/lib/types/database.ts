@@ -423,16 +423,16 @@ isOneToOne: false
 { Args: { "p_action": string,"p_limit": number,"p_token": string,"p_window_seconds": number }; Returns: boolean
                            },
 "api_create_collection":
-{ Args: { "p_color"?: string,"p_name": string,"p_token": string }; Returns: Json
+{ Args: { "p_color"?: string,"p_name": string,"p_token": string,"p_workspace_id"?: string }; Returns: Json
                            },
 "api_find_post":
-{ Args: { "p_canonical_key": string,"p_token": string }; Returns: Json
+{ Args: { "p_canonical_key": string,"p_token": string,"p_workspace_id"?: string }; Returns: Json
                            },
 "api_library":
-{ Args: { "p_token": string }; Returns: Json
+{ Args: { "p_token": string,"p_workspace_id"?: string }; Returns: Json
                            },
 "api_save_post":
-{ Args: { "p_canonical_key": string,"p_collection_id"?: string,"p_notes"?: string,"p_original_url"?: string,"p_tag_names"?: (string)[],"p_title": string,"p_token": string,"p_url": string }; Returns: Json
+{ Args: { "p_canonical_key": string,"p_collection_id"?: string,"p_notes"?: string,"p_original_url"?: string,"p_tag_names"?: (string)[],"p_title": string,"p_token": string,"p_url": string,"p_workspace_id"?: string }; Returns: Json
                            },
 "api_set_post_preview":
 { Args: { "p_post_id": string,"p_preview": Json,"p_token": string }; Returns: boolean

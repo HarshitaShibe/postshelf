@@ -167,7 +167,7 @@ function fillPreview(n, lookup, tab) {
 const NEW_COLLECTION_COLORS = ["blue", "green", "amber", "violet", "pink", "teal", "orange", "indigo", "red"];
 
 /** Collection picker, plus creating a collection inline (POST /api/v1/collections). */
-function setupCollection(session, form, n, collections) {
+function setupCollection(session, form, n, collections, getWorkspace) {
   const mark = slot(n, "collection-mark");
   const addOption = (c) => {
     const opt = document.createElement("option");
@@ -187,8 +187,9 @@ function setupCollection(session, form, n, collections) {
   };
   form.collection.addEventListener("change", paint);
   paint();
+  // The last collection used, in the personal library (where the form starts).
   chrome.storage.local.get("lastCollectionId").then(({ lastCollectionId }) => {
-    if (lastCollectionId && collections.some((c) => c.id === lastCollectionId)) {
+    if (!getWorkspace() && lastCollectionId && collections.some((c) => c.id === lastCollectionId)) {
       form.collection.value = lastCollectionId;
       paint();
     }
@@ -229,7 +230,7 @@ function setupCollection(session, form, n, collections) {
     errorEl.hidden = true;
     try {
       const color = NEW_COLLECTION_COLORS[collections.length % NEW_COLLECTION_COLORS.length];
-      const { body } = await api(session, "/collections", { method: "POST", body: JSON.stringify({ name, color }) });
+      const { body } = await api(session, "/collections", { method: "POST", body: JSON.stringify({ name, color, workspaceId: getWorkspace() }) });
       if (!collections.some((c) => c.id === body.id)) {
         collections.push(body);
         addOption(body);
@@ -261,6 +262,69 @@ function setupCollection(session, form, n, collections) {
       open(false);
     }
   });
+
+  // Another library was picked: its collections replace these, back to Unsorted.
+  return (list) => {
+    collections = list;
+    form.collection.replaceChildren(Object.assign(document.createElement("option"), { value: "", textContent: "Unsorted" }));
+    collections.forEach(addOption);
+    form.collection.value = "";
+    open(false);
+    paint();
+  };
+}
+
+/**
+ * Which library to save to: Personal (the default, every time) or a workspace where you're an
+ * editor or above. Shown only if you have one. Switching loads that library's collections and
+ * tags, and checks whether the link is already in it.
+ */
+function setupLibrary(session, n, form, library, lookup, duplicate, onChange) {
+  const libraries = library.libraries ?? [];
+  const note = slot(n, "library-note");
+  const mark = slot(n, "library-mark");
+  const showDuplicateNote = (dup, name) => {
+    note.replaceChildren();
+    note.hidden = !dup;
+    if (!dup) return;
+    const open = Object.assign(document.createElement("a"), { href: `${session.apiBase}/posts/${dup.id}`, target: "_blank", rel: "noopener", textContent: "Open it" });
+    note.append(`Already in ${name === "Personal" ? "your personal library" : name}. `, open, libraries.length > 1 ? " · or pick another library." : "");
+  };
+  showDuplicateNote(duplicate, "Personal");
+  if (libraries.length < 2) return;
+
+  slot(n, "library-field").hidden = false;
+  for (const l of libraries) form.library.append(Object.assign(document.createElement("option"), { value: l.id ?? "", textContent: l.id ? l.name : "Personal" }));
+  const paint = () => (mark.textContent = form.library.value ? "👥" : "👤");
+  paint();
+
+  let current = "";
+  form.library.addEventListener("change", async () => {
+    const id = form.library.value || null;
+    const name = libraries.find((l) => (l.id ?? "") === form.library.value)?.name ?? "Personal";
+    paint();
+    form.library.disabled = true;
+    note.classList.remove("warn");
+    try {
+      const q = id ? `workspace=${encodeURIComponent(id)}` : "";
+      const [{ body: lib }, { body: found }] = await Promise.all([
+        api(session, `/me${q ? `?${q}` : ""}`),
+        api(session, `/posts/lookup?url=${encodeURIComponent(lookup.url)}${q ? `&${q}` : ""}`),
+      ]);
+      current = form.library.value;
+      onChange(id, id ? name : "Personal", lib);
+      showDuplicateNote(found.duplicate, id ? name : "Personal");
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 401) return disconnect(EXPIRED);
+      form.library.value = current;
+      paint();
+      note.textContent = `${err.message} Still saving to ${libraries.find((l) => (l.id ?? "") === current)?.name ?? "Personal"}.`;
+      note.classList.add("warn");
+      note.hidden = false;
+    } finally {
+      form.library.disabled = false;
+    }
+  });
 }
 
 /** Tag chips: Enter or comma adds, Backspace in an empty field removes the last, duplicates are skipped. */
@@ -269,7 +333,8 @@ function setupTags(n, libraryTags) {
   const list = slot(n, "chip-list");
   const box = slot(n, "chips");
   const datalist = n.querySelector("#tag-options");
-  for (const t of libraryTags) datalist.append(Object.assign(document.createElement("option"), { value: t.name }));
+  const suggest = (list) => datalist.replaceChildren(...list.map((t) => Object.assign(document.createElement("option"), { value: t.name })));
+  suggest(libraryTags);
   let tags = [];
 
   const draw = () => {
@@ -318,10 +383,12 @@ function setupTags(n, libraryTags) {
   input.addEventListener("blur", commit);
   box.addEventListener("click", (e) => e.target === box && input.focus());
   draw();
-  return () => {
+  const read = () => {
     commit();
     return tags;
   };
+  read.suggest = suggest;
+  return read;
 }
 
 function setupNotes(n) {
@@ -411,7 +478,7 @@ async function enrichPreview(session, n, lookup, preview, form) {
   return body.label ?? null;
 }
 
-function showForm(session, library, lookup, tab, origin) {
+function showForm(session, library, lookup, tab, origin, duplicate = null) {
   render("tpl-form", (n) => {
     const form = n.querySelector("form");
     const preview = fillPreview(n, lookup, tab);
@@ -432,8 +499,16 @@ function showForm(session, library, lookup, tab, origin) {
       note.hidden = false;
     }
     form.title.value = preview.suggestedTitle;
-    setupCollection(session, form, n, library.collections);
+    let workspaceId = null; // Personal unless picked otherwise
+    let libraryName = "Personal";
+    const setCollections = setupCollection(session, form, n, library.collections, () => workspaceId);
     const readTags = setupTags(n, library.tags);
+    setupLibrary(session, n, form, library, lookup, duplicate, (id, name, lib) => {
+      workspaceId = id;
+      libraryName = name;
+      setCollections(lib.collections);
+      readTags.suggest(lib.tags);
+    });
     setupNotes(n);
 
     const errorEl = slot(n, "error");
@@ -467,10 +542,10 @@ function showForm(session, library, lookup, tab, origin) {
       try {
         const { body } = await api(session, "/posts", {
           method: "POST",
-          body: JSON.stringify({ url: lookup.url, originalUrl: lookup.originalUrl ?? null, title, notes: form.notes.value, collectionId: form.collection.value || null, tags }),
+          body: JSON.stringify({ url: lookup.url, originalUrl: lookup.originalUrl ?? null, title, notes: form.notes.value, collectionId: form.collection.value || null, tags, workspaceId }),
         });
-        await chrome.storage.local.set({ lastCollectionId: form.collection.value || null });
-        const shown = savedLabel(lookup, typeLabel);
+        if (!workspaceId) await chrome.storage.local.set({ lastCollectionId: form.collection.value || null });
+        const shown = workspaceId ? `${savedLabel(lookup, typeLabel)} · ${libraryName}` : savedLabel(lookup, typeLabel);
         if (body.duplicate) return showDuplicate(session, { id: body.id }, { message: "It was already saved, so nothing new was added.", label: shown });
         showSaved(session, body.id, title, shown);
       } catch (err) {
@@ -557,8 +632,9 @@ async function start(session, url, tab = null, { tabId = null, origin = null } =
 
     if (linkedInPage) return showLinkedInPage(session, url, tabId);
     if (!lookup.valid) return showNotPost(session, url ? lookup.message : "Open a page, or paste a link below.");
-    if (lookup.duplicate) return showDuplicate(session, lookup.duplicate, { label: savedLabel(lookup, null) });
-    showForm(session, library, lookup, tab, origin);
+    const hasWorkspaces = (library.libraries?.length ?? 1) > 1;
+    if (lookup.duplicate && !hasWorkspaces) return showDuplicate(session, lookup.duplicate, { label: savedLabel(lookup, null) });
+    showForm(session, library, lookup, tab, origin, lookup.duplicate);
   } catch (err) {
     if (err instanceof ApiError && err.status === 401) return disconnect(EXPIRED);
     showError(err.message, () => start(session, url, tab, { tabId, origin }));
