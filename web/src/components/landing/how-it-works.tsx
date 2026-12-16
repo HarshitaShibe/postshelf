@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 import { useEffect, useState } from "react";
 import { Bookmark, Check, CornerDownLeft, MousePointer2, Search } from "lucide-react";
@@ -98,7 +99,7 @@ function SpotScene() {
           <Bookmark className="h-3.5 w-3.5" aria-hidden /> Save to Postshelf
         </p>
       </div>
-      <span className="absolute -top-3 left-4 rounded-full border border-border bg-surface px-2.5 py-1 text-micro font-medium text-muted shadow-sm">Browser extension · coming soon</span>
+      <Link href="/get-extension" className="absolute -top-3 left-4 rounded-full border border-border bg-surface px-2.5 py-1 text-micro font-medium text-muted shadow-sm hover:text-fg">Browser extension · get it →</Link>
       <MousePointer2 className="landing-float absolute -bottom-3 right-0 h-5 w-5 fill-fg text-bg drop-shadow sm:right-4" aria-hidden />
     </div>
   );

@@ -5,6 +5,13 @@ import { pickUrl, shouldDetectLinkedInPost } from "./capture.js";
 // Accept it only from an allowed origin, and bind it to that origin.
 chrome.runtime.onMessageExternal.addListener((message, sender, sendResponse) => {
   const origin = sender.origin ?? (sender.url ? new URL(sender.url).origin : null);
+  // The web app asks whether the extension is installed (and connected), to show the right steps.
+  if (origin && ALLOWED_ORIGINS.includes(origin) && message?.type === "postshelf:ping") {
+    chrome.storage.local.get("token").then(({ token }) =>
+      sendResponse({ ok: true, version: chrome.runtime.getManifest().version, connected: typeof token === "string" }),
+    );
+    return true; // async response
+  }
   if (
     !origin ||
     !ALLOWED_ORIGINS.includes(origin) ||

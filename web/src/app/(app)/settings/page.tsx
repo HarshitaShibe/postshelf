@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { requireUser } from "@/server/auth";
 import { getProfile } from "@/server/queries";
@@ -35,6 +36,13 @@ export default async function SettingsPage() {
           </div>
         </Section>
         <Section id="extension" title="Browser extension" description="Connect the Chrome extension from its Connect button, or create a token here. Each token can save posts to your library.">
+          <p className="mb-4 text-ui text-muted">
+            Not installed yet?{" "}
+            <Link href="/get-extension" className="font-medium text-fg underline underline-offset-4">
+              Get the extension
+            </Link>{" "}
+            for Chrome, Edge, Brave, Arc or Opera.
+          </p>
           <ApiTokens tokens={tokens.data ?? []} />
         </Section>
         <Section id="bookmark" title="Save from any browser" description="A bookmark that saves the page you're on. Works in Safari (Mac, iPhone, iPad), Firefox, Chrome and Edge, with nothing to install.">

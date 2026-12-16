@@ -67,6 +67,8 @@ test("connect, save from the popup and the side panel, detect duplicates, revoke
 
   // Connect.
   await page.goto(`${baseURL}/extension/connect?ext=${EXTENSION_ID}`);
+  await expect(page.getByText(/^Extension found/)).toBeVisible();
+  await expect(page.getByText(`It will save to the library of e2e-ext-${run}@example.test.`)).toBeVisible();
   await page.getByRole("button", { name: "Connect extension" }).click();
   await expect(page.getByRole("heading", { name: "Extension connected" })).toBeVisible();
 
@@ -393,4 +395,15 @@ test("on LinkedIn, the post under the right-click is identified (mock feed, no r
 
   // The script changes nothing on the page.
   expect(await feed.content()).toBe(before);
+});
+
+test("the download page finds the installed extension, and the zip downloads", async ({ context, baseURL }) => {
+  const page = await context.newPage();
+  await page.goto(`${baseURL}/get-extension`);
+  await expect(page.getByRole("heading", { name: "Get the Postshelf extension" })).toBeVisible();
+  await expect(page.getByText("Postshelf is installed. One step left: connect it to your library.")).toBeVisible();
+  const href = await page.getByRole("link", { name: "Download the extension" }).getAttribute("href");
+  const res = await page.request.get(`${baseURL}${href}`);
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toContain("zip");
 });
