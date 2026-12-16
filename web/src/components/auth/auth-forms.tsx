@@ -83,21 +83,33 @@ type FieldProps = {
   defaultValue?: string;
   autoFocus?: boolean;
   onValue?: (v: string) => void;
+  /** With autoFocus: when the field starts filled in, focus this field of the form instead. */
+  focusNextIfFilled?: string;
   extra?: React.ReactNode;
   hint?: React.ReactNode;
 };
 
-function Field({ name, label, type = "text", autoComplete, state, defaultValue, autoFocus, onValue, extra, hint }: FieldProps) {
+function Field({ name, label, type = "text", autoComplete, state, defaultValue, autoFocus, onValue, focusNextIfFilled, extra, hint }: FieldProps) {
   const err = state?.fieldErrors?.[name];
   const ref = useRef<HTMLInputElement>(null);
   const isEmail = type === "email";
   useEffect(() => {
     const el = ref.current;
-    if (!isEmail || !el || el.value) return;
-    const saved = rememberedEmail();
-    if (saved) {
-      el.value = saved;
-      onValue?.(saved);
+    if (!el || !isEmail) return;
+    // Someone is already typing (the page can finish loading mid-word): leave the form alone,
+    // or the remembered address would be added to what they typed.
+    const active = document.activeElement;
+    if (active === el || (autoFocus && active && active !== document.body && el.form?.contains(active))) return;
+    if (!el.value) {
+      const saved = rememberedEmail();
+      if (saved) {
+        el.value = saved;
+        onValue?.(saved);
+      }
+    }
+    if (autoFocus) {
+      const next = focusNextIfFilled && el.value ? el.form?.elements.namedItem(focusNextIfFilled) : null;
+      (next instanceof HTMLElement ? next : el).focus();
     }
     // Only on mount: fill an empty email field once.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -115,7 +127,8 @@ function Field({ name, label, type = "text", autoComplete, state, defaultValue, 
         autoComplete={autoComplete}
         ref={ref}
         defaultValue={defaultValue}
-        autoFocus={autoFocus}
+        // Email fields focus themselves after the prefill above, so the two can't race.
+        autoFocus={autoFocus && !isEmail}
         onChange={(e) => {
           if (isEmail) rememberEmail(e.target.value);
           onValue?.(e.target.value);
@@ -232,19 +245,6 @@ export function LoginForm({ next }: { next?: string }) {
 function PasswordSignIn({ next, email, onEmail, onConfirmSent }: { next?: string; email: string; onEmail: (v: string) => void; onConfirmSent: (email: string) => void }) {
   const [state, action, pending] = useActionState(signInAction, undefined);
   const [resending, startResend] = useTransition();
-  const formRef = useRef<HTMLFormElement>(null);
-
-  // When the email is already known, start in the password box.
-  useEffect(() => {
-    // After the email field has filled itself in (and autofocus has run).
-    const t = setTimeout(() => {
-      const f = formRef.current;
-      const emailEl = f?.elements.namedItem("email") as HTMLInputElement | null;
-      const pwEl = f?.elements.namedItem("password") as HTMLInputElement | null;
-      if (emailEl?.value && pwEl && (document.activeElement === emailEl || document.activeElement === document.body)) pwEl.focus();
-    }, 0);
-    return () => clearTimeout(t);
-  }, []);
   const [resendError, setResendError] = useState<string | null>(null);
 
   function sendConfirmation(address: string) {
@@ -261,7 +261,7 @@ function PasswordSignIn({ next, email, onEmail, onConfirmSent }: { next?: string
   }
 
   return (
-    <form ref={formRef} action={action} className="space-y-4" noValidate>
+    <form action={action} className="space-y-4" noValidate>
       {state?.unconfirmed ? (
         <div role="alert" className="rounded-lg border border-warning/30 bg-warning/10 px-3 py-3 text-ui text-fg">
           <p className="flex items-start gap-2 font-medium">
@@ -280,7 +280,7 @@ function PasswordSignIn({ next, email, onEmail, onConfirmSent }: { next?: string
         <FormAlert state={state} />
       )}
       <input type="hidden" name="next" value={next ?? ""} />
-      <Field name="email" label="Email" type="email" autoComplete="email" state={state} defaultValue={state?.email ?? email} autoFocus onValue={onEmail} />
+      <Field name="email" label="Email" type="email" autoComplete="email" state={state} defaultValue={state?.email ?? email} autoFocus focusNextIfFilled="password" onValue={onEmail} />
       <PasswordField
         name="password"
         label="Password"
