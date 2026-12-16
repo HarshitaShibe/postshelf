@@ -389,7 +389,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "_api_user":
+            "_api_check_space":
+{ Args: { "p_uid": string,"p_workspace_id": string }; Returns: undefined
+                           },
+"_api_user":
 { Args: { "p_token": string }; Returns: string
                            },
 "_can_share_collection":
